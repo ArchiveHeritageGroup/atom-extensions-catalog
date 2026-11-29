@@ -24,6 +24,16 @@ When you view a record with digital objects, the IIIF system automatically:
 
 ---
 
+## Who Can See the Images
+
+The viewer and the image server show a record's images only to someone allowed to see that record:
+
+- **Masters** (the original files) are never served through the image server. Staff with permission to read masters see them in the viewer through a signed grant that the site sets when they open the record.
+- **Reference images and thumbnails** follow the record. They are withheld while the record is a draft, and while it is withheld by a security classification, a donor agreement restriction, an ICIP restriction, an ODRL policy or a full embargo.
+- **Embargo types** decide the rest. A full or metadata-only embargo withholds thumbnails. Any active embargo except a partial one withholds reference images.
+
+A withheld image answers "403" and the viewer stays blank for that page. Once the record is published, or the restriction lifts, the images appear again within a few minutes.
+
 ## Viewers
 
 ### Choosing a Viewer
