@@ -93,7 +93,11 @@ Records hidden this way are left out of search, autocomplete, discovery suggesti
 
 Lifting an embargo on a parent opens its children only if they have no restriction of their own. If you used **Apply to all descendants**, each child has its own embargo and must be lifted as well.
 
-**Metadata-only and digital object embargoes** keep the record listed, but its files are withheld on the media download and stream routes. An embargo exception does not open files on those routes for these two types. Ask an administrator to supply the file.
+**Metadata-only and digital object embargoes** keep the record listed, but withhold its files: on the record page, by direct link, in the image viewer and on the media download and stream routes. The text extracted from a withheld file is withheld in the API too. A metadata-only embargo also withholds the thumbnail. These embargoes also cover the files of every record below. Where several embargoes apply, the strictest one decides.
+
+People who may update the record keep access to its files. Someone with a current embargo exception keeps access to the files that embargo withholds, except in the image viewer, where staff rights are needed.
+
+**The image viewer page** answers "not found" for a record the visitor may not see, so its title is not shown.
 
 **Original (master) files:** signed-out visitors can no longer download masters through the media download link or the IIIF download link. Published audio and video can still be played. Users need master-file permission to download an original.
 
