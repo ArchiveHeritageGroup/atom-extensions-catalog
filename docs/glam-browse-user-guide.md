@@ -258,6 +258,12 @@ Users can customize their view settings (if allowed by administrator):
 
 ---
 
+## Who Sees Draft Records
+
+Draft records appear in browse, search, filters, Print View and CSV Export only for administrators, editors, contributors and groups granted the "View draft" permission. Everyone else, including signed-in researchers, sees published records only.
+
+If your site has its own staff groups that need to see drafts in these lists, an administrator must grant those groups "View draft" on archival descriptions.
+
 ## Counts and Slow Searches
 
 Where the server has APCu, signed-out visitors browsing without a text search share facet counts and the result total for 10 minutes per filter combination, so a count can lag a recent change by up to that long. Signed-in users always get live counts. If the list query runs past 60 seconds it is stopped and the page shows no results instead of an error; narrow the filters and try again.
