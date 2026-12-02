@@ -1594,6 +1594,8 @@ Policies are enforced at these access points:
 
 **Default behaviour:** Resources with no policies are accessible (default-allow). Only explicit prohibitions block access. All decisions are logged to `research_access_decision` for audit.
 
+**A prohibition on Use closes the whole description.** For signed-out visitors and every user who is not an administrator, a description with a "Prohibition - Use" policy is left out of search, browse and the tree. Its page, its EAD, Dublin Core and MODS exports, and its files (master, reference copy and thumbnail) are refused too; files answer "not found". Administrators still see everything. From framework version 2.19.61; before that the page, exports and file links stayed open even though search hid the record.
+
 ### Access Evaluation API
 
 **URL:** `/research/odrl/evaluate`
