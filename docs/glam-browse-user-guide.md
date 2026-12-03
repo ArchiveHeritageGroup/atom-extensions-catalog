@@ -240,6 +240,8 @@ Users can customize their view settings (if allowed by administrator):
 
 ## Exporting Data
 
+Print View and CSV Export are for signed-in users only. Guests do not see the Print and CSV buttons, and opening either page directly takes them to the sign-in page.
+
 ### Print View
 <div style="overflow-x:auto;margin:1rem 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 308 132" style="max-width:100%;height:auto;font-family:ui-monospace,Menlo,Consolas,monospace"><rect x="0.5" y="0.5" width="307" height="131" rx="8" fill="#f7faf9" stroke="#d8e6e3"/><line x1="64.0" y1="26.0" x2="64.0" y2="42.0" stroke="#10373E" stroke-width="1.3"/><line x1="64.0" y1="74.0" x2="64.0" y2="90.0" stroke="#10373E" stroke-width="1.3"/><path d="M60.0 93.0 L64.0 100.0 L68.0 93.0 Z" fill="#10373E"/><text x="24.4" y="22.0" font-size="9.5" fill="#10373E">Browse</text><text x="74.8" y="22.0" font-size="9.5" fill="#10373E">Results</text><text x="60.4" y="54.0" font-size="9.5" fill="#10373E">V</text><text x="24.4" y="70.0" font-size="9.5" fill="#10373E">[Print]</text><text x="82.0" y="70.0" font-size="9.5" fill="#10373E">Button</text><text x="24.4" y="118.0" font-size="9.5" fill="#10373E">Clean</text><text x="67.6" y="118.0" font-size="9.5" fill="#10373E">printable</text><text x="139.6" y="118.0" font-size="9.5" fill="#10373E">list</text><text x="175.6" y="118.0" font-size="9.5" fill="#10373E">(up</text><text x="204.4" y="118.0" font-size="9.5" fill="#10373E">to</text><text x="226.0" y="118.0" font-size="9.5" fill="#10373E">500</text><text x="254.8" y="118.0" font-size="9.5" fill="#10373E">items)</text></svg></div>
 
