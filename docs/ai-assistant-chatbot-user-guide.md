@@ -8,7 +8,7 @@
 
 The **Collection Assistant** is a chat helper that answers natural-language questions about the archival catalogue. It uses **retrieval-augmented generation (RAG)**: it first finds the catalogue records most relevant to your question, then asks the AI to answer **using only those records**, citing them by title. This keeps answers grounded in your holdings rather than the model's general knowledge.
 
-It only ever draws on **published descriptions**, so it never surfaces drafts.
+It only ever draws on **published descriptions that you are allowed to open**, so it never surfaces drafts or records restricted from you. Text from an attached document is quoted only when you may open that document yourself.
 
 ## Using the assistant
 

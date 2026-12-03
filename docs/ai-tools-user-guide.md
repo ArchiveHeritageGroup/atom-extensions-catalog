@@ -6,6 +6,14 @@ Powerful AI-powered tools for archival records: Named Entity Recognition (NER), 
 
 > **The AI tools are an optional paid subscription, not part of the base platform.** They are dormant until an AHG AI gateway subscription is activated. See **AI features - subscription service** for what is included and how to subscribe.
 
+### Who can use the AI tools
+
+The AI tools are cataloguing tools. They are available to contributors, editors and administrators. A tool that works on one record (extracting entities, summarising, translating, reading handwriting, suggesting a description, or viewing the entities on a PDF) also needs permission to edit that record. The review queues, batch jobs, model settings and AI governance pages are for editors and administrators only. Researchers and other signed-in users who are not staff do not see the AI tools on a record, and the pages behind them are refused.
+
+### Where AI requests are sent
+
+AI requests go to the AHG AI gateway unless your site sets its own address. Nothing is sent until an AI API key has been entered. A site whose records must not leave its own network sets the gateway address in the AI settings to its own gateway or proxy, and blocks other outgoing traffic at its firewall. Text recognition (OCR) for page indexing uses the same address.
+
 ---
 
 ## Overview
