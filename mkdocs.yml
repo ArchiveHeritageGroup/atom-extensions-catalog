@@ -11,6 +11,17 @@ repo_url: https://github.com/ArchiveHeritageGroup/atom-extensions-catalog
 edit_uri: edit/main/docs/
 
 docs_dir: docs
+# Never publish operational snapshots or raw text dumps (served publicly until 7 Dec 2026).
+exclude_docs: |
+  _inventory/config/
+  _inventory/db/
+  _inventory/env/
+  _inventory/psis/
+  _inventory/queues/
+  _inventory/routes/
+  _inventory/runtime/
+  _inventory/schedule/
+  *.txt
 
 theme:
   name: material

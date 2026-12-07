@@ -15,5 +15,5 @@ This folder contains documentation for the **AHG Extensions Catalog** and relate
 
 ## Inventory
 
-- [_inventory](_inventory/) — committed runtime inventories (routes, schedules, config keys, etc.)
+- [_inventory](_inventory/) - test checklists and the scripts that generate them
 
