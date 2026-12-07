@@ -11,23 +11,37 @@
 #
 # Repositories managed:
 #   - atom-framework        (Core Laravel foundation)
-#   - atom-ahg-plugins      (36 AHG plugins)
+#   - atom-ahg-plugins      (AHG plugins)
 #   - atom-extensions-catalog (Documentation & registry)
-#   - atom-ahg-python       (Python SDK)
-#   - atom-client-js        (TypeScript SDK)
+#   - atom-ahg-python       (Python SDK, optional: removed 12 Oct 2026)
+#   - atom-client-js        (TypeScript SDK, optional)
+#
+# Safety (release):
+#   - preflight runs over EVERY repository before any of them is changed: a
+#     required repository that is missing, on the wrong branch (RELEASE_BRANCH,
+#     default main), mid-merge/rebase, with an unexpected origin, with untracked
+#     files (unless matched by RELEASE_ALLOW_UNTRACKED, an ERE), an invalid
+#     version or an existing target tag stops the whole run;
+#   - remotes are verified, never added or rewritten;
+#   - each repository is pushed with one atomic push of branch + tag and then
+#     checked against origin; any failure gives a non-zero exit and a summary.
+#
+# Environment for testing: RELEASE_ALL_BASE_DIR (default /usr/share/nginx/archive),
+# RELEASE_EXPECTED_REMOTE (ERE that every origin must match, instead of the
+# per-repository GitHub URL).
 #===============================================================================
-set -e
+set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-BASE_DIR="/usr/share/nginx/archive"
+BASE_DIR="${RELEASE_ALL_BASE_DIR:-/usr/share/nginx/archive}"
+BRANCH_EXPECTED="${RELEASE_BRANCH:-main}"
 
-# Repository definitions: name|path|github_repo|has_version
+# Repository definitions: name|path|github_repo|has_version|required
 REPOS=(
-    "atom-framework|${BASE_DIR}/atom-framework|ArchiveHeritageGroup/atom-framework|yes"
-    "atom-ahg-plugins|${BASE_DIR}/atom-ahg-plugins|ArchiveHeritageGroup/atom-ahg-plugins|yes"
-    "atom-extensions-catalog|${BASE_DIR}/atom-extensions-catalog|ArchiveHeritageGroup/atom-extensions-catalog|yes"
-    "atom-ahg-python|${BASE_DIR}/atom-ahg-python|ArchiveHeritageGroup/atom-ahg-python|yes"
-    "atom-client-js|${BASE_DIR}/atom-client-js|ArchiveHeritageGroup/atom-client-js|yes"
+    "atom-framework|${BASE_DIR}/atom-framework|ArchiveHeritageGroup/atom-framework|yes|required"
+    "atom-ahg-plugins|${BASE_DIR}/atom-ahg-plugins|ArchiveHeritageGroup/atom-ahg-plugins|yes|required"
+    "atom-extensions-catalog|${BASE_DIR}/atom-extensions-catalog|ArchiveHeritageGroup/atom-extensions-catalog|yes|required"
+    "atom-ahg-python|${BASE_DIR}/atom-ahg-python|ArchiveHeritageGroup/atom-ahg-python|yes|optional"
+    "atom-client-js|${BASE_DIR}/atom-client-js|ArchiveHeritageGroup/atom-client-js|yes|optional"
 )
 
 # Colors
@@ -38,97 +52,168 @@ BLUE='\033[0;34m'
 CYAN='\033[0;36m'
 NC='\033[0m'
 
+SEMVER='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+
 #===============================================================================
 # Helper Functions
 #===============================================================================
 
 print_header() {
     echo ""
-    echo -e "${CYAN}════════════════════════════════════════════════════════════════════${NC}"
+    echo -e "${CYAN}====================================================================${NC}"
     echo -e "${CYAN}  $1${NC}"
-    echo -e "${CYAN}════════════════════════════════════════════════════════════════════${NC}"
+    echo -e "${CYAN}====================================================================${NC}"
     echo ""
 }
 
 print_repo_header() {
-    echo -e "${BLUE}┌──────────────────────────────────────────────────────────────────┐${NC}"
-    echo -e "${BLUE}│ $1${NC}"
-    echo -e "${BLUE}└──────────────────────────────────────────────────────────────────┘${NC}"
+    echo -e "${BLUE}--- $1 ---${NC}"
 }
 
+# Prints the version, or fails (non-zero, no output) when it cannot be read.
+# No fallback version is ever invented.
 get_version() {
-    local path="$1"
-    if [ -f "${path}/version.json" ]; then
-        php -r "\$j=json_decode(file_get_contents('${path}/version.json'),true); echo \$j['version'] ?? '0.0.0';" 2>/dev/null || echo "0.0.0"
-    elif [ -f "${path}/pyproject.toml" ]; then
-        grep -m1 'version' "${path}/pyproject.toml" | cut -d'"' -f2 2>/dev/null || echo "0.0.0"
-    elif [ -f "${path}/package.json" ]; then
-        php -r "\$j=json_decode(file_get_contents('${path}/package.json'),true); echo \$j['version'] ?? '0.0.0';" 2>/dev/null || echo "0.0.0"
-    else
-        echo "0.0.0"
-    fi
+    python3 - "$1" <<'PY'
+import json, os, re, sys
+path = sys.argv[1]
+def out(v):
+    if not isinstance(v, str) or not v:
+        sys.exit(1)
+    print(v)
+    sys.exit(0)
+vj = os.path.join(path, "version.json")
+pj = os.path.join(path, "package.json")
+pp = os.path.join(path, "pyproject.toml")
+if os.path.isfile(vj):
+    out(json.load(open(vj)).get("version"))
+if os.path.isfile(pp):
+    import tomllib
+    data = tomllib.load(open(pp, "rb"))
+    out(data.get("project", {}).get("version") or data.get("tool", {}).get("poetry", {}).get("version"))
+if os.path.isfile(pj):
+    out(json.load(open(pj)).get("version"))
+sys.exit(1)
+PY
 }
 
+# bump_version CURRENT TYPE -> prints new version; fails on invalid input.
 bump_version() {
-    local current="$1"
-    local type="$2"
-
-    IFS='.' read -r major minor patch <<< "$current"
-
-    case $type in
+    local current="$1" type="$2" major minor patch
+    [[ "$current" =~ $SEMVER ]] || return 1
+    major=${BASH_REMATCH[1]}; minor=${BASH_REMATCH[2]}; patch=${BASH_REMATCH[3]}
+    case "$type" in
         major) major=$((major + 1)); minor=0; patch=0 ;;
         minor) minor=$((minor + 1)); patch=0 ;;
         patch) patch=$((patch + 1)) ;;
+        *) return 1 ;;
     esac
-
     echo "${major}.${minor}.${patch}"
 }
 
+# Writes the new version into every version source present, including the
+# top-level entries of package-lock.json, so files and the tag stay aligned.
 update_version_file() {
-    local path="$1"
-    local new_version="$2"
-    local date=$(date +%Y-%m-%d)
+    python3 - "$1" "$2" "$(date +%Y-%m-%d)" <<'PY'
+import json, os, re, sys
+path, new, date = sys.argv[1:4]
+def rw_json(name, fn):
+    p = os.path.join(path, name)
+    if not os.path.isfile(p):
+        return
+    with open(p) as fh:
+        data = json.load(fh)
+    fn(data)
+    with open(p, "w") as fh:
+        json.dump(data, fh, indent=4 if name == "version.json" else 2, ensure_ascii=False)
+        fh.write("\n")
+def vj(d):
+    d["version"] = new; d["release_date"] = date; d["updated"] = date
+def pj(d):
+    d["version"] = new
+def lock(d):
+    d["version"] = new
+    if "" in d.get("packages", {}):
+        d["packages"][""]["version"] = new
+rw_json("version.json", vj)
+rw_json("package.json", pj)
+rw_json("package-lock.json", lock)
+pp = os.path.join(path, "pyproject.toml")
+if os.path.isfile(pp):
+    text = open(pp).read()
+    # only the version key inside the [project] or [tool.poetry] table
+    def sub(m):
+        return re.sub(r'(?m)^version\s*=\s*"[^"]*"', 'version = "%s"' % new, m.group(0), count=1)
+    text = re.sub(r'(?ms)^\[(project|tool\.poetry)\]\n.*?(?=^\[|\Z)', sub, text)
+    open(pp, "w").write(text)
+PY
+}
 
-    if [ -f "${path}/version.json" ]; then
-        php -r "
-            \$j = json_decode(file_get_contents('${path}/version.json'), true);
-            \$j['version'] = '${new_version}';
-            \$j['release_date'] = '${date}';
-            \$j['updated'] = '${date}';
-            file_put_contents('${path}/version.json', json_encode(\$j, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . \"\n\");
-        "
-    fi
-
-    if [ -f "${path}/pyproject.toml" ]; then
-        sed -i "s/^version = \".*\"/version = \"${new_version}\"/" "${path}/pyproject.toml"
-    fi
-
-    if [ -f "${path}/package.json" ]; then
-        php -r "
-            \$j = json_decode(file_get_contents('${path}/package.json'), true);
-            \$j['version'] = '${new_version}';
-            file_put_contents('${path}/package.json', json_encode(\$j, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . \"\n\");
-        "
+expected_remote_re() {
+    local github_repo="$1"
+    if [ -n "${RELEASE_EXPECTED_REMOTE:-}" ]; then
+        printf '%s' "$RELEASE_EXPECTED_REMOTE"
+    else
+        local r="${github_repo//./\\.}"
+        printf '^(https://github\\.com/|git@github\\.com:|ssh://git@github\\.com/)%s(\\.git)?$' "$r"
     fi
 }
 
-ensure_remote() {
-    local path="$1"
-    local github_repo="$2"
+# Verifies origin; never adds or rewrites it.
+check_remote() {
+    local path="$1" github_repo="$2" url re
+    url="$(git -C "$path" remote get-url origin 2>/dev/null)" || { echo "no origin remote"; return 1; }
+    re="$(expected_remote_re "$github_repo")"
+    [[ "$url" =~ $re ]] || { echo "origin '$url' is not $github_repo"; return 1; }
+}
 
-    cd "$path"
+# Lists untracked files that are not allowed into a release (NUL-free, one per line).
+disallowed_untracked() {
+    local path="$1" p
+    while IFS= read -r -d '' p; do
+        if [ -n "${RELEASE_ALLOW_UNTRACKED:-}" ] && [[ "$p" =~ $RELEASE_ALLOW_UNTRACKED ]]; then continue; fi
+        printf '%s\n' "$p"
+    done < <(git -C "$path" ls-files -z --others --exclude-standard)
+}
 
-    if ! git remote get-url origin &>/dev/null; then
-        echo -e "  ${YELLOW}Adding remote origin...${NC}"
-        git remote add origin "https://github.com/${github_repo}.git"
-    else
-        # Ensure HTTPS URL (GH CLI uses HTTPS by default)
-        local current_url=$(git remote get-url origin)
-        if [[ "$current_url" == git@* ]]; then
-            echo -e "  ${YELLOW}Switching to HTTPS...${NC}"
-            git remote set-url origin "https://github.com/${github_repo}.git"
+# preflight_repo PATH GITHUB TAG CURRENT -> prints reasons, returns 1 when not releasable.
+preflight_repo() {
+    local path="$1" github="$2" tag="$3" current="$4" ok=0 branch gitdir f bad msg
+    branch="$(git -C "$path" symbolic-ref --quiet --short HEAD 2>/dev/null)" || { echo "    HEAD is detached"; return 1; }
+    if [ "$branch" != "$BRANCH_EXPECTED" ]; then echo "    on branch '$branch', expected '$BRANCH_EXPECTED'"; ok=1; fi
+    gitdir="$(git -C "$path" rev-parse --absolute-git-dir)"
+    for f in MERGE_HEAD CHERRY_PICK_HEAD REVERT_HEAD rebase-merge rebase-apply; do
+        if [ -e "$gitdir/$f" ]; then echo "    git operation in progress ($f)"; ok=1; fi
+    done
+    if [ -n "$(git -C "$path" diff --name-only --diff-filter=U)" ]; then echo "    unmerged paths"; ok=1; fi
+    if ! msg="$(check_remote "$path" "$github")"; then echo "    $msg"; ok=1; fi
+    bad="$(disallowed_untracked "$path")"
+    if [ -n "$bad" ]; then
+        echo "    untracked files would be swept in:"
+        printf '%s\n' "$bad" | sed 's/^/      /'
+        ok=1
+    fi
+    if git -C "$path" rev-parse -q --verify "refs/tags/$tag" >/dev/null; then echo "    tag $tag already exists locally"; ok=1; fi
+    if [ "$ok" -eq 0 ]; then
+        local remote_tag remote_cur remote_head
+        if ! remote_tag="$(git -C "$path" ls-remote --tags origin "refs/tags/$tag")"; then
+            echo "    cannot reach origin"; return 1
+        fi
+        if [ -n "$remote_tag" ]; then echo "    tag $tag already exists on origin"; ok=1; fi
+        # A previous run that tagged v<current> but failed to push must be finished, not bumped again.
+        if git -C "$path" rev-parse -q --verify "refs/tags/v$current" >/dev/null; then
+            remote_cur="$(git -C "$path" ls-remote --tags origin "refs/tags/v$current")"
+            if [ -z "$remote_cur" ]; then
+                echo "    v$current is tagged locally but not on origin: finish it with"
+                echo "      git -C $path push --atomic origin $BRANCH_EXPECTED v$current"
+                ok=1
+            fi
+        fi
+        remote_head="$(git -C "$path" ls-remote origin "refs/heads/$BRANCH_EXPECTED" | cut -f1)"
+        if [ -n "$remote_head" ] && ! git -C "$path" merge-base --is-ancestor "$remote_head" HEAD 2>/dev/null; then
+            echo "    origin/$BRANCH_EXPECTED has commits that are not in the local branch: pull first"; ok=1
         fi
     fi
+    return "$ok"
 }
 
 #===============================================================================
@@ -139,20 +224,19 @@ cmd_status() {
     print_header "Repository Status"
 
     printf "%-25s %-10s %-15s %-20s\n" "REPOSITORY" "VERSION" "BRANCH" "STATUS"
-    printf "%-25s %-10s %-15s %-20s\n" "─────────────────────────" "──────────" "───────────────" "────────────────────"
+    printf "%-25s %-10s %-15s %-20s\n" "-------------------------" "----------" "---------------" "--------------------"
 
+    local name path github has_version required version branch status
     for repo_def in "${REPOS[@]}"; do
-        IFS='|' read -r name path github has_version <<< "$repo_def"
+        IFS='|' read -r name path github has_version required <<< "$repo_def"
 
         if [ -d "$path" ]; then
-            cd "$path"
-            version=$(get_version "$path")
-            branch=$(git branch --show-current 2>/dev/null || echo "N/A")
+            version=$(get_version "$path") || version="?"
+            branch=$(git -C "$path" branch --show-current 2>/dev/null || echo "N/A")
 
-            # Check status
-            if [ -n "$(git status --porcelain 2>/dev/null)" ]; then
+            if [ -n "$(git -C "$path" status --porcelain 2>/dev/null)" ]; then
                 status="${YELLOW}modified${NC}"
-            elif git log origin/${branch}..HEAD 2>/dev/null | grep -q .; then
+            elif git -C "$path" log "origin/${branch}..HEAD" 2>/dev/null | grep -q .; then
                 status="${CYAN}ahead${NC}"
             else
                 status="${GREEN}clean${NC}"
@@ -162,7 +246,7 @@ cmd_status() {
             echo -e "$status"
         else
             printf "%-25s %-10s %-15s " "$name" "N/A" "N/A"
-            echo -e "${RED}not found${NC}"
+            echo -e "${RED}not found${NC} ($required)"
         fi
     done
     echo ""
@@ -171,121 +255,177 @@ cmd_status() {
 cmd_push() {
     print_header "Push All Repositories to GitHub"
 
-    local success=0
-    local failed=0
+    local success=0 failed=0 skipped=0
+    local failures=()
+    local name path github has_version required branch msg
 
     for repo_def in "${REPOS[@]}"; do
-        IFS='|' read -r name path github has_version <<< "$repo_def"
+        IFS='|' read -r name path github has_version required <<< "$repo_def"
 
         if [ ! -d "$path" ]; then
-            echo -e "${YELLOW}Skipping $name (not found)${NC}"
+            if [ "$required" = "required" ]; then
+                echo -e "${RED}$name: not found (required)${NC}"
+                failed=$((failed + 1)); failures+=("$name: not found")
+            else
+                echo -e "${YELLOW}Skipping $name (not found, optional)${NC}"
+                skipped=$((skipped + 1))
+            fi
             continue
         fi
 
         print_repo_header "$name"
-        cd "$path"
 
-        # Ensure remote exists
-        ensure_remote "$path" "$github"
-
-        # Check if there's anything to push
-        branch=$(git branch --show-current 2>/dev/null || echo "main")
-
-        # Check for uncommitted changes
-        if [ -n "$(git status --porcelain 2>/dev/null)" ]; then
-            echo -e "  ${YELLOW}Uncommitted changes detected${NC}"
-            git status --short
-            echo ""
+        if ! msg="$(check_remote "$path" "$github")"; then
+            echo -e "  ${RED}x $msg${NC}"
+            failed=$((failed + 1)); failures+=("$name: $msg")
+            continue
         fi
 
-        # Push
-        echo -e "  Pushing to origin/${branch}..."
-        if git push -u origin "$branch" 2>&1; then
-            echo -e "  ${GREEN}✓ Pushed successfully${NC}"
-            ((success++))
+        if ! branch="$(git -C "$path" symbolic-ref --quiet --short HEAD 2>/dev/null)"; then
+            echo -e "  ${RED}x HEAD is detached${NC}"
+            failed=$((failed + 1)); failures+=("$name: detached HEAD")
+            continue
+        fi
+
+        if [ -n "$(git -C "$path" status --porcelain 2>/dev/null)" ]; then
+            echo -e "  ${YELLOW}Uncommitted changes detected (not pushed):${NC}"
+            git -C "$path" status --short
+        fi
+
+        echo "  Pushing to origin/${branch} with tags..."
+        if git -C "$path" push --follow-tags origin "refs/heads/${branch}" 2>&1 \
+           && git -C "$path" push origin --tags 2>&1; then
+            echo -e "  ${GREEN}Pushed successfully${NC}"
+            success=$((success + 1))
         else
-            echo -e "  ${RED}✗ Push failed${NC}"
-            ((failed++))
+            echo -e "  ${RED}x Push failed${NC}"
+            failed=$((failed + 1)); failures+=("$name: push failed")
         fi
-
-        # Push tags
-        if git tag -l | grep -q .; then
-            echo -e "  Pushing tags..."
-            git push origin --tags 2>&1 || true
-        fi
-
         echo ""
     done
 
-    echo -e "${GREEN}════════════════════════════════════════════════════════════════════${NC}"
-    echo -e "  Pushed: ${GREEN}${success}${NC}  Failed: ${RED}${failed}${NC}"
-    echo -e "${GREEN}════════════════════════════════════════════════════════════════════${NC}"
+    echo "===================================================================="
+    echo -e "  Pushed: ${GREEN}${success}${NC}  Failed: ${RED}${failed}${NC}  Skipped: ${skipped}"
+    if [ "$failed" -gt 0 ]; then
+        printf '  FAILED %s\n' "${failures[@]}"
+        echo "===================================================================="
+        return 1
+    fi
+    echo "===================================================================="
 }
 
 cmd_release() {
     local type="${1:-patch}"
     local msg="${2:-Release update}"
-    local date=$(date +%Y-%m-%d)
+
+    case "$type" in
+        major|minor|patch) ;;
+        *) echo "Invalid release type '$type' (patch|minor|major)"; return 2 ;;
+    esac
+
+    # Feature freeze gate (same host-local gate as the framework release).
+    local G=/usr/share/nginx/workbench/bin/release-freeze-check
+    if [ -x "$G" ]; then "$G" psis "$type" "$msg" || return 1; fi
 
     print_header "Release All Repositories (${type})"
     echo -e "Message: ${msg}"
     echo ""
 
+    # --- Phase 1: preflight every repository; change nothing ---
+    local plan=() problems=0 skipped=0
+    local name path github has_version required current new_version tag
+    echo "Preflight:"
     for repo_def in "${REPOS[@]}"; do
-        IFS='|' read -r name path github has_version <<< "$repo_def"
-
+        IFS='|' read -r name path github has_version required <<< "$repo_def"
         if [ ! -d "$path" ]; then
-            echo -e "${YELLOW}Skipping $name (not found)${NC}"
+            if [ "$required" = "required" ]; then
+                echo -e "  ${RED}x $name: not found (required)${NC}"; problems=$((problems + 1))
+            else
+                echo -e "  ${YELLOW}- $name: not found, optional, skipped${NC}"; skipped=$((skipped + 1))
+            fi
             continue
         fi
-
-        print_repo_header "$name"
-        cd "$path"
-
-        # Ensure remote
-        ensure_remote "$path" "$github"
-
-        # Get and bump version
-        current=$(get_version "$path")
-        new_version=$(bump_version "$current" "$type")
+        if ! current="$(get_version "$path")" || ! new_version="$(bump_version "$current" "$type")"; then
+            echo -e "  ${RED}x $name: no valid X.Y.Z version (read '${current:-}')${NC}"; problems=$((problems + 1))
+            continue
+        fi
         tag="v${new_version}"
+        local pf_out
+        if pf_out="$(preflight_repo "$path" "$github" "$tag" "$current" 2>&1)"; then
+            echo -e "  ${GREEN}ok $name: v${current} -> ${tag}${NC}"
+            plan+=("$name|$path|$has_version|$current|$new_version")
+        else
+            echo -e "  ${RED}x $name:${NC}"; printf '%s\n' "$pf_out"
+            problems=$((problems + 1))
+        fi
+    done
 
-        echo -e "  Version: ${YELLOW}v${current}${NC} → ${GREEN}${tag}${NC}"
+    if [ "$problems" -gt 0 ]; then
+        echo ""
+        echo -e "${RED}RELEASE REFUSED: ${problems} repository problem(s); nothing was changed.${NC}"
+        return 1
+    fi
 
-        # Update version files
+    # --- Phase 2: commit + tag + push, one repository at a time ---
+    local released=() failed=() head remote_head remote_tag entry
+    for entry in "${plan[@]}"; do
+        IFS='|' read -r name path has_version current new_version <<< "$entry"
+        tag="v${new_version}"
+        echo ""
+        print_repo_header "$name  v${current} -> ${tag}"
+
         if [ "$has_version" = "yes" ]; then
             update_version_file "$path" "$new_version"
         fi
 
-        # Git operations
-        git add -A
+        git -C "$path" add -u
+        if [ -n "${RELEASE_ALLOW_UNTRACKED:-}" ]; then
+            local p
+            while IFS= read -r -d '' p; do
+                if [[ "$p" =~ $RELEASE_ALLOW_UNTRACKED ]]; then git -C "$path" add -- "$p"; fi
+            done < <(git -C "$path" ls-files -z --others --exclude-standard)
+        fi
 
-        if git diff --cached --quiet; then
+        echo "  Files in this release commit:"
+        git -C "$path" diff --cached --name-status | sed 's/^/    /'
+
+        if git -C "$path" diff --cached --quiet; then
             echo -e "  ${YELLOW}No changes to commit${NC}"
         else
-            git commit -m "${tag}: ${msg}"
-            echo -e "  ${GREEN}✓ Committed${NC}"
+            git -C "$path" commit -q -m "${tag}: ${msg}"
+        fi
+        git -C "$path" tag -a "${tag}" -m "${msg}"
+
+        if ! git -C "$path" push --atomic origin "refs/heads/${BRANCH_EXPECTED}" "refs/tags/${tag}" 2>&1; then
+            echo -e "  ${RED}x Push rejected; commit and tag are local only${NC}"
+            failed+=("$name ${tag}: push rejected (retry: git -C $path push --atomic origin ${BRANCH_EXPECTED} ${tag})")
+            continue
         fi
 
-        # Create tag
-        if git tag -l | grep -q "^${tag}$"; then
-            echo -e "  ${YELLOW}Tag ${tag} already exists${NC}"
+        head="$(git -C "$path" rev-parse HEAD)"
+        remote_head="$(git -C "$path" ls-remote origin "refs/heads/${BRANCH_EXPECTED}" | cut -f1)" || remote_head=""
+        remote_tag="$(git -C "$path" ls-remote origin "refs/tags/${tag}" | cut -f1)" || remote_tag=""
+        if [ "$remote_head" = "$head" ] && [ "$remote_tag" = "$(git -C "$path" rev-parse "refs/tags/${tag}")" ]; then
+            echo -e "  ${GREEN}Released ${tag}${NC}"
+            released+=("$name ${tag}")
         else
-            git tag -a "${tag}" -m "${msg}"
-            echo -e "  ${GREEN}✓ Tagged ${tag}${NC}"
+            echo -e "  ${RED}x Origin does not match the local release${NC}"
+            failed+=("$name ${tag}: origin mismatch after push")
         fi
-
-        # Push
-        branch=$(git branch --show-current 2>/dev/null || echo "main")
-        git push -u origin "$branch" 2>&1 || echo -e "  ${YELLOW}Push to origin failed (may need to create repo)${NC}"
-        git push origin "${tag}" 2>&1 || true
-
-        echo ""
     done
 
-    echo -e "${GREEN}════════════════════════════════════════════════════════════════════${NC}"
-    echo -e "  ${GREEN}All repositories released!${NC}"
-    echo -e "${GREEN}════════════════════════════════════════════════════════════════════${NC}"
+    echo ""
+    echo "===================================================================="
+    echo "  Released: ${#released[@]}  Failed: ${#failed[@]}  Skipped (optional, missing): ${skipped}"
+    if [ "${#released[@]}" -gt 0 ]; then printf '  ok     %s\n' "${released[@]}"; fi
+    if [ "${#failed[@]}" -gt 0 ]; then
+        printf '  FAILED %s\n' "${failed[@]}"
+        echo "===================================================================="
+        echo -e "${RED}RELEASE INCOMPLETE${NC}"
+        return 1
+    fi
+    echo "===================================================================="
+    echo -e "${GREEN}All repositories released.${NC}"
 }
 
 cmd_help() {
@@ -297,9 +437,10 @@ cmd_help() {
     echo "  $0 release TYPE MSG    Release all repos (TYPE: patch|minor|major)"
     echo ""
     echo "Managed Repositories:"
+    local name path github has_version required
     for repo_def in "${REPOS[@]}"; do
-        IFS='|' read -r name path github has_version <<< "$repo_def"
-        echo "  - $name ($github)"
+        IFS='|' read -r name path github has_version required <<< "$repo_def"
+        echo "  - $name ($github, $required)"
     done
     echo ""
 }

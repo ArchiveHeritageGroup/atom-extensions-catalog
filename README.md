@@ -623,7 +623,7 @@ Developed by **The Archive And Heritage Digital Commons Group**
 
 ## 📄 License
 
-GPL-3.0 - see [LICENSE](LICENSE) for details.
+This catalogue repository: GPL-3.0 - see [LICENSE](LICENSE). The AHG plugins and framework it describes are AGPL-3.0-or-later (see their own repositories). The documentation content licence is not yet settled - see [LICENSING.md](LICENSING.md).
 
 ---
 
