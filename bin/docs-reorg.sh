@@ -1,143 +1,130 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Organise atom-extensions-catalog docs into a consistent IA under /docs
+# Organise atom-extensions-catalog docs into a consistent IA under /docs.
 # Usage:
-#   bin/docs-reorg.sh --dry-run
+#   bin/docs-reorg.sh --dry-run        (default: prints the plan, changes nothing)
 #   bin/docs-reorg.sh --apply
+#   bin/docs-reorg.sh --apply --redirects   (also write "moved" stubs at the old root paths)
 #
-# What it does:
-# - Creates docs/ structure (getting-started, install, user-manual, technical, developer, operations, reference, adr, _inventory)
-# - Moves root MD files into docs/ buckets (keeps root README.md)
-# - Moves docs/technical/* stays in docs/technical/
-# - Generates docs/README.md + section READMEs
-# - Writes redirect stubs in old locations (optional; enabled by default)
+# Works from any working directory and in git worktrees (the repository is found
+# from this script's location). Idempotent and conservative:
+#   - a root document is moved only when its destination does not exist yet;
+#     an existing destination is reported as a CONFLICT and nothing is moved;
+#   - symlinks are never moved, followed or rewritten;
+#   - section READMEs are created only when missing; existing (authored) READMEs
+#     are never overwritten. The page index is kept between
+#     <!-- auto-index:start --> and <!-- auto-index:end --> markers and only
+#     refreshed in READMEs that carry those markers.
+#   - redirect stubs are OFF by default (keeps the repository root clean).
+# Exit status 3 when conflicts were found.
 
 DRY_RUN=1
-WRITE_REDIRECTS=1
+WRITE_REDIRECTS=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --apply) DRY_RUN=0; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
+    --redirects) WRITE_REDIRECTS=1; shift ;;
     --no-redirects) WRITE_REDIRECTS=0; shift ;;
-    *) echo "Unknown arg: $1"; exit 2 ;;
+    *) echo "Unknown arg: $1" >&2; exit 2 ;;
   esac
 done
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(git -C "$SCRIPT_DIR/.." rev-parse --show-toplevel 2>/dev/null)" || { echo "ERROR: not inside a git checkout" >&2; exit 1; }
 cd "$ROOT"
 
-if [[ ! -d ".git" ]]; then
-  echo "ERROR: must run inside repo root (missing .git)."
-  exit 1
-fi
+CONFLICTS=0
+MOVED=()
 
 mkdirp() {
-  if [[ "$DRY_RUN" -eq 1 ]]; then
-    echo "[DRY] mkdir -p $*"
-  else
-    mkdir -p "$@"
-  fi
+  local d
+  for d in "$@"; do
+    [[ -d "$d" ]] && continue
+    if [[ "$DRY_RUN" -eq 1 ]]; then echo "[DRY] mkdir -p $d"; else mkdir -p -- "$d"; fi
+  done
 }
 
 gitmv() {
-  local src="$1"
-  local dst="$2"
-  if [[ "$src" == "$dst" ]]; then return 0; fi
-  if [[ ! -e "$src" ]]; then return 0; fi
-  mkdirp "$(dirname "$dst")"
+  local src="$1" dst="$2"
+  [[ "$src" == "$dst" ]] && return 0
+  [[ -e "$src" || -L "$src" ]] || return 0
+  if [[ -L "$src" ]]; then
+    echo "SKIP symlink (not moved): $src"
+    return 0
+  fi
+  if [[ -e "$dst" || -L "$dst" ]]; then
+    if grep -qF -- "This document moved to: [$dst]($dst)" "$src"; then
+      echo "ALREADY MOVED: $src is a redirect stub for $dst"
+      return 0
+    fi
+    echo "CONFLICT: $src -> $dst (destination exists; nothing moved, resolve by hand)"
+    CONFLICTS=$((CONFLICTS + 1))
+    return 0
+  fi
+  mkdirp "$(dirname -- "$dst")"
   if [[ "$DRY_RUN" -eq 1 ]]; then
     echo "[DRY] git mv $src -> $dst"
   else
-    git mv "$src" "$dst"
+    git mv -- "$src" "$dst"
   fi
+  MOVED+=("$src|$dst")
 }
 
-writefile() {
-  local path="$1"
-  shift
-  local content="$*"
-  mkdirp "$(dirname "$path")"
+# create_if_missing PATH CONTENT : never overwrites an existing file
+create_if_missing() {
+  local path="$1" content="$2"
+  if [[ -e "$path" || -L "$path" ]]; then
+    echo "KEEP existing $path"
+    return 0
+  fi
+  mkdirp "$(dirname -- "$path")"
   if [[ "$DRY_RUN" -eq 1 ]]; then
-    echo "[DRY] write $path"
+    echo "[DRY] create $path"
   else
     printf "%s\n" "$content" > "$path"
   fi
 }
 
+SECTIONS=(getting-started install user-manual technical developer operations reference adr)
+
 # --- Target IA ---
-mkdirp docs/_inventory \
-       docs/getting-started \
-       docs/install \
-       docs/user-manual \
-       docs/technical \
-       docs/developer \
-       docs/operations \
-       docs/reference \
-       docs/adr
+mkdirp docs/getting-started docs/install docs/user-manual docs/technical \
+       docs/developer docs/operations docs/reference docs/adr
 
 # --- Move root-level MD files into docs/ buckets (keep root README.md) ---
-# You currently have: ARCHITECTURE.md, INSTALLATION.md, MEETING-NOTES.md, ROADMAP.md at repo root.
-# Keep root README.md as repo landing page; create docs/README.md for docs landing page.
 gitmv "ARCHITECTURE.md"   "docs/technical/ARCHITECTURE.md"
 gitmv "INSTALLATION.md"   "docs/install/INSTALLATION.md"
 gitmv "MEETING-NOTES.md"  "docs/reference/MEETING-NOTES.md"
 gitmv "ROADMAP.md"        "docs/reference/ROADMAP.md"
 
-# If there are other root *.md files (excluding README.md), move them to reference by default
+# Other root *.md files go to reference, except repository-level documents.
 shopt -s nullglob
 for f in *.md; do
-  [[ "$f" == "README.md" ]] && continue
-  [[ "$f" == "ARCHITECTURE.md" || "$f" == "INSTALLATION.md" || "$f" == "MEETING-NOTES.md" || "$f" == "ROADMAP.md" ]] && continue
+  case "$f" in
+    README.md|LICENSING.md|CONTRIBUTING.md|SECURITY.md|CHANGES*.md) continue ;;
+    ARCHITECTURE.md|INSTALLATION.md|MEETING-NOTES.md|ROADMAP.md) continue ;;
+  esac
   gitmv "$f" "docs/reference/$f"
 done
 shopt -u nullglob
 
-# --- Optional redirect stubs (so old links still resolve in GitHub) ---
-# Note: Redirect stubs only make sense if you keep the old path; since we moved files, we can optionally create new small stubs
-# at the old location with same name pointing to docs path. But that reintroduces root files.
-# Default: keep repo root clean, so redirects are OFF unless you want them.
+# --- Optional redirect stubs, only for files moved in this run ---
 if [[ "$WRITE_REDIRECTS" -eq 1 ]]; then
-  # Only create redirects if the file no longer exists at root AND you want compatibility.
-  # You can turn off with --no-redirects.
-  if [[ ! -f "ARCHITECTURE.md" ]]; then
-    writefile "ARCHITECTURE.md" \
-"# ARCHITECTURE (moved)
+  for m in ${MOVED[@]+"${MOVED[@]}"}; do
+    src="${m%%|*}"; dst="${m#*|}"
+    [[ "$src" == */* ]] && continue   # root files only
+    create_if_missing "$src" "# ${src%.md} (moved)
 
-This document moved to: [docs/technical/ARCHITECTURE.md](docs/technical/ARCHITECTURE.md)
-"
-    if [[ "$DRY_RUN" -eq 0 ]]; then git add "ARCHITECTURE.md"; fi
-  fi
-  if [[ ! -f "INSTALLATION.md" ]]; then
-    writefile "INSTALLATION.md" \
-"# INSTALLATION (moved)
-
-This document moved to: [docs/install/INSTALLATION.md](docs/install/INSTALLATION.md)
-"
-    if [[ "$DRY_RUN" -eq 0 ]]; then git add "INSTALLATION.md"; fi
-  fi
-  if [[ ! -f "MEETING-NOTES.md" ]]; then
-    writefile "MEETING-NOTES.md" \
-"# MEETING NOTES (moved)
-
-This document moved to: [docs/reference/MEETING-NOTES.md](docs/reference/MEETING-NOTES.md)
-"
-    if [[ "$DRY_RUN" -eq 0 ]]; then git add "MEETING-NOTES.md"; fi
-  fi
-  if [[ ! -f "ROADMAP.md" ]]; then
-    writefile "ROADMAP.md" \
-"# ROADMAP (moved)
-
-This document moved to: [docs/reference/ROADMAP.md](docs/reference/ROADMAP.md)
-"
-    if [[ "$DRY_RUN" -eq 0 ]]; then git add "ROADMAP.md"; fi
-  fi
+This document moved to: [$dst]($dst)"
+    if [[ "$DRY_RUN" -eq 0 && -f "$src" ]]; then git add -- "$src"; fi
+  done
 fi
 
-# --- Generate docs landing README ---
-writefile "docs/README.md" \
-"# Documentation
+# --- Landing and section READMEs: created only when missing ---
+create_if_missing "docs/README.md" "# Documentation
 
 This folder contains documentation for the **AHG Extensions Catalog** and related guidance.
 
@@ -150,93 +137,62 @@ This folder contains documentation for the **AHG Extensions Catalog** and relate
 - [Developer](developer/README.md)
 - [Operations](operations/README.md)
 - [Reference](reference/README.md)
-- [ADRs](adr/README.md)
+- [ADRs](adr/README.md)"
 
-## Inventory
+declare -A TITLES=(
+  [getting-started]="Getting Started|Start here for high-level orientation and quickstart material."
+  [install]="Installation|Installation, setup, upgrades and deployment notes."
+  [user-manual]="User Manual|Task-based guidance for end users (workflows, screens, roles)."
+  [technical]="Technical Manual|Architecture, internals and implementation notes."
+  [developer]="Developer|Contribution, SDKs, extension development and integration notes."
+  [operations]="Operations|Monitoring, backups, maintenance, cron/scheduler, and runbooks."
+  [reference]="Reference|Static reference docs, meeting notes, roadmaps, compatibility matrices, etc."
+  [adr]="Architecture Decision Records|Design decisions captured as ADRs."
+)
+for s in "${SECTIONS[@]}"; do
+  t="${TITLES[$s]}"
+  create_if_missing "docs/$s/README.md" "# ${t%%|*}
 
-- [_inventory](_inventory/) — committed runtime inventories (routes, schedules, config keys, etc.)
-"
+${t#*|}
 
-# --- Section READMEs (minimal but stable) ---
-writefile "docs/getting-started/README.md" \
-"# Getting Started
+<!-- auto-index:start -->
+<!-- auto-index:end -->"
+done
 
-Start here for high-level orientation and quickstart material.
-"
-writefile "docs/install/README.md" \
-"# Installation
-
-Installation, setup, upgrades and deployment notes.
-"
-writefile "docs/user-manual/README.md" \
-"# User Manual
-
-Task-based guidance for end users (workflows, screens, roles).
-"
-writefile "docs/technical/README.md" \
-"# Technical Manual
-
-Architecture, internals and implementation notes.
-"
-writefile "docs/developer/README.md" \
-"# Developer
-
-Contribution, SDKs, extension development and integration notes.
-"
-writefile "docs/operations/README.md" \
-"# Operations
-
-Monitoring, backups, maintenance, cron/scheduler, and runbooks.
-"
-writefile "docs/reference/README.md" \
-"# Reference
-
-Static reference docs, meeting notes, roadmaps, compatibility matrices, etc.
-"
-writefile "docs/adr/README.md" \
-"# Architecture Decision Records
-
-Design decisions captured as ADRs.
-"
-
-# --- Index existing markdown in each section (append list) ---
-# This builds a list of pages under each section.
+# --- Page index between markers (regular files only, no symlinks) ---
 index_section() {
-  local sec="$1"
-  local readme="docs/$sec/README.md"
-  local tmp
-  tmp="$(mktemp)"
-  if [[ "$DRY_RUN" -eq 0 ]]; then
-    cp "$readme" "$tmp"
-  else
-    # in dry-run, just show what we'd do
-    tmp="/dev/null"
+  local sec="$1" readme="docs/$1/README.md" list="" f rel
+  if [[ ! -f "$readme" || -L "$readme" ]]; then
+    [[ "$DRY_RUN" -eq 1 ]] && echo "[DRY] would index $readme after creating it"
+    return 0
   fi
-
-  local list=""
+  if ! grep -q '<!-- auto-index:start -->' "$readme"; then
+    echo "KEEP $readme (no auto-index markers; authored content left alone)"
+    return 0
+  fi
   while IFS= read -r -d '' f; do
-    local rel="${f#docs/$sec/}"
+    rel="${f#docs/"$sec"/}"
     [[ "$rel" == "README.md" ]] && continue
     list+="- [${rel}](./${rel})"$'\n'
   done < <(find "docs/$sec" -maxdepth 2 -type f -name "*.md" -print0 2>/dev/null | sort -z)
 
-  if [[ -n "$list" ]]; then
-    if [[ "$DRY_RUN" -eq 1 ]]; then
-      echo "[DRY] would append page index to $readme"
-    else
-      # remove any previous auto-index block
-      perl -0777 -i -pe 's/\n## Pages\n.*?\n(?=\z)//s' "$readme" || true
-      printf "\n## Pages\n\n%s\n" "$list" >> "$readme"
-    fi
+  if [[ "$DRY_RUN" -eq 1 ]]; then
+    echo "[DRY] refresh page index in $readme ($(printf '%s' "$list" | grep -c . || true) page(s))"
+  else
+    LIST="$list" perl -0777 -i -pe 's/(<!-- auto-index:start -->\n).*?(<!-- auto-index:end -->)/$1$ENV{LIST}$2/s' "$readme"
   fi
 }
 
-for s in getting-started install user-manual technical developer operations reference adr; do
+for s in "${SECTIONS[@]}"; do
   index_section "$s"
 done
 
+if [[ "$CONFLICTS" -gt 0 ]]; then
+  echo "$CONFLICTS conflict(s): nothing was moved for those paths. Resolve them by hand."
+fi
 if [[ "$DRY_RUN" -eq 1 ]]; then
   echo "DRY RUN complete. Re-run with: bin/docs-reorg.sh --apply"
 else
   echo "Apply complete. Review git status, then commit."
 fi
+[[ "$CONFLICTS" -eq 0 ]] || exit 3

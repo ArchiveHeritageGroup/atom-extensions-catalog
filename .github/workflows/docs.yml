@@ -1,0 +1,65 @@
+# Documentation and landing checks.
+#
+# Manual trigger only for now: nothing runs automatically until the owner
+# uncomments the push / pull_request triggers below. The docs build is not yet
+# clean under --strict (broken links and missing images in docs/), so turning
+# it on before those are fixed would fail every run.
+name: docs
+
+on:
+  workflow_dispatch:
+  # push:
+  #   branches: [main]
+  # pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out catalogue
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # git-revision-date-localized needs history
+          path: atom-extensions-catalog
+
+      - name: Check out plugins (read by the landing checker)
+        uses: actions/checkout@v4
+        with:
+          repository: ArchiveHeritageGroup/atom-ahg-plugins
+          path: atom-ahg-plugins
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned docs toolchain
+        working-directory: atom-extensions-catalog
+        run: python -m pip install -r requirements.txt
+
+      - name: Shell syntax of release and inventory scripts
+        working-directory: atom-extensions-catalog
+        run: |
+          for f in bin/release bin/release-all bin/inventory-lib.sh bin/inventory-sync.sh \
+                   bin/inventory-sync-psis.sh bin/docs-reorg.sh bin/docs-links-rewrite.sh; do
+            bash -n "$f"
+          done
+
+      - name: MkDocs strict build
+        working-directory: atom-extensions-catalog
+        run: mkdocs build --strict -d "$RUNNER_TEMP/site"
+
+      - name: Landing checker refusals
+        working-directory: atom-extensions-catalog
+        env:
+          AHG_PLUGINS_DIR: ${{ github.workspace }}/atom-ahg-plugins
+        run: python3 landing/test_build.py
+
+      - name: Landing build checks
+        working-directory: atom-extensions-catalog
+        env:
+          AHG_PLUGINS_DIR: ${{ github.workspace }}/atom-ahg-plugins
+        run: python3 landing/build.py

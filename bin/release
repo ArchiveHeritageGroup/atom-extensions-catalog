@@ -1,41 +1,154 @@
 #!/bin/bash
-set -e
-
-cd "$(dirname "$0")/.."
+#===============================================================================
+# atom-extensions-catalog - release
+#===============================================================================
+# Usage: ./bin/release [major|minor|patch] [message]
+#
+# House convention: a release commits the working tree (edited docs, landing
+# pages and so on), bumps version.json, tags vX.Y.Z and pushes branch and tag.
+#
+# Before anything changes, the script refuses when:
+#   - the release type or the current version is not strict X.Y.Z semver;
+#   - HEAD is not on the release branch (RELEASE_BRANCH, default main);
+#   - a merge, rebase, cherry-pick or conflict is in progress;
+#   - origin is not the expected repository (RELEASE_EXPECTED_REMOTE, an ERE);
+#   - the new tag already exists locally or on origin;
+#   - an untracked file outside the allow-list would be swept in
+#     (extra allowed paths: RELEASE_ALLOW_UNTRACKED, an ERE on the path).
+# It prints the exact file list it is about to commit, pushes branch and tag in
+# one atomic push, checks the remote hashes and exits non-zero on any failure.
+#===============================================================================
+set -euo pipefail
 
 TYPE=${1:-patch}
 MSG=${2:-"Release update"}
 
-# Read current version
-CURRENT=$(grep -o '"version": "[^"]*"' version.json | cut -d'"' -f4)
-IFS='.' read -r MAJOR MINOR PATCH <<< "$CURRENT"
+usage() { echo "Usage: $0 [major|minor|patch] [message]"; exit 1; }
+die() { echo "RELEASE REFUSED: $*" >&2; exit 1; }
 
-case $TYPE in
+case "$TYPE" in
+    major|minor|patch) ;;
+    *) usage ;;
+esac
+
+# Feature freeze gate (same host-local gate as the framework release). Runs before anything changes.
+G=/usr/share/nginx/workbench/bin/release-freeze-check
+if [ -x "$G" ]; then "$G" psis "$TYPE" "$MSG" || exit 1; fi
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(git -C "$SCRIPT_DIR/.." rev-parse --show-toplevel 2>/dev/null)" || die "not inside a git checkout"
+cd "$ROOT"
+
+BRANCH_EXPECTED=${RELEASE_BRANCH:-main}
+REMOTE_EXPECTED=${RELEASE_EXPECTED_REMOTE:-'^(https://github\.com/|git@github\.com:|ssh://git@github\.com/)ArchiveHeritageGroup/atom-extensions-catalog(\.git)?$'}
+# Untracked paths a release may add. docs/_inventory is deliberately excluded:
+# runtime inventories never go into the public repository.
+ALLOW_UNTRACKED='^(docs/|landing/(content|public)/|catalog\.json$|llms\.txt$|mkdocs\.yml$)'
+DENY_UNTRACKED='^docs/_inventory/|(^|/)\.env|\.(key|pem|p12|sql|sqlite|log)$'
+
+#--- branch and in-progress operations ---------------------------------------
+BRANCH="$(git symbolic-ref --quiet --short HEAD 2>/dev/null)" || die "HEAD is detached; check out ${BRANCH_EXPECTED} first"
+[ "$BRANCH" = "$BRANCH_EXPECTED" ] || die "on branch '${BRANCH}', releases are made from '${BRANCH_EXPECTED}' (set RELEASE_BRANCH to override)"
+
+GITDIR="$(git rev-parse --git-dir)"
+for f in MERGE_HEAD CHERRY_PICK_HEAD REVERT_HEAD rebase-merge rebase-apply; do
+    if [ -e "$GITDIR/$f" ]; then die "a git operation is in progress ($f); finish or abort it first"; fi
+done
+[ -z "$(git diff --name-only --diff-filter=U)" ] || die "unmerged paths present"
+
+#--- remote ------------------------------------------------------------------
+ORIGIN="$(git remote get-url origin 2>/dev/null)" || die "no origin remote"
+[[ "$ORIGIN" =~ $REMOTE_EXPECTED ]] || die "origin '${ORIGIN}' is not the expected repository"
+
+#--- version -----------------------------------------------------------------
+[ -f version.json ] || die "version.json not found"
+CURRENT="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' version.json)" \
+    || die "version.json has no readable version"
+SEMVER='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+[[ "$CURRENT" =~ $SEMVER ]] || die "current version '${CURRENT}' is not X.Y.Z"
+MAJOR=${BASH_REMATCH[1]}; MINOR=${BASH_REMATCH[2]}; PATCH=${BASH_REMATCH[3]}
+
+case "$TYPE" in
     major) MAJOR=$((MAJOR + 1)); MINOR=0; PATCH=0 ;;
     minor) MINOR=$((MINOR + 1)); PATCH=0 ;;
     patch) PATCH=$((PATCH + 1)) ;;
-    *) echo "Usage: $0 [major|minor|patch] [message]"; exit 1 ;;
 esac
-
 NEW="${MAJOR}.${MINOR}.${PATCH}"
 TAG="v${NEW}"
 DATE=$(date +%Y-%m-%d)
 
-# Update version.json
-cat > version.json << EOF
-{
-    "version": "${NEW}",
-    "name": "atom-extensions-catalog",
-    "updated": "${DATE}"
-}
-EOF
+# The tag for the CURRENT version should exist; warn (do not refuse) when it does not.
+git rev-parse -q --verify "refs/tags/v${CURRENT}" >/dev/null \
+    || echo "WARNING: no local tag v${CURRENT} for the current version.json; check for drift." >&2
 
-echo "Releasing ${TAG}: ${MSG}"
+if git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then die "tag ${TAG} already exists locally"; fi
+REMOTE_TAGS="$(git ls-remote --tags origin "refs/tags/${TAG}")" || die "cannot reach origin to check tag ${TAG}"
+[ -z "$REMOTE_TAGS" ] || die "tag ${TAG} already exists on origin"
+if git rev-parse -q --verify "refs/tags/v${CURRENT}" >/dev/null && [ -z "$(git ls-remote --tags origin "refs/tags/v${CURRENT}")" ]; then
+    die "v${CURRENT} is tagged locally but not on origin; finish that release first: git push --atomic origin ${BRANCH} v${CURRENT}"
+fi
+REMOTE_HEAD="$(git ls-remote origin "refs/heads/${BRANCH}" | cut -f1)"
+if [ -n "$REMOTE_HEAD" ] && ! git merge-base --is-ancestor "$REMOTE_HEAD" HEAD 2>/dev/null; then
+    die "origin/${BRANCH} has commits that are not in the local branch; pull first"
+fi
 
-git add -A
-git commit -m "${TAG}: ${MSG}"
+#--- what would be committed -------------------------------------------------
+BAD=()
+ADD=()
+while IFS= read -r -d '' p; do
+    if [[ "$p" =~ $DENY_UNTRACKED ]]; then
+        BAD+=("$p")
+    elif [[ "$p" =~ $ALLOW_UNTRACKED ]] || { [ -n "${RELEASE_ALLOW_UNTRACKED:-}" ] && [[ "$p" =~ $RELEASE_ALLOW_UNTRACKED ]]; }; then
+        ADD+=("$p")
+    else
+        BAD+=("$p")
+    fi
+done < <(git ls-files -z --others --exclude-standard)
+
+if [ "${#BAD[@]}" -gt 0 ]; then
+    echo "RELEASE REFUSED: untracked files outside the release allow-list would be swept in:" >&2
+    printf '  %s\n' "${BAD[@]}" >&2
+    echo "Commit, ignore or remove them first (or extend RELEASE_ALLOW_UNTRACKED)." >&2
+    exit 1
+fi
+
+#--- change ------------------------------------------------------------------
+python3 - "$NEW" "$DATE" <<'PY'
+import json, sys
+path = "version.json"
+with open(path) as fh:
+    data = json.load(fh)
+data["version"] = sys.argv[1]
+data["updated"] = sys.argv[2]
+with open(path, "w") as fh:
+    json.dump(data, fh, indent=4)
+    fh.write("\n")
+PY
+
+git add -u
+if [ "${#ADD[@]}" -gt 0 ]; then git add -- "${ADD[@]}"; fi
+
+echo "Releasing ${TAG} (from v${CURRENT}) on ${BRANCH}: ${MSG}"
+echo "Files in this release commit:"
+git diff --cached --name-status | sed 's/^/  /'
+
+git commit -q -m "${TAG}: ${MSG}"
 git tag -a "${TAG}" -m "${MSG}"
-git push origin main
-git push origin "${TAG}"
 
-echo "✓ Released ${TAG}"
+#--- publish -----------------------------------------------------------------
+if ! git push --atomic origin "refs/heads/${BRANCH}" "refs/tags/${TAG}"; then
+    echo "RELEASE FAILED: push of ${BRANCH} and ${TAG} was rejected; nothing was published." >&2
+    echo "The commit and tag exist locally. Fix the cause, then: git push --atomic origin ${BRANCH} ${TAG}" >&2
+    exit 1
+fi
+
+LOCAL_HEAD="$(git rev-parse HEAD)"
+LOCAL_TAG="$(git rev-parse "refs/tags/${TAG}")"
+REMOTE_HEAD="$(git ls-remote origin "refs/heads/${BRANCH}" | cut -f1)"
+REMOTE_TAG="$(git ls-remote origin "refs/tags/${TAG}" | cut -f1)"
+if [ "$REMOTE_HEAD" != "$LOCAL_HEAD" ] || [ "$REMOTE_TAG" != "$LOCAL_TAG" ]; then
+    echo "RELEASE FAILED: origin does not match the local release (branch ${REMOTE_HEAD:-missing}, tag ${REMOTE_TAG:-missing})." >&2
+    exit 1
+fi
+
+echo "Released ${TAG} (origin ${BRANCH} at ${LOCAL_HEAD:0:12})"
