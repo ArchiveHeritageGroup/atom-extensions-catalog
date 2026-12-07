@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+    <!-- Site-scoped registration on document libraries (list template 101).
+         Replace the three property values for each install; see README. -->
+    <CustomAction
+        Title="AtomArchivePush"
+        RegistrationId="101"
+        RegistrationType="List"
+        Location="ClientSideExtension.ListViewCommandSet.CommandBar"
+        ClientSideComponentId="3a2d9ca4-86e3-4e2a-b2bb-085a12a3160f"
+        ClientSideComponentProperties="{&quot;atomBaseUrl&quot;:&quot;https://archive.example.org&quot;,&quot;atomTenantId&quot;:&quot;1&quot;,&quot;atomApiResource&quot;:&quot;api://00000000-0000-0000-0000-000000000000&quot;}">
+    </CustomAction>
+</Elements>

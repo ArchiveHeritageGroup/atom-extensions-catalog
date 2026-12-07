@@ -1,32 +1,19 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/spfx/command-set-extension-manifest.schema.json",
-  "id": "8b1f0c80-6e2a-4f44-9b9a-archive-push-100",
+  "id": "3a2d9ca4-86e3-4e2a-b2bb-085a12a3160f",
   "alias": "AtomArchivePushCommandSet",
   "componentType": "Extension",
   "extensionType": "ListViewCommandSet",
   "version": "*",
   "manifestVersion": 2,
-  "loaderConfig": {
-    "internalModuleBaseUrls": ["HTTPS://SPCLIENTSIDEASSETLIBRARY/"],
-    "entryModuleId": "atom-archive-push",
-    "scriptResources": {
-      "atom-archive-push": {
-        "type": "path",
-        "path": "atom-archive-push.js"
-      },
-      "AtomArchivePushCommandSetStrings": {
-        "type": "localizedString",
-        "paths": {
-          "default": "loc/en-us.js"
-        }
-      }
-    }
-  },
   "items": {
     "ATOM_PUSH": {
-      "title": { "default": "Send to Archive" },
-      "iconImageUrl": "icons/cloud-upload.png",
+      "title": {
+        "default": "Send to Archive"
+      },
+      "iconImageUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHBhdGggZmlsbD0iIzEwMzczRSIgZD0iTTEyLjUgNi4xQTQuNSA0LjUgMCAwIDAgMy44IDcgMyAzIDAgMCAwIDQgMTNoM3YtM0g1LjVMOCA3LjUgMTAuNSAxMEg5djNoMy41YTMuNSAzLjUgMCAwIDAgMC02Ljl6Ii8+PC9zdmc+",
       "type": "command"
     }
-  }
+  },
+  "requiresCustomScript": false
 }

@@ -126,7 +126,7 @@ Public methods: `runForJob()`
 ### `GraphClientService`  
 `lib/Services/GraphClientService.php`
 
-Public methods: `acquireToken()`, `acquireOboToken()`, `get()`, `post()`, `patch()`, `delete()`, `downloadDriveItem()`, `downloadDriveItemByDriveId()`, `getListItemFields()`
+Public methods: `acquireToken()`, `acquireOboToken()`, `get()`, `post()`, `patch()`, `delete()`, `downloadDriveItem()`, `downloadDriveItemByDriveId()`, `getListItemFields()` (app-only), and `getAsUser()`, `downloadDriveItemAsUser()` (delegated, on-behalf-of; never fall back to the app token)
 
 ### `GraphTokenValidatorService`  
 `lib/Services/GraphTokenValidatorService.php`

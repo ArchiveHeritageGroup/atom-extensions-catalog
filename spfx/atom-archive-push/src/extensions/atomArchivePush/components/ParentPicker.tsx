@@ -1,30 +1,46 @@
 import * as React from 'react';
 import { TextField } from '@fluentui/react';
-import { AtomClient } from '../services/AtomClient';
+import * as strings from 'AtomArchivePushCommandSetStrings';
+import { parseId } from '../services/format';
 
 export interface IParentPickerProps {
-  client: AtomClient;
-  repositoryId?: number;
-  onSelect: (parentId: number | undefined) => void;
+  /** Library default from the projection. */
+  defaultId: number | null;
+  disabled?: boolean;
+  /** undefined = library default / top level; null = the text is not a valid id. */
+  onChange: (parentId: number | undefined | null) => void;
+}
+
+interface IParentPickerState {
+  text: string;
 }
 
 /**
- * Free-text input for parent IO id. Phase 2.B v1.
+ * Parent description id. Strict positive whole number or blank; invalid text
+ * is reported as null so the dialog blocks submit. The archive checks that the
+ * parent exists, is in the chosen repository and that the user may add to it.
  *
- * Phase 2.B.1 enhancement: replace with autocomplete that calls
- * /api/v2/informationobjects?q=&repository_id= and shows title + slug + level.
- * That endpoint exists on the AtoM apiv2 module already; just needs wiring.
+ * ponytail: plain id entry; an autocomplete over the archive's descriptions
+ * is the upgrade once a search endpoint is agreed for this client.
  */
-export class ParentPicker extends React.Component<IParentPickerProps> {
+export class ParentPicker extends React.Component<IParentPickerProps, IParentPickerState> {
+  public state: IParentPickerState = { text: '' };
+
   public render(): React.ReactElement {
+    const parsed = parseId(this.state.text);
     return (
       <TextField
-        label="Parent information object id (optional)"
-        placeholder="Leave blank for top-level"
-        type="number"
+        label={strings.Parent}
+        description={strings.ParentHelp}
+        placeholder={this.props.defaultId !== null ? String(this.props.defaultId) : ''}
+        inputMode="numeric"
+        value={this.state.text}
+        disabled={this.props.disabled}
+        errorMessage={parsed === null ? strings.InvalidId : undefined}
         onChange={(_, value) => {
-          const v = value && value.trim() !== '' ? parseInt(value, 10) : undefined;
-          this.props.onSelect(Number.isNaN(v as number) ? undefined : v);
+          const text = value || '';
+          this.setState({ text });
+          this.props.onChange(parseId(text));
         }}
       />
     );
