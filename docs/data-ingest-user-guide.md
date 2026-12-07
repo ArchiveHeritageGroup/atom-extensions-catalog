@@ -284,8 +284,14 @@ Download pre-built CSV templates for each GLAM sector from the dashboard:
 | Format | Extension | Description |
 |--------|-----------|-------------|
 | CSV | .csv | Comma/tab/semicolon delimited data |
+| Excel | .xlsx, .xls | One worksheet, read like a CSV |
 | ZIP | .zip | Archive containing CSV + digital objects |
-| EAD XML | .xml | Encoded Archival Description finding aid |
+| EAD XML | .xml | EAD 2002 or EAD3 finding aid, read with its hierarchy |
+| ONIX XML | .xml | ONIX for Books message (library sector) |
+
+: Upload formats
+
+**EAD finding aids.** The top description (`<archdesc>`) and every component (`<c>` or `<c01>` to `<c12>`) become one row each, linked to their parent, so the commit rebuilds the tree: under the parent chosen in step 1, or at top level. The rows already carry AtoM's field names, so the mapping step matches them without help. Read from each description: reference code, title, level, extent, creators, dates (the text as written, and start and end dates from the `normal` attribute or EAD3 structured dates), the ISAD(G) notes (scope and content, archival history, acquisition, appraisal, accruals, arrangement, access and reproduction conditions, physical characteristics, finding aids, location of originals and copies, related units), the subject, place, name and genre access points, and the repository. Not read: digital object links (`<dao>`), biographical history (in AtoM this belongs to the creator's authority record) and the finding aid's own header. A date written only as text, such as "c. 1925", is kept as text and the validation step warns that it has no start date.
 
 ### Digital Object Formats (within ZIP)
 

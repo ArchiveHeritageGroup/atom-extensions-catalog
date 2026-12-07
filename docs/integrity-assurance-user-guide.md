@@ -333,8 +333,13 @@ When a hold is placed:
 
 ### Releasing a Hold
 
-Click the unlock icon next to an active hold. When released:
-- The hold is marked as "released" with the releaser's name and timestamp
+Releasing a hold takes two administrators.
+
+1. Click the unlock icon next to an active hold, give the reason and send the request.
+2. A **different** administrator opens Legal Holds and chooses **Approve** or **Refuse** on that request. You cannot approve your own request, and the person who asked can withdraw it while it is waiting.
+
+When the release is approved:
+- The hold is marked as "released" with the approver's name and timestamp, and the request keeps who asked, why and when
 - If no other active holds exist on the record, disposition queue entries revert to "eligible"
 - A ledger entry is created for audit purposes
 
@@ -491,8 +496,8 @@ php symfony integrity:retention --process-queue
 # Place a legal hold
 php symfony integrity:retention --hold=12345 --reason="Legal investigation"
 
-# Release a legal hold
-php symfony integrity:retention --release=1
+# Releasing a hold is not done here: it needs a reason and a second
+# administrator, on the Legal Holds page.
 ```
 
 ## REST API
@@ -530,7 +535,7 @@ All paginated endpoints return: `{success: true, total: N, limit: N, skip: N, da
 | `/api/integrity/schedule/:id/toggle` | POST | — | Enable/disable schedule |
 | `/api/integrity/retention/scan` | POST | `policy_id` (optional) | Scan for eligible dispositions |
 | `/api/integrity/hold/place` | POST | `information_object_id`, `reason` | Place a legal hold |
-| `/api/integrity/hold/:id/release` | POST | — | Release a legal hold |
+| `/api/integrity/hold/:id/release` | POST | `reason` (request), or `release_id` and `decision` (approve or refuse) | Ask for or decide a hold release (a second administrator decides) |
 
 ### Example Usage
 
