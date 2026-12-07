@@ -1,7 +1,33 @@
 define([], function() {
   return {
     "Title": "Send to Archive",
-    "PushButton": "Push to AtoM",
-    "Cancel": "Cancel"
+    "NothingSelected": "Select one or more files (not folders) first.",
+    "NotConfigured": "Send to Archive is not set up correctly for this site. Ask your SharePoint administrator.",
+    "NotALibrary": "Send to Archive works in document libraries only.",
+    "SelectedCount": "{0} document(s) selected",
+    "Loading": "Reading the selected documents...",
+    "Submitting": "Sending to the archive...",
+    "Repository": "Repository",
+    "RepositoryFixed": "Repository {0} (set for this library)",
+    "RepositoryHelp": "Archive repository id. Leave blank to use the library default.",
+    "Parent": "Parent description id (optional)",
+    "ParentHelp": "Leave blank to create top-level descriptions.",
+    "InvalidId": "Enter a positive whole number, or leave it blank.",
+    "ReviewItem": "Document to review",
+    "Reviewed": "Reviewed {0} of {1} documents",
+    "ApplyToAll": "Use this value for all documents",
+    "ComplianceTag": "Retention label: {0}",
+    "NoEditableFields": "There are no fields to edit for this document.",
+    "PushButton": "Send to archive",
+    "Cancel": "Cancel",
+    "Close": "Close",
+    "CheckAgain": "Check again",
+    "Retry": "Try again",
+    "JobQueued": "Archive job {0} is queued.",
+    "JobRunning": "Archive job {0} is running.",
+    "JobCompleted": "The documents were added to the archive (job {0}).",
+    "JobFailed": "Archive job {0} failed. An archive administrator can see the details.",
+    "JobTimeout": "Archive job {0} is still running. You can close this and check later, or check again now.",
+    "ReviewAllFirst": "Review every document before sending."
   };
 });

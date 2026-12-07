@@ -3,94 +3,108 @@ import {
   BaseListViewCommandSet,
   Command,
   IListViewCommandSetExecuteEventParameters,
-  ListViewStateChangedEventArgs,
+  RowAccessor,
 } from '@microsoft/sp-listview-extensibility';
 import { Dialog } from '@microsoft/sp-dialog';
 import * as React from 'react';
 import * as ReactDOM from 'react-dom';
+import * as strings from 'AtomArchivePushCommandSetStrings';
 import { PushDialog } from './components/PushDialog';
-import { AtomClient } from './services/AtomClient';
+import { AtomClient, ISpLocation } from './services/AtomClient';
 
+/**
+ * Set per install in ClientSideComponentProperties (sharepoint/assets/*.xml)
+ * or with the tenant-wide extensions list. See README.
+ */
 export interface IAtomArchivePushCommandSetProperties {
-  // Tenant config injected via package-solution.json or property pane.
-  // For now we rely on web-part-property tenant binding; runtime uses
-  // properties.atomBaseUrl set by tenant admin during install.
+  /** Archive URL, https, may include a path prefix (https://example.org/atom). */
   atomBaseUrl?: string;
+  /** sharepoint_tenant.id of this tenant in the archive (a positive integer). */
   atomTenantId?: string;
+  /** AtoM API Application ID URI the token is requested for (api://<client-id>). */
+  atomApiResource?: string;
 }
 
 const LOG_SOURCE = 'AtomArchivePushCommandSet';
+
+/** Folders cannot be archived; FSObjType is "1" for a folder, "0" for a file. */
+function isFile(row: RowAccessor): boolean {
+  return String(row.getValueByName('FSObjType')) === '0';
+}
 
 export default class AtomArchivePushCommandSet
   extends BaseListViewCommandSet<IAtomArchivePushCommandSetProperties> {
 
   public onInit(): Promise<void> {
     Log.info(LOG_SOURCE, 'Initialized AtomArchivePushCommandSet');
-
-    const cmd: Command = this.tryGetCommand('ATOM_PUSH');
-    if (cmd) {
-      cmd.visible = false;
-    }
+    this.updateCommand();
+    this.context.listView.listViewStateChangedEvent.add(this, this.onListViewStateChanged);
     return Promise.resolve();
   }
 
-  public onListViewUpdated(event: ListViewStateChangedEventArgs): void {
-    const cmd: Command = this.tryGetCommand('ATOM_PUSH');
-    if (cmd) {
-      // Only enabled when at least one row is selected
-      cmd.visible = event.target?.selectedRows?.length > 0;
-    }
-  }
-
-  public async onExecute(event: IListViewCommandSetExecuteEventParameters): Promise<void> {
+  public onExecute(event: IListViewCommandSetExecuteEventParameters): void {
     if (event.itemId !== 'ATOM_PUSH') {
       return;
     }
 
-    const selected = event.selectedRows ?? [];
+    const selected = (this.context.listView.selectedRows || []).filter(isFile);
     if (selected.length === 0) {
-      Dialog.alert('No items selected.');
+      Dialog.alert(strings.NothingSelected).catch(() => undefined);
       return;
     }
 
-    // Acquire AAD bearer token for AtoM API.
-    // The tenant admin must register the AtoM API as a known endpoint via
-    // webApiPermissionRequests in package-solution.json. SPFx then mints
-    // tokens scoped to that audience automatically.
-    const atomBaseUrl = this.properties.atomBaseUrl;
-    const atomTenantId = this.properties.atomTenantId;
-    if (!atomBaseUrl || !atomTenantId) {
-      Dialog.alert('AtoM Archive Push is not configured. Tenant admin must set atomBaseUrl and atomTenantId.');
+    let client: AtomClient;
+    try {
+      client = new AtomClient(
+        this.context,
+        this.properties.atomBaseUrl || '',
+        this.properties.atomApiResource || '',
+        /^[1-9]\d{0,9}$/.test(this.properties.atomTenantId || '') ? Number(this.properties.atomTenantId) : 0,
+      );
+    } catch (e) {
+      Dialog.alert(`${strings.NotConfigured} ${(e as Error).message}`).catch(() => undefined);
       return;
     }
 
-    const atomClient = new AtomClient(this.context, atomBaseUrl, parseInt(atomTenantId, 10));
+    const pc = this.context.pageContext;
+    if (!pc.list) {
+      Dialog.alert(strings.NotALibrary).catch(() => undefined);
+      return;
+    }
+    // Graph's composite site id: hostname,site collection id,web id.
+    const location: ISpLocation = {
+      site_id: `${new URL(pc.web.absoluteUrl).hostname},${pc.site.id.toString()},${pc.web.id.toString()}`,
+      list_id: pc.list.id.toString(),
+    };
+    const items = selected
+      .map((row) => ({ listItemId: Number(row.getValueByName('ID')), name: String(row.getValueByName('FileLeafRef') || '') }))
+      .filter((i) => i.listItemId > 0 && Math.floor(i.listItemId) === i.listItemId);
 
-    // Build item references from the selected rows. SP gives us file refs;
-    // we forward them to AtoM which will fetch via Graph (OBO).
-    const items = selected.map((row) => ({
-      site_id: this.context.pageContext.site.id.toString(),
-      drive_id: row.getValueByName('UniqueId') ?? row.getValueByName('GUID') ?? '',
-      item_id: row.getValueByName('ID') ?? '',
-      name: row.getValueByName('FileLeafRef') ?? '',
-    }));
-
-    // Render the dialog into a host element.
+    const opener = document.activeElement as HTMLElement | null;
     const host = document.createElement('div');
     document.body.appendChild(host);
-
     const onClose = (): void => {
       ReactDOM.unmountComponentAtNode(host);
       host.remove();
+      if (opener && typeof opener.focus === 'function') {
+        opener.focus();
+      }
     };
 
-    ReactDOM.render(
-      React.createElement(PushDialog, {
-        client: atomClient,
-        items,
-        onClose,
-      }),
-      host,
-    );
+    ReactDOM.render(React.createElement(PushDialog, { client, location, items, onClose }), host);
+  }
+
+  private onListViewStateChanged = (): void => {
+    this.updateCommand();
+    this.raiseOnChange();
+  };
+
+  /** Visible only when the selection is one or more files and nothing else. */
+  private updateCommand(): void {
+    const cmd: Command = this.tryGetCommand('ATOM_PUSH');
+    if (cmd) {
+      const rows = this.context.listView.selectedRows || [];
+      cmd.visible = rows.length > 0 && rows.every(isFile);
+    }
   }
 }

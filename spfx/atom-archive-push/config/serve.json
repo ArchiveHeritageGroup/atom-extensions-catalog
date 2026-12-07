@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/spfx-serve.schema.json",
+  "port": 4321,
+  "https": true,
+  "serveConfigurations": {
+    "default": {
+      "pageUrl": "https://contoso.sharepoint.com/sites/test/Shared%20Documents/Forms/AllItems.aspx",
+      "customActions": {
+        "3a2d9ca4-86e3-4e2a-b2bb-085a12a3160f": {
+          "location": "ClientSideExtension.ListViewCommandSet.CommandBar",
+          "properties": {
+            "atomBaseUrl": "https://archive.example.org",
+            "atomTenantId": "1",
+            "atomApiResource": "api://00000000-0000-0000-0000-000000000000"
+          }
+        }
+      }
+    }
+  }
+}

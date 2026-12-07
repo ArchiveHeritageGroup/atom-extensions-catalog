@@ -51,11 +51,12 @@ In your Azure AD admin portal:
 4. **Add API permissions** (then grant admin consent for each):
    - Microsoft Graph → Application → `Sites.Read.All`
    - Microsoft Graph → Application → `Files.Read.All`
-   - Microsoft Graph → Delegated → `Files.Read.All` *(only needed for Mode A — manual push)*
+   - Microsoft Graph → Delegated → `Files.Read.All` and `Sites.Read.All` *(only needed for Mode A - manual push; the archive uses them on behalf of the signed-in user)*
 5. **Expose an API** scope on this same app registration *(only needed for Mode A)*:
    - Application ID URI: `api://<client-id>` (default)
-   - Add a scope, e.g. `SharePointPush.Submit` — admin consent required.
-6. **Authorize SharePoint Online** to use it: under **API permissions → SharePoint** the request will appear once SPFx is installed; admin grants consent there.
+   - Add a delegated scope named `user_impersonation` (or set `sharepoint_push_required_scope` to the name you chose) - admin consent required.
+   - Name the app `AtoM Archive API`, or change `resource` in the SPFx package's `config/package-solution.json` to the app's display name.
+6. **Authorize SharePoint Online** to use it: once the SPFx package is uploaded, the request `AtoM Archive API / user_impersonation` appears under **SharePoint admin centre > Advanced > API access**; approve it there.
 
 ### 2. Install the dependency and schema
 
@@ -82,7 +83,8 @@ In **Admin > AHG Settings > SharePoint Integration**:
 
 - Toggle **SharePoint integration enabled**.
 - Toggle **Records handoff (auto/declare)** if Mode B is wanted.
-- Toggle **Auto-create user on first manual push** if Mode A is wanted (recommended on; turn off to require pre-provisioning).
+- Automatic user creation on first manual push is **not available**: every SharePoint user who will push must be mapped to an active AtoM user at `/sharepoint/user-mappings`. Unmapped users are refused.
+- The manual push API is **off by default** and answers `503 push_disabled` until `sharepoint_push_enabled` is `1` (group `sharepoint` in `ahg_settings`). Switch it on only after an end-to-end test on a test tenant has passed (see the plugin README). Also list each tenant origin, e.g. `https://contoso.sharepoint.com`, in `sharepoint_push_allowed_origins`; browser calls from any other origin are refused.
 - Set the **Public webhook URL** — must be HTTPS-reachable from Microsoft, e.g. `https://psis.theahg.co.za/sharepoint/webhook` (AtoM) or your equivalent for Heratio standalone.
 - Provide the **Retention label → disposition map** as a JSON object keyed by Purview compliance tag, e.g.:
   ```json
@@ -129,22 +131,25 @@ The SharePoint Framework command set lives at `atom-extensions-catalog/spfx/atom
 
 ```bash
 cd atom-extensions-catalog/spfx/atom-archive-push
-npm install              # Node 18.x or 20.x required
+nvm use                  # Node 18 (SPFx 1.18.2 does not support Node 20 or later)
+npm install
 gulp bundle --ship
 gulp package-solution --ship
-# Output: solution/atom-archive-push.sppkg
+# Output: sharepoint/solution/atom-archive-push.sppkg
 ```
 
 Then in the SharePoint admin centre:
 
 1. Upload `atom-archive-push.sppkg` to the **Tenant App Catalog**.
-2. Approve the Microsoft Graph permission request (`Files.Read.All`) when prompted.
+2. Approve the API access request (`AtoM Archive API / user_impersonation`). The package requests no Microsoft Graph permission itself.
 3. Install the app on every site that should expose the **Send to Archive** button.
-4. Configure the SPFx command set's tenant properties:
-   - `atomBaseUrl` — e.g. `https://psis.theahg.co.za` or your Heratio URL
-   - `atomTenantId` — the `sharepoint_tenant.id` row created in step 3 (numeric)
+4. Configure the SPFx command set's properties (in `sharepoint/assets/*.xml` before packaging, or the tenant-wide extensions list):
+   - `atomBaseUrl` - the archive, https, with its path prefix if it has one (e.g. `https://example.org/atom`)
+   - `atomTenantId` - the `sharepoint_tenant.id` row created in step 3 (numeric)
+   - `atomApiResource` - the AtoM API Application ID URI, `api://<client-id>`
+5. The library must be registered as a drive with ingest switched on; other libraries are refused.
 
-The button now appears in the document-library command bar whenever one or more files are selected.
+The button appears in the document-library command bar when one or more files (not folders) are selected.
 
 ### 6. Mode B — create webhook subscriptions
 
@@ -177,8 +182,8 @@ Both entries are also documented under **Admin > AHG Settings > Cron Jobs > Exte
 
 1. Open a SharePoint document library, select one or more files.
 2. Click **Send to Archive** in the command bar.
-3. Review the metadata (prefilled by the column mapping), pick the target repository and parent description, edit any fields that need correction, and submit.
-4. The dialog shows the ingest job ID and polls until completion. The new descriptions appear in AtoM, with the digital objects attached.
+3. Review the metadata of each document (prefilled by the column mapping; submit stays disabled until every document has been opened), optionally enter a repository and parent description id, and submit. A repository set on the library cannot be changed, and you need permission to add descriptions under the chosen parent.
+4. The archive reads each file as you, so you can only send documents you can open in SharePoint. The dialog shows the job number and checks progress until it finishes; if it takes longer than ten minutes, use **Check again** or close the dialog and look later. Only you (or an archive administrator) can see the job.
 
 ### Mode B — automatic on label
 
@@ -232,8 +237,12 @@ php symfony sharepoint:sync --drive=1 --full
 | `skipped_not_allowlisted` for items that should ingest | The drive's `auto_ingest_labels` list does not include the item's `_ComplianceTag` value. Check at `/sharepoint/drives/<id>` and update the allowlist. |
 | `skipped_duplicate` shows up after a Purview policy fires | Idempotency working as intended — the same (drive, item, etag) was already ingested. To force re-ingest, change the etag (edit the file content) or bump `_ComplianceTagWrittenTime`. |
 | Files larger than 100 MB fail to download (AtoM target) | Phase 1 cap. Heratio target streams natively (no cap). Phase 2.B.1 adds streaming to AtoM. Workaround: configure smaller files. |
-| Manual push returns `aad_user_not_mapped` | Auto-create is OFF and there is no row in `sharepoint_user_mapping` for this AAD user. Either enable auto-create in settings, or create a mapping row at `/sharepoint/user-mappings`. |
-| Manual push returns `403 Files.Read.All` from Graph | OBO flow failed — the AAD app does not have *delegated* `Files.Read.All` granted, or the user has not consented to the SPFx app. Re-grant in Azure portal. |
+| Manual push returns `503 push_disabled` | The push API is switched off (the default). Set `sharepoint_push_enabled` after the end-to-end test. |
+| Manual push returns `403 user_not_mapped` | There is no mapping in `sharepoint_user_mapping` for this AAD user, or the mapped AtoM user is inactive. Create or fix the mapping at `/sharepoint/user-mappings`. |
+| Manual push returns `403 delegated_access_unavailable` | The on-behalf-of exchange failed - the AtoM API app lacks *delegated* `Files.Read.All` / `Sites.Read.All` with admin consent. Nothing is read with the app's own permissions instead. |
+| Manual push returns `403 drive_not_enabled` | The library is not a registered drive of this tenant, or ingest is switched off for it. |
+| Manual push returns `401 unauthorized` | The token was refused: wrong `atomApiResource`, scope not approved, or the tenant in `atomTenantId` does not match. Details are in the archive's PHP error log. |
+| Browser console shows a CORS error | The SharePoint origin is not in `sharepoint_push_allowed_origins`. |
 | Subscriptions silently expired and stopped delivering | The renewal cron is not running. Check `/sharepoint/subscriptions` — any sub with `expires_at` in the past needs `sharepoint:subscribe` re-run. |
 
 ---
@@ -242,7 +251,7 @@ php symfony sharepoint:sync --drive=1 --full
 
 - **Client secret**: stored encrypted at rest via the framework `EncryptionService` (AtoM) or Laravel `Crypt` facade (Heratio). Never written to logs.
 - **Webhook authentication**: the `clientState` echoed in every Graph notification is checked against the stored value (constant-time compare). Mismatches are dropped with HTTP 401 and never enqueued.
-- **OBO flow**: manual push uses on-behalf-of so the user's actual SharePoint permissions are enforced. App-only credentials are never used to read SharePoint files for manual push.
+- **OBO flow**: manual push uses on-behalf-of so the user's actual SharePoint permissions are enforced. App-only credentials are never used to read SharePoint files or metadata for manual push, and a failed on-behalf-of call is never retried with them.
 - **Audit trail**: every successful ingest writes a row to the audit log with the source (`sharepoint_auto` or `sharepoint_push`), the SharePoint item id, the eTag, and the actor (the AAD user for Mode A; a service identity for Mode B).
 - **Permission trimming on federated search**: gated to staff (editor/admin) roles only in v1, because the app-only Graph search returns un-trimmed results. OBO-based per-user trimming is a Phase 3.5 follow-on.
 

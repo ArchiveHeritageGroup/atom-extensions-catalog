@@ -1,0 +1,19 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": false,
+    "nodeVersion": "18.20.8",
+    "sdksVersions": {},
+    "version": "1.18.2",
+    "libraryName": "atom-archive-push",
+    "libraryId": "6d7fdc60-921c-414f-9030-3a82f5bca2f4",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "atom-archive-push",
+    "solutionShortDescription": "Send selected SharePoint documents to the AtoM archive.",
+    "skipFeatureDeployment": false,
+    "isDomainIsolated": false,
+    "componentType": "extension",
+    "extensionType": "ListViewCommandSet"
+  }
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+    <!-- Tenant-wide deployment entry (used when the app is deployed to all
+         sites from the App Catalog). Same properties as elements.xml. -->
+    <ClientSideComponentInstance
+        Title="AtomArchivePush"
+        Location="ClientSideExtension.ListViewCommandSet.CommandBar"
+        ListTemplateId="101"
+        Properties="{&quot;atomBaseUrl&quot;:&quot;https://archive.example.org&quot;,&quot;atomTenantId&quot;:&quot;1&quot;,&quot;atomApiResource&quot;:&quot;api://00000000-0000-0000-0000-000000000000&quot;}"
+        ComponentId="3a2d9ca4-86e3-4e2a-b2bb-085a12a3160f" />
+</Elements>

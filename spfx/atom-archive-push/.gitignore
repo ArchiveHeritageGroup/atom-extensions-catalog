@@ -1,0 +1,8 @@
+node_modules/
+lib/
+lib-*/
+dist/
+temp/
+release/
+sharepoint/solution/
+*.sppkg
