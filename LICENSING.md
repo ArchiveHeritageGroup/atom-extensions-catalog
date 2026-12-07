@@ -13,13 +13,11 @@ This file records what is known about the licences that cover this repository an
 
 The catalogue and the plugins can carry different licences: the catalogue describes the plugins, it does not contain their code.
 
-## Open questions for the owner
+## Decisions (Dr Johan Pieterse, 7 Dec 2026)
 
-1. **Catalogue code: GPL-3.0-only or GPL-3.0-or-later?** The README says "GPL-3.0" without either qualifier. Please confirm, and add an SPDX line (`GPL-3.0-only` or `GPL-3.0-or-later`) to the README.
-2. **Documentation content (`docs/`, guides, `.docx` files, `llms.txt`)** has no stated licence. It may be meant to follow the code licence or to use a documentation licence (for example a Creative Commons licence). Nothing has been decided here.
-3. **Screenshots, images and videos** under `docs/` and linked walkthroughs: no licence or attribution record exists. Third-party material, if any, needs its own attribution.
-4. **SharePoint client (`spfx/`)**: its `package.json` and README state no licence.
-5. **Landing footer wording**: the footer says the extensions are open source under AGPL-3.0-or-later and links both source code and documentation, which can be read as putting the documentation under AGPL. Once question 2 is settled the footer should say which licence covers which part.
-6. **Third-party dependencies**: no licence inventory (SBOM) exists for the Python docs toolchain (`requirements.txt`) or the SPFx packages.
-
-Until these are answered, do not add new licence claims anywhere in the repository; point to this file instead.
+1. **Catalogue code:** GPL-3.0-or-later (SPDX line in the README).
+2. **Documentation** (`docs/`, guides, `.docx` files, `llms.txt`): CC BY 4.0, see `LICENSE-docs`.
+3. **Screenshots, images and videos** made by The Archive and Heritage Group: CC BY 4.0, as the documentation. Third-party material keeps its own licence and is credited where it appears.
+4. **SharePoint client (`spfx/`):** GPL-3.0-or-later (`package.json` and its README).
+5. **Landing footer:** software AGPL-3.0-or-later, documentation CC BY 4.0, each named separately.
+6. **Third-party licences:** `THIRD-PARTY-LICENSES.md` (docs toolchain read from installed metadata; SPFx packages to be confirmed at build time).

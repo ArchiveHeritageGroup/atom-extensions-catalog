@@ -348,7 +348,7 @@ def _page(title, description, path, body, jsonld=None):
 <header class="top"><div class="wrap"><a class="brand" href="/">AHG Extensions for AtoM</a>
 <nav><a href="/#capabilities">Capabilities</a><a href="/plugins/">Plugins</a><a href="{DEMO}">Live demo</a><a href="/#contact">Contact</a></nav></div></header>
 {body}
-<footer><div class="wrap">AHG Extensions for AtoM were developed by <a href="https://plainsailingisystems.co.za/">Plain Sailing Information Systems</a> and are offered by <a href="https://theahg.co.za">The Archive and Heritage Group (Pty) Ltd</a>, South Africa. Open source under AGPL-3.0-or-later: <a href="{REPO}">source code</a> and <a href="{DOCS}">documentation</a>.</div></footer>
+<footer><div class="wrap">AHG Extensions for AtoM were developed by <a href="https://plainsailingisystems.co.za/">Plain Sailing Information Systems</a> and are offered by <a href="https://theahg.co.za">The Archive and Heritage Group (Pty) Ltd</a>, South Africa. The software is open source under AGPL-3.0-or-later (<a href="{REPO}">source code</a>); the <a href="{DOCS}">documentation</a> is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</div></footer>
 </body></html>
 """
 

@@ -1,0 +1,20 @@
+Documentation licence
+
+The documentation in this repository (docs/, the user and technical guides and
+their .docx versions, llms.txt) and the screenshots, images and videos made by
+The Archive and Heritage Group (Pty) Ltd are licensed under the Creative Commons
+Attribution 4.0 International licence (CC BY 4.0).
+
+Full licence: https://creativecommons.org/licenses/by/4.0/legalcode
+
+You may share and adapt the material for any purpose, including commercially,
+provided you give appropriate credit ("The Archive and Heritage Group (Pty) Ltd,
+AHG Extensions for AtoM documentation"), link to the licence and indicate if
+changes were made.
+
+Third-party material (for example screenshots of other products or quoted
+standards) keeps its own licence and is credited where it appears; CC BY 4.0
+does not apply to it.
+
+The code in this repository is licensed separately under GPL-3.0-or-later (see
+LICENSE). The AHG plugins and framework are AGPL-3.0-or-later.

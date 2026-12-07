@@ -74,3 +74,7 @@ src/extensions/atomArchivePush/
 ## Plan reference
 
 Full architecture: `atom-extensions-catalog/docs/technical/ahgSharePointPlugin_Implementation_Plan.md` sections 6.5 and 17 (Phase 2.B).
+
+## Licence
+
+GPL-3.0-or-later. See the repository [LICENSE](../../LICENSE) and [LICENSING.md](../../LICENSING.md).

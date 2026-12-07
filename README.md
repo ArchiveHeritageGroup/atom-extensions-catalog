@@ -6,7 +6,7 @@
 
 [![AtoM Version](https://img.shields.io/badge/AtoM-2.8.x--2.10.x-blue.svg)](https://www.accesstomemory.org/)
 [![PHP Version](https://img.shields.io/badge/PHP-8.3-purple.svg)](https://php.net/)
-[![License](https://img.shields.io/badge/License-GPL--3.0-green.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-GPL--3.0--or--later-green.svg)](LICENSE) [![Docs licence](https://img.shields.io/badge/Docs-CC%20BY%204.0-lightgrey.svg)](LICENSE-docs)
 [![Extensions](https://img.shields.io/badge/Extensions-79-orange.svg)](#-available-extensions)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952b3.svg)](https://getbootstrap.com/)
 [![Laravel](https://img.shields.io/badge/Laravel-Query%20Builder-red.svg)](https://laravel.com/)
@@ -644,7 +644,12 @@ Developed by **The Archive And Heritage Digital Commons Group**
 
 ## 📄 License
 
-This catalogue repository: GPL-3.0 - see [LICENSE](LICENSE). The AHG plugins and framework it describes are AGPL-3.0-or-later (see their own repositories). The documentation content licence is not yet settled - see [LICENSING.md](LICENSING.md).
+SPDX-License-Identifier: GPL-3.0-or-later
+
+- **Code in this repository** (build and release scripts, landing generator, SharePoint client): GPL-3.0-or-later - see [LICENSE](LICENSE).
+- **Documentation** (`docs/`, guides, `.docx` files, `llms.txt`) and the screenshots, images and videos made by The Archive and Heritage Group: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) - see [LICENSE-docs](LICENSE-docs). Third-party material keeps its own licence and is credited where it appears.
+- **The AHG plugins and framework** described here: AGPL-3.0-or-later (see their own repositories).
+- Third-party dependencies: [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md). Details: [LICENSING.md](LICENSING.md).
 
 ---
 

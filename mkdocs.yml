@@ -4,7 +4,7 @@ site_description: >-
   Heratio — Unified GLAM platform for Archives, Museums, Libraries,
   Galleries and Digital Asset Management. Built on AtoM 2.10.
 site_author: The Archive and Heritage Group (Pty) Ltd
-copyright: Copyright &copy; 2025 The Archive and Heritage Group (Pty) Ltd
+copyright: Copyright &copy; 2025-2026 The Archive and Heritage Group (Pty) Ltd. Documentation licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
 
 repo_name: ArchiveHeritageGroup/atom-extensions-catalog
 repo_url: https://github.com/ArchiveHeritageGroup/atom-extensions-catalog

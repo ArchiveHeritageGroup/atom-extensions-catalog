@@ -1,6 +1,7 @@
 {
   "name": "atom-archive-push",
   "version": "0.2.0",
+  "license": "GPL-3.0-or-later",
   "private": true,
   "description": "SharePoint Framework command set: send selected SP documents to AtoM Heratio.",
   "main": "lib/index.js",
