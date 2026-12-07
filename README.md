@@ -232,6 +232,23 @@
 
 ## ⚡ Installation
 
+### Before you install: pick the right route
+
+There are three different things you can install, and they are not interchangeable:
+
+| You have | You want | Route |
+|----------|----------|-------|
+| An existing AtoM 2.9 or 2.10 site | Some AHG plugins on it | **Plugins onto existing AtoM**: the [Git Clone](#git-clone) steps below, or a packaged plugin from the [downloads page](https://github.com/ArchiveHeritageGroup/atom-ahg-plugins/blob/main/docs/plugins/README.md). Never the `complete` package mode, which brings its own AtoM. |
+| A new, empty server | AtoM with the AHG plugins | The APT/DEB packages below, mode `complete`. |
+| Either | Heratio, the separate Laravel application | Not covered here: Heratio has its own documentation. |
+
+Rules that hold on every route:
+
+- **Base AtoM is never changed.** The installer leaves AtoM's own files as upstream ships them. Never run `bin/install --with-base-patches` and never copy anything from `atom-framework/patches/` over AtoM; see [Installation](docs/install/INSTALLATION.md#base-atom-is-never-modified).
+- **Never pipe a script from the network into a root shell.** Download it, read it, then run it.
+- Install on a staging copy first, with a backup of the database and the uploads, and know how you would roll back before you start.
+- Check the APT signing key fingerprint against the one published with the release notes before trusting the repository, and install a named version rather than "latest" so you know exactly what you put on the server.
+
 ### Quick Install (APT Repository)
 
 The easiest way to install on Ubuntu 22.04+ / Debian 12+:
@@ -255,11 +272,14 @@ sudo apt install atom
 
 The installer launches an **interactive TUI wizard** that configures your database, web server, SSL, Elasticsearch, and admin account automatically.
 
-### Quick Install (One-Liner)
+### Repository setup script
+
+A setup script, `install.sh`, is published beside the repository. It adds the same key and source list as the commands above. Do not pipe it into `sudo bash`: download it, read it, and run it only once you have checked what it does.
 
 ```bash
-curl -fsSL https://archiveheritagegroup.github.io/atom-framework/install.sh | sudo bash
-sudo apt install atom-heratio
+curl -fsSLO https://archiveheritagegroup.github.io/atom-framework/install.sh
+less install.sh                  # read it first
+sudo bash install.sh
 ```
 
 ### Direct Download (DEB Packages)
@@ -307,9 +327,9 @@ sudo apt install ./atom-heratio_2.10.20-1_all.deb
 
 | Mode | Description |
 |------|-------------|
-| **complete** | Fresh AtoM 2.10 + Heratio framework + all plugins (recommended) |
+| **complete** | Fresh AtoM 2.10 + Heratio framework + all plugins. For an empty server only: it installs its own AtoM, so never choose it on a server that already runs AtoM |
 | **atom-only** | Vanilla AtoM 2.10 only (no Heratio) |
-| **heratio-only** | Overlay Heratio onto existing AtoM >= 2.8 |
+| **heratio-only** | Overlay the framework and plugins onto an existing AtoM >= 2.8, leaving AtoM's own files unchanged |
 
 #### AtoM Heratio - CLI Management Tool
 
@@ -447,7 +467,8 @@ cd atom-framework && composer install && cd ..
 # 4. Check all dependencies are satisfied
 bash atom-framework/bin/check-dependencies
 
-# 5. Install framework (DB tables, symlinks, plugins)
+# 5. Install framework (DB tables, symlinks, plugins). Base AtoM is left unchanged.
+#    Never add --with-base-patches: it modifies AtoM's own files.
 bash atom-framework/bin/install
 
 # 6. Restart and verify

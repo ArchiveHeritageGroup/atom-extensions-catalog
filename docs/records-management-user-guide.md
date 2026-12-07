@@ -67,5 +67,5 @@ All Records Management screens require the **administrator** credential.
 
 ## Related
 - [Extended Rights & Retention](extended-rights-user-guide.md) — retention schedules and disposal workflow that file-plan nodes reference.
-- [NARSSA Transfer](AtoM_Heritage_NARSSA_Feature_Overview.md) — generate transfer manifests for nodes whose disposal action is *transfer*.
+- [NARSSA Transfer](AtoM_Heratio_NARSSA_Feature_Overview.md) — generate transfer manifests for nodes whose disposal action is *transfer*.
 - [Privacy Compliance](privacy-compliance-user-guide.md) — DPIA, ROPA, DSAR, and field-level redaction.

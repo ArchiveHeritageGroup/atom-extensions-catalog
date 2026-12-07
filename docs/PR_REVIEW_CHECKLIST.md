@@ -33,7 +33,7 @@ Use this checklist when reviewing pull requests for `atom-framework` and `atom-a
 - [ ] Complex shell commands use `ShellCommandService` builders
 - [ ] No user input directly interpolated into shell command strings
 
-**Reference:** [SHELL_EXECUTION_POLICY.md](docs/technical/SHELL_EXECUTION_POLICY.md)
+**Reference:** [SHELL_EXECUTION_POLICY.md](technical/SHELL_EXECUTION_POLICY.md)
 
 ---
 
@@ -45,7 +45,7 @@ Use this checklist when reviewing pull requests for `atom-framework` and `atom-a
 - [ ] XML parsing uses `XmlParserService` (no direct `simplexml_load_string()`)
 - [ ] Response bodies are size-limited and validated before processing
 
-**Reference:** [OUTBOUND_HTTP_POLICY.md](docs/technical/OUTBOUND_HTTP_POLICY.md)
+**Reference:** [OUTBOUND_HTTP_POLICY.md](technical/OUTBOUND_HTTP_POLICY.md)
 
 ---
 
@@ -57,7 +57,7 @@ Use this checklist when reviewing pull requests for `atom-framework` and `atom-a
 - [ ] Controllers that disable CSRF (`$csrfProtection = false`) have documented justification
 - [ ] No CSRF tokens exposed in URLs or GET parameters
 
-**Reference:** [CSRF_POLICY.md](docs/technical/CSRF_POLICY.md)
+**Reference:** [CSRF_POLICY.md](technical/CSRF_POLICY.md)
 
 ---
 
@@ -69,7 +69,7 @@ Use this checklist when reviewing pull requests for `atom-framework` and `atom-a
 - [ ] New external CDN domains added to `config/app.yml` allowlists (documented in PR)
 - [ ] Inline event handlers (`onclick`, `onload`, etc.) are avoided — use event listeners
 
-**Reference:** [SECURITY_MODEL.md](docs/technical/SECURITY_MODEL.md)
+**Reference:** [SECURITY_MODEL.md](technical/SECURITY_MODEL.md)
 
 ---
 
@@ -121,7 +121,7 @@ Use this checklist when reviewing pull requests for `atom-framework` and `atom-a
 - [ ] New settings are documented in the relevant section guide
 - [ ] CLAUDE.md updated if new locked plugins or architectural changes
 
-**Reference:** [DOCUMENTATION_STANDARD.md](docs/DOCUMENTATION_STANDARD.md)
+**Reference:** [DOCUMENTATION_STANDARD.md](DOCUMENTATION_STANDARD.md)
 
 ---
 

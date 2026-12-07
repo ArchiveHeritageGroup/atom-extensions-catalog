@@ -278,4 +278,4 @@ SELECT * FROM ahg_payment ORDER BY id DESC LIMIT 10;
 
 - [E-Commerce User Guide](../cart-ecommerce-user-guide.md)
 - [Request to Publish](ahgRequestToPublishPlugin.md)
-- [AHG Framework Architecture](../AtoM_AHG_Framework_Library_Architecture_Diagrams.md)
+- [AHG Framework Architecture](AtoM_AHG_Framework_Library_Architecture_Diagrams.md)

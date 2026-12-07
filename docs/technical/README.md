@@ -79,7 +79,6 @@ Architecture, internals and implementation notes.
 - [CSRF_POLICY.md](./CSRF_POLICY.md)
 - [DATABASE_ERD.md](./DATABASE_ERD.md)
 - [DATABASE_VIEWS.md](./DATABASE_VIEWS.md)
-- [Daya_Magration_TECHNICAL_DOCUMENTATION.md](./Daya_Magration_TECHNICAL_DOCUMENTATION.md)
 - [fuzzy-search-technical.md](./fuzzy-search-technical.md)
 - [GRAP_CONSOLIDATION_PLAN.md](./GRAP_CONSOLIDATION_PLAN.md)
 - [HERATIO_MIGRATION.md](./HERATIO_MIGRATION.md)

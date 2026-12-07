@@ -28,7 +28,9 @@ The AtoM AHG Framework is a **non-invasive modernization layer** that:
 
 ### 3.1 Bootstrap Integration Point
 
-The framework bootstraps via a single function added to AtoM's config:
+> **Base AtoM is not modified.** The installer leaves AtoM's own files, including `config/ProjectConfiguration.class.php`, as upstream ships them. Replacing that file with the template below is one of the steps gated behind `bin/install --with-base-patches`, which is not permitted on any AHG installation (see [Installation](../install/INSTALLATION.md#base-atom-is-never-modified)). The code here documents how a legacy installation was wired; it is not an installation step. A before-and-after comparison of the AtoM code tree is not yet part of every release check, so verify a new install on a staging copy.
+
+In legacy installations the framework bootstrapped via a single function added to AtoM's config:
 
 ```php
 // /config/ProjectConfiguration.class.php
@@ -283,6 +285,8 @@ php bin/atom extension:enable ahgNewPlugin
 ---
 
 ## 12. ProjectConfiguration.class.php.template
+
+> **Base AtoM is not modified.** The installer leaves AtoM's own files, including `config/ProjectConfiguration.class.php`, as upstream ships them. Replacing that file with the template below is one of the steps gated behind `bin/install --with-base-patches`, which is not permitted on any AHG installation (see [Installation](../install/INSTALLATION.md#base-atom-is-never-modified)). This template is kept for reference only; it is not an installation step.
 
 ```php
 <?php

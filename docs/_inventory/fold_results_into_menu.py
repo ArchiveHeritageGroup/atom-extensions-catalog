@@ -52,9 +52,14 @@ hdr_i = next((i for i, x in enumerate(out) if x.startswith('# AHG')), 0)
 summary = (f"\n**Playwright auto-test summary (2026-06-28):** "
            f"PASS={counts['PASS']} · FAIL={counts['FAIL']} · "
            f"N/A={counts['N/A']} · destructive/manual={counts['MANUAL']}. "
-           f"☑ = passed automated GET; ☐ = awaiting your manual check "
+           f"☑ = answered one automated GET; ☐ = awaiting your manual check "
            f"(parameterised, destructive/POST, or button/JS interaction). "
-           f"FAIL rows are flagged in the Result column.\n")
+           f"FAIL rows are flagged in the Result column.\n\n"
+           f"> **What these results are, and are not.** A PASS is one automated GET of that URL that "
+           f"returned a status the run accepted (redirects and 403 refusals included). It shows the route "
+           f"answers; it is not a functional, permission (ACL), CSRF or workflow test, and it is keyed by "
+           f"URL only, not by role, method, fixture or release. The same URL under two menus counts twice. "
+           f"Treat the file as a manual walkthrough list with a smoke-test column, not as coverage.\n")
 out.insert(hdr_i + 1, summary)
 open(DEST, 'w').write('\n'.join(out))
 print(f"wrote {DEST}")

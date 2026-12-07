@@ -327,5 +327,5 @@ LIMIT 10;
 ## Related Documentation
 
 - [Feedback Module](ahgFeedbackPlugin.md) - Similar user engagement pattern
-- [AHG Framework Architecture](../AtoM_AHG_Framework_Library_Architecture_Diagrams.md)
+- [AHG Framework Architecture](AtoM_AHG_Framework_Library_Architecture_Diagrams.md)
 - [Plugin Development Guide](../technical/README.md)
