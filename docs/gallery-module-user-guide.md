@@ -35,6 +35,16 @@ Go to **GLAM/DAM** → **Gallery** → **Add**
 
 ---
 
+### Saving
+
+When you save, the artwork is written as a whole or not at all. If something is wrong, for example a creator that is not an existing name record, nothing is saved and the form comes back with your entries and a red message saying what to correct.
+
+A saved artwork can be found by search straight away, and can be published at once with **Update publication status**.
+
+Custom fields your administrator has defined for descriptions (Admin > Custom Fields) appear on the gallery form under their own heading, and their values show on the artwork page under **Additional Fields**.
+
+In a valuation, leave **Valid until** empty when the valuation has no end date; it then shows blank in the valuation lists.
+
 ## Key CCO Fields Explained
 
 ### Object Identification

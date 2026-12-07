@@ -153,6 +153,8 @@ For each source field:
 
 ---
 
+**Importing into gallery records.** With target **Gallery** and **Direct AHG Import**, an artist column links the work to a person (an existing name record is reused, a new one is made otherwise), and a date column sets the creation date; a year alone such as "1972" is read as 1 January to 31 December of that year, and "1990-1995" as a range. Each row is imported as a whole or not at all: a row that fails leaves nothing behind, and the results page lists it as skipped with the reason.
+
 ## 5. Field Mapping
 
 ### Core AtoM Fields
