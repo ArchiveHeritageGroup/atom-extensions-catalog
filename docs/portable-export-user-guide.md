@@ -146,7 +146,7 @@ Progress stages:
   "Saving N/M files" status is shown). The **Download ZIP** button is always available
   as an alternative/fallback.
 - A **"N withheld"** shield badge appears when the confidentiality/access gate held
-  some records back — see [Confidentiality & Access Control](#confidentiality--access-control).
+  some records back — see [Confidentiality & Access Control](#confidentiality-access-control).
 
 ---
 

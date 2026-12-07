@@ -1,16 +1,14 @@
 # Documentation and landing checks.
 #
-# Manual trigger only for now: nothing runs automatically until the owner
-# uncomments the push / pull_request triggers below. The docs build is not yet
-# clean under --strict (broken links and missing images in docs/), so turning
-# it on before those are fixed would fail every run.
+# Runs on every push to main and on pull requests (enabled 7 Dec 2026, once the
+# MkDocs build passed --strict). It only checks; it publishes nothing.
 name: docs
 
 on:
   workflow_dispatch:
-  # push:
-  #   branches: [main]
-  # pull_request:
+  push:
+    branches: [main]
+  pull_request:
 
 permissions:
   contents: read

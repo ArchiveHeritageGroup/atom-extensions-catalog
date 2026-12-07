@@ -107,13 +107,13 @@ Every navigable (GET) route below was requested with a logged-in admin session a
 94. [Semantic Search (ahgSemanticSearchPlugin)](#semantic-search-ahgsemanticsearchplugin)
 95. [Settings (ahgSettingsPlugin)](#settings-ahgsettingsplugin)
 96. [Share Point (ahgSharePointPlugin)](#share-point-ahgsharepointplugin)
-97. [Collections Procedures (ahgSpectrumPlugin)](#spectrum-ahgspectrumplugin)
+97. [Collections Procedures (ahgSpectrumPlugin)](#collections-procedures-ahgspectrumplugin)
 98. [Static Page (ahgStaticPagePlugin)](#static-page-ahgstaticpageplugin)
 99. [Statistics (ahgStatisticsPlugin)](#statistics-ahgstatisticsplugin)
 100. [Storage Manage (ahgStorageManagePlugin)](#storage-manage-ahgstoragemanageplugin)
 101. [Term Taxonomy (ahgTermTaxonomyPlugin)](#term-taxonomy-ahgtermtaxonomyplugin)
 102. [Theme B5 (ahgThemeB5Plugin)](#theme-b5-ahgthemeb5plugin)
-103. [TIFF/PDF Merge (ahgTiffPdfMergePlugin)](#tiff-pdf-merge-ahgtiffpdfmergeplugin)
+103. [TIFF/PDF Merge (ahgTiffPdfMergePlugin)](#tiffpdf-merge-ahgtiffpdfmergeplugin)
 104. [Time Limited Share Link (ahgTimeLimitedShareLinkPlugin)](#time-limited-share-link-ahgtimelimitedsharelinkplugin)
 105. [Translation (ahgTranslationPlugin)](#translation-ahgtranslationplugin)
 106. [UI Overrides (ahgUiOverridesPlugin)](#ui-overrides-ahguioverridesplugin)
@@ -1119,7 +1119,7 @@ Modern Bootstrap 5 theme for Access to Memory
 | Save Description | GET | `/ahgVoice/saveDescription` | — | plugin not enabled |
 
 ## TIFF/PDF Merge (ahgTiffPdfMergePlugin)
-*Category: ahg - enabled*
+*Retired in plugins v3.121.264. Merging TIFF and PDF files is now done in the Preservation plugin.*
 
 TIFF and PDF merge job management for digital preservation
 

@@ -12,46 +12,46 @@
 1. [Overview](#1-overview)
 2. [Getting Started](#2-getting-started)
 3. [Dashboard](#3-dashboard)
-4. [Researcher Registration & Profile](#4-researcher-registration--profile)
-5. [Reading Room & Bookings](#5-reading-room--bookings)
+4. [Researcher Registration & Profile](#4-researcher-registration-profile)
+5. [Reading Room & Bookings](#5-reading-room-bookings)
 6. [Collections](#6-collections)
-7. [Saved Searches & Discovery](#7-saved-searches--discovery)
-8. [Annotations & Notes](#8-annotations--notes)
+7. [Saved Searches & Discovery](#7-saved-searches-discovery)
+8. [Annotations & Notes](#8-annotations-notes)
 9. [Annotation Studio (W3C Web Annotations)](#9-annotation-studio-w3c-web-annotations)
-10. [Bibliographies & Citations](#10-bibliographies--citations)
+10. [Bibliographies & Citations](#10-bibliographies-citations)
 11. [Research Projects](#11-research-projects)
-12. [Collaboration & Workspaces](#12-collaboration--workspaces)
+12. [Collaboration & Workspaces](#12-collaboration-workspaces)
 13. [Research Journal](#13-research-journal)
 14. [Research Reports](#14-research-reports)
 15. [Hypotheses](#15-hypotheses)
-16. [Source Assessment & Trust Scoring](#16-source-assessment--trust-scoring)
-17. [Knowledge Graph & Assertions](#17-knowledge-graph--assertions)
-18. [Snapshots & Reproducibility](#18-snapshots--reproducibility)
-19. [AI Extraction & Validation Queue](#19-ai-extraction--validation-queue)
+16. [Source Assessment & Trust Scoring](#16-source-assessment-trust-scoring)
+17. [Knowledge Graph & Assertions](#17-knowledge-graph-assertions)
+18. [Snapshots & Reproducibility](#18-snapshots-reproducibility)
+19. [AI Extraction & Validation Queue](#19-ai-extraction-validation-queue)
 20. [Entity Resolution](#20-entity-resolution)
 21. [Visualization Tools](#21-visualization-tools)
 22. [Reproduction Requests](#22-reproduction-requests)
-23. [Request Lifecycle & SLA](#23-request-lifecycle--sla)
-24. [Material Retrieval & Custody](#24-material-retrieval--custody)
+23. [Request Lifecycle & SLA](#23-request-lifecycle-sla)
+24. [Material Retrieval & Custody](#24-material-retrieval-custody)
 25. [Accessibility](#25-accessibility)
-26. [Rights & Access Policies (ODRL)](#26-rights--access-policies-odrl)
-27. [RO-Crate & DOI Minting](#27-ro-crate--doi-minting)
+26. [Rights & Access Policies (ODRL)](#26-rights-access-policies-odrl)
+27. [RO-Crate & DOI Minting](#27-ro-crate-doi-minting)
 28. [Notifications](#28-notifications)
-29. [REST API & API Keys](#29-rest-api--api-keys)
+29. [REST API & API Keys](#29-rest-api-api-keys)
 30. [ORCID Integration](#30-orcid-integration)
 31. [Institutional Sharing](#31-institutional-sharing)
 32. [Audit Trail](#32-audit-trail)
 33. [Administration](#33-administration)
 34. [Database Reference](#34-database-reference)
 35. [Troubleshooting](#35-troubleshooting)
-36. [Studio — Grounded AI Artefact Generator](#36-studio--grounded-ai-artefact-generator) **(NEW v3.3.0)**
+36. [Studio — Grounded AI Artefact Generator](#36-studio-grounded-ai-artefact-generator) **(NEW v3.3.0)**
 37. [Citation Hover Popovers](#37-citation-hover-popovers) **(NEW v3.3.0)**
 38. [Researcher Notebooks](#38-researcher-notebooks) **(NEW v3.3.0)**
 39. [Cross-Fonds Reasoning Queries](#39-cross-fonds-reasoning-queries) **(NEW v3.3.0)**
 40. [Research Analytics Dashboard](#40-research-analytics-dashboard) **(NEW v3.3.0)**
 41. [Live Collaboration Panel](#41-live-collaboration-panel) **(NEW v3.3.0)**
 42. [Per-Record Citation Manager Export](#42-per-record-citation-manager-export) **(NEW v3.3.0)**
-43. [ORCID Works Push & Pull](#43-orcid-works-push--pull) **(NEW v3.3.0)**
+43. [ORCID Works Push & Pull](#43-orcid-works-push-pull) **(NEW v3.3.0)**
 44. [Mobile Shell (PWA)](#44-mobile-shell-pwa) **(NEW v3.3.0)**
 45. [Work Offline (offline research packages)](#45-work-offline-offline-research-packages)
 
@@ -1276,7 +1276,7 @@ Draft → Submitted → Pending Triage → Triage Approved → In Fulfilment →
                                     Needs Information (researcher contacted)
 ```
 
-**Triage** — every incoming request goes through a triage step where staff can approve, deny, or request more information from the researcher before work begins. See [Section 23: Request Lifecycle & SLA](#23-request-lifecycle--sla) for full details.
+**Triage** — every incoming request goes through a triage step where staff can approve, deny, or request more information from the researcher before work begins. See [Section 23: Request Lifecycle & SLA](#23-request-lifecycle-sla) for full details.
 
 ### Pricing
 

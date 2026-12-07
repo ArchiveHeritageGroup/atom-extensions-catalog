@@ -17,9 +17,8 @@
 7. [Error Codes](#error-codes)
 8. [Rate Limiting](#rate-limiting)
 9. [Batch Operations](#batch-operations)
-10. [Webhooks](#webhooks)
-11. [Integration Examples](#integration-examples)
-12. [Troubleshooting](#troubleshooting)
+10. [Integration Examples](#integration-examples)
+11. [Troubleshooting](#troubleshooting)
 
 ---
 
