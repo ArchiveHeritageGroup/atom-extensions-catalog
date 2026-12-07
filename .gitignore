@@ -12,3 +12,9 @@ docs/.phpdoc/
 venv/
 __pycache__/
 .mkdocs-social-cards/
+
+# landing/build.py: lock, private staging folders, rollback copy and image cache
+landing/.public.lock
+landing/.public.stage-*/
+landing/public.previous/
+landing/.cache/

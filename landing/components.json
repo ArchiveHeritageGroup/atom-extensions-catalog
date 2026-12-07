@@ -1,0 +1,44 @@
+{
+  "_comment": "Catalogue records that cannot come from an on-disk extension.json. 'generated': built from atom-framework, never cloned; the record is used only when the generated manifest is absent (a clean clone). 'retired': no longer shipped as its own plugin; the old page redirects. 'evidence': install runs that a status of 'tested' or a tested_at date must point to. Edit by hand, review in git.",
+  "generated": {
+    "ahgRuntimePlugin": {
+      "machine_name": "ahgRuntimePlugin",
+      "name": "Runtime",
+      "description": "Shared runtime services and base classes used by AHG plugins.",
+      "category": "core",
+      "license": "AGPL-3.0-or-later",
+      "status": "packaged",
+      "tested_at": "2026-08-18",
+      "dependencies": [],
+      "generated_from": "atom-framework bin/build-runtime-plugin"
+    }
+  },
+  "retired": {
+    "ahgTiffPdfMergePlugin": {
+      "name": "TIFF/PDF Merge",
+      "slug": "tiff-pdf-merge",
+      "retired": "2026-12-05",
+      "merged_into": "ahgPreservationPlugin",
+      "note": "The TIFF and PDF merge screen is now part of Digital Preservation."
+    }
+  },
+  "evidence": [
+    {
+      "id": "clean-install-20260818",
+      "kind": "clean-database install",
+      "date": "2026-08-18",
+      "plugins_version": "3.103.12",
+      "atom_version": null,
+      "result": "passed",
+      "log_kept": false,
+      "summary": "All tables dropped and the set reinstalled from zero, then the end-to-end suites run: 74 checks passed, 4 failed, each failure in a plugin outside this set. The run log was not kept.",
+      "plugins": [
+        "ahgRuntimePlugin", "ahgCorePlugin", "ahgContactPlugin", "ahgSecurityClearancePlugin",
+        "ahgDisplayPlugin", "ahgSettingsPlugin", "ahgUiOverridesPlugin", "ahgAuditTrailPlugin",
+        "ahgBackupPlugin", "ahgThemeB5Plugin", "ahgProvenancePlugin", "ahgConditionPlugin",
+        "ahgCartPlugin", "ahgRequestToPublishPlugin", "ahgResearchPlugin", "ahgUserRegistrationPlugin",
+        "ahgAccessRequestPlugin", "ahgMetadataExtractionPlugin", "ahgSiteRecordPlugin", "ahgHeritagePlugin"
+      ]
+    }
+  ]
+}

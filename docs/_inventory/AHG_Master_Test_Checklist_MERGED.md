@@ -4,6 +4,8 @@ Menu-driven manual + automated test checklist. **Part 1** walks every navigation
 
 Generated 2026-06-27.
 
+> **Scope of the automated column.** A PASS in Part 1 is one automated GET on 27 June 2026 that returned a status the run accepted, including 302 redirects and 403 refusals (of 640 PASS rows, 276 were HTTP 200). It shows the route answers; it does not test forms, record changes, permissions, CSRF or workflows, and it is keyed by URL only. Functional checks are the manual ☐ items.
+
 ---
 
 # PART 1 — Menus → screens → links/URLs

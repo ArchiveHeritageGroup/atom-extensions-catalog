@@ -31,11 +31,13 @@ The theme is one box at the bottom of Layer 2. Everything above and around it st
 
 ### 3a. The theme isn't chosen by a theme setting — it's hardcoded as *core*
 
-`config/ProjectConfiguration.class.php` (itself a framework-replaced file) lists `ahgThemeB5Plugin` in the **core plugin array**, with the comment *"Theme loaded as core — not via atom_plugin table."* Even if you change AtoM's theme setting or disable the database row, the framework **still loads `ahgThemeB5Plugin` at boot**. There is no setting that "turns it off."
+`config/ProjectConfiguration.class.php` (replaced by the framework only under `--with-base-patches`, which is not permitted) lists `ahgThemeB5Plugin` in the **core plugin array**, with the comment *"Theme loaded as core — not via atom_plugin table."* Even if you change AtoM's theme setting or disable the database row, the framework **still loads `ahgThemeB5Plugin` at boot**. There is no setting that "turns it off."
 
 ### 3b. Base AtoM is already patched — there is no pristine AtoM to fall back to
 
-`bin/install` copies 10 patched files over base AtoM (`atom-framework/patches/` mirrored onto the AtoM root). These touch core behaviour, not cosmetics:
+> **Current rule:** base AtoM is never modified. The patch copy described here runs only with `bin/install --with-base-patches`, which is not permitted on any AHG installation (see [Installation](../install/INSTALLATION.md#base-atom-is-never-modified)). This section records what that flag did on installations where it was used; it is not an installation step.
+
+With `--with-base-patches`, `bin/install` copies 10 patched files over base AtoM (`atom-framework/patches/` mirrored onto the AtoM root). These touch core behaviour, not cosmetics:
 
 - `qbAclPlugin/lib/QubitAcl.class.php` (access control)
 - `apps/qubit/modules/user/actions/loginAction.class.php`, `passwordEditAction.class.php`
@@ -43,7 +45,7 @@ The theme is one box at the bottom of Layer 2. Everything above and around it st
 - `apps/qubit/modules/digitalobject/templates/_imageflow.php`
 - plus `lib/ahgLdapUser.class.php`, `lib/QubitPhysicalObjectCsvHoldingsReport.class.php`, a Zend ACL duplicate-role fix, etc.
 
-Switching the theme does nothing to these — the "base AtoM" underneath Heratio is already modified on disk.
+Switching the theme does nothing to these: on an installation where the flag was used, the "base AtoM" underneath is already modified on disk.
 
 ### 3c. The boot / plugin-loading mechanism is replaced, not extended
 

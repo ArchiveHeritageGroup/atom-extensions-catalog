@@ -1,6 +1,9 @@
 # AHG — Menu-Driven Manual Test Checklist
 
-**Playwright auto-test summary (2026-06-28):** PASS=1020 · FAIL=2 · N/A=275 · destructive/manual=1. ☑ = passed automated GET; ☐ = awaiting your manual check (parameterised, destructive/POST, or button/JS interaction). FAIL rows are flagged in the Result column.
+**Playwright auto-test summary (2026-06-28):** PASS=1020 · FAIL=2 · N/A=275 · destructive/manual=1. ☑ = answered one automated GET (see the note below); ☐ = awaiting your manual check (parameterised, destructive/POST, or button/JS interaction). FAIL rows are flagged in the Result column.
+
+> **What these results are, and are not.** Each PASS is one automated GET of that URL on 27-28 June 2026 that returned a status the run accepted: of the 1020, 522 were HTTP 200, 294 were 302 redirects, 203 were 403 refusals and 1 was 405. A PASS shows the route answers; it is not a functional test. No form was submitted, no record created, edited or deleted, and no permission (ACL), CSRF or workflow behaviour was checked. Results are keyed by URL only, not by user role, HTTP method, fixture or release, and have not been re-run since. The two FAIL rows are the same route (`/accession/:slug/edit`) listed under two menus: one defect, not two. Treat this file as a manual walkthrough list with a historical smoke-test column, not as coverage.
+
 
 
 Every navigation menu item is a **screen**; under each, every link/URL reachable from it is a tick-box test item. Walk the menus top-to-bottom. Tick ☐→☑; record Pass/Fail + notes.

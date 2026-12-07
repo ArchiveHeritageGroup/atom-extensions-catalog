@@ -147,16 +147,22 @@ People who may update the record keep access to its files. Someone with a curren
 
 ## Screenshots
 
-### Embargo Blocked Page (Full Embargo)
-When a public user tries to access a fully embargoed record:
+These screenshots come from the [rights and embargoes training guide](training-compliance-4-rights.md), which walks through the same screens step by step.
 
-![Embargo Blocked](../images/embargo-blocked.png)
+### A record under embargo
+After an embargo is created, the record shows that it is embargoed:
 
-### Add Embargo Form
-![Add Embargo](../images/embargo-add.png)
+![The record under embargo.](images/training-compliance-4/10-embargoed.png)
 
-### Embargo Status in Sidebar
-![Embargo Sidebar](../images/embargo-sidebar.png)
+### What a public user sees (full embargo)
+Signed out, the record is closed. The visitor is told it is under embargo, until when, and why:
+
+![What a visitor sees.](images/training-compliance-4/11-visitor.png)
+
+### Embargo Management
+**Embargo Management** (`/extendedRights/embargoes`) lists every active embargo:
+
+![Embargo Management.](images/training-compliance-4/12-embargoes.png)
 
 ---
 
