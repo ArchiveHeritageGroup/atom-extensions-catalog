@@ -370,3 +370,17 @@ The loan dashboard shows:
 *Last Updated: January 2026*
 *Version: 1.0.0*
 *AHG Loan Module - Part of the AtoM AHG Framework*
+
+## Gallery features (December 2026)
+
+Loans raised from a gallery artwork are numbered GAL-LO- (outgoing) or GAL-LI- (incoming); museum loans keep MUS-. When you record a return, or a loan moves to dispatched, received, returned or returned to lender, each object on the loan takes that status and date automatically, and the change appears in the loan history.
+
+The Loans list Status column shows each loan's real workflow state, the same as "Current state" on the loan page. The Status filter offers Active, Returned (including objects returned to the lender), Closed, and Cancelled or declined, then each workflow state for loans out and loans in; paging keeps the filter.
+
+After you use the Return form, the loan shows as Returned (outgoing) or Returned to Lender (incoming), and only the steps that follow a return are offered. The loan page's Objects table has a Movement column with each object's dispatched, received and returned dates.
+
+The Manage Loans button on a record lists only loans that include that record and names it at the top; "Show all loans" removes the limit, and filters and page links keep the sector list and the record. On a loan page, Total Insurance Value uses the loan's own insurance value when the objects have none, marked "value for the whole loan".
+
+On a sector loan list, New Loan In and New Loan Out create a loan in that sector, so the gallery list makes GAL- numbers. The record delete page lists the loans holding the record before you delete it. On a loan page, an object whose record was deleted still shows its identifier and title, marked "Record deleted"; Remove removes the object you clicked.
+
+The delete page for a record, reached from Delete on a gallery or archival description, lists the loans holding that record, with their numbers and status, before you confirm. The loans keep the record afterwards, marked "Record deleted".

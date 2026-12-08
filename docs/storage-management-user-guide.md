@@ -16,7 +16,7 @@ It works alongside the standard AtoM physical-storage screens, replacing the bro
 - **Sorting** by name or location, ascending or descending (`nameUp`, `nameDown`, `locationUp`, `locationDown`).
 - **Autocomplete** for picking physical objects by name.
 - **Box list** view showing the descriptions linked to a physical object.
-- **Holdings report export** — a background job producing a CSV report.
+- **Holdings report export** - a background job producing a CSV report.
 - **Strongroom space allocation** - create strongrooms, record their capacity (linear meters, shelves, boxes or cubic meters), assign physical objects, and see used vs. remaining capacity.
 - **Storage locations** - a hierarchy of places (building, floor, room, aisle, bay, rack, shelf, container, storage unit), so a shelf sits inside a room inside a building rather than in a single free-text field.
 - **Movement log** - an append-only record of every move: what moved, where from, where to, when, by whom and why.
@@ -24,23 +24,23 @@ It works alongside the standard AtoM physical-storage screens, replacing the bro
 
 ## How to use it
 
-**Browse physical storage** — go to `/physicalobject/browse`. Type in the search box to filter by name, location or type, and use the sort controls to reorder. A global search (`?query=...`) is automatically applied as a sub-search.
+**Browse physical storage** - go to `/physicalobject/browse`. Type in the search box to filter by name, location or type, and use the sort controls to reorder. A global search (`?query=...`) is automatically applied as a sub-search.
 
-**View boxes / linked descriptions** — `/physicalobject/boxList` lists the information objects (descriptions) attached to a physical object.
+**View boxes / linked descriptions** - `/physicalobject/boxList` lists the information objects (descriptions) attached to a physical object.
 
-**Add / edit a physical object** — use the standard physical-object edit form. You can set the **name**, **location** and **type**. If strongrooms are installed, the edit form also lets you assign the object to a strongroom (with a size used) or unassign it.
+**Add / edit a physical object** - use the standard physical-object edit form. You can set the **name**, **location** and **type**. If strongrooms are installed, the edit form also lets you assign the object to a strongroom (with a size used) or unassign it.
 
-**Delete a physical object** — the delete screen shows any linked descriptions before you confirm.
+**Delete a physical object** - the delete screen shows any linked descriptions before you confirm.
 
-**Export a holdings report** — go to `/physicalobject/holdingsReportExport`. Choose what to include (empty locations, descriptions, accessions). Submitting starts a background job; a notice links you to the **Jobs management** page where you can download the result once complete.
+**Export a holdings report** - go to `/physicalobject/holdingsReportExport`. Choose what to include (empty locations, descriptions, accessions). Submitting starts a background job; a notice links you to the **Jobs management** page where you can download the result once complete.
 
 ### Strongrooms
 
-- **Browse strongrooms:** `/strongroom/browse` — lists rooms with occupant count and used capacity; search with `?q=`.
-- **View a strongroom:** `/strongroom/<slug>` — shows used units, remaining capacity and the list of occupant physical objects.
-- **Add a strongroom:** `/strongroom/add` — enter name (required), location description, capacity value, capacity unit and notes.
-- **Edit:** `/strongroom/<slug>/edit` — the slug stays fixed even if you rename the room.
-- **Assign an object:** `/strongroom/<slug>/assign` — enter the physical object's slug and the size it uses. If this exceeds capacity, the save still succeeds but you get an over-capacity warning.
+- **Browse strongrooms:** `/strongroom/browse` - lists rooms with occupant count and used capacity; search with `?q=`.
+- **View a strongroom:** `/strongroom/<slug>` - shows used units, remaining capacity and the list of occupant physical objects.
+- **Add a strongroom:** `/strongroom/add` - enter name (required), location description, capacity value, capacity unit and notes.
+- **Edit:** `/strongroom/<slug>/edit` - the slug stays fixed even if you rename the room.
+- **Assign an object:** `/strongroom/<slug>/assign` - enter the physical object's slug and the size it uses. If this exceeds capacity, the save still succeeds but you get an over-capacity warning.
 - **Unassign:** posted from the occupant list on the strongroom page.
 
 ## Storage locations
@@ -70,13 +70,21 @@ The log is append-only. A move entered wrongly is corrected by making another mo
 - **Permissions:** Strongroom *browse* and *show* are public; *create, edit, delete, assign* and *unassign* require the **administrator** credential.
 - **Storage locations:** browse, view and the JSON endpoints are public; *create, edit, delete* and *move objects* require the **administrator** credential.
 - **Capacity units** are fixed to: Linear meters, Shelves, Boxes, Cubic meters.
-- A strongroom **cannot be deleted while it still has occupants** — move or unassign them first.
+- A strongroom **cannot be deleted while it still has occupants** - move or unassign them first.
 
 ## Tips & FAQ
 
 - **Why can't I delete a strongroom?** It still has assigned physical objects; unassign them first.
-- **The export looks empty.** Make sure you ticked at least one option (empty/descriptions/accessions) — otherwise the export is rejected with a prompt.
+- **The export looks empty.** Make sure you ticked at least one option (empty/descriptions/accessions) - otherwise the export is rejected with a prompt.
 - **Capacity warnings** never block a save; they just alert you that the room is over capacity.
 - **Why can't I delete a storage location?** It has children, still holds objects, or appears in the movement log. Move the contents out first; a location that has history cannot be deleted at all.
 - **Can I correct a move I recorded wrongly?** Record the correct move. The log never changes what it already says.
-- **Slugs** are how you reference objects when assigning — copy the slug from the physical object's page.
+- **Slugs** are how you reference objects when assigning - copy the slug from the physical object's page.
+
+## Gallery features (December 2026)
+
+Manage > Scan to find or move, or the button on Gallery Browse and Storage browse (editors and administrators): type or scan an object number, an item barcode or a container barcode, then press Enter. Each matching record shows its current container, where that container is stored, its shelf, row and position, and when its location was last confirmed. Confirm location records a dated check in the audit trail. Move to puts the item in another container: choose it from the list or scan its barcode, adjust shelf, row and position if needed, and select Move. The change shows on the record's edit form and in the audit trail.
+
+Labels: the barcode source on the label page and in label templates can be the item barcode recorded with the physical location.
+
+On the scan page, Move to accepts a scanned container barcode, and messages show quotes as typed. In physical storage add and edit, the Type list indents child types with spaces.

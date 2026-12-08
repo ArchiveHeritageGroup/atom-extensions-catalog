@@ -812,3 +812,15 @@ sudo systemctl restart atom-worker
 - Check `/dataMigration/jobs` for import status
 - Review error logs: `/log/qubit.log`
 - Contact: support@theahg.co.za
+
+## Gallery features (December 2026)
+
+With target Gallery, the import creates gallery records: each opens in the gallery view and edit form with Work Type, Object Number, Creator, Date, Dimensions and Materials filled in. Columns named Artist, Date, Medium, Dimensions, Object Number, Work Type, Style or Inscription are mapped for you; Medium goes to Medium / Materials and Dimensions to Dimensions, so both show on the gallery view. Imported records go into search straight away, so you can find them and change their publication status at once. Records are imported as Draft; to publish on import, add a Publication Status column with "Published" and map it to Publication Status. If a row cannot be imported, the results page names the row, the field and the reason (for example "Row 5: repository: no repository with ID 99999999"); nothing from that row is kept.
+
+A date given as a year only, such as 1968, is stored as 1 January to 31 December of that year, and a range such as 1984-1986 as 1 January 1984 to 31 December 1986.
+
+Direct AHG Import checks every row first. A row with no title, or a date that is not real (for example 1990-13-45 or "not a date"), is skipped and listed as "Row N: field: reason" on the confirmation page and on the results page. Text with a year in it, such as "c. 1935", is kept as the display date, and a year and month such as 1990-05 covers the whole month.
+
+A Repository column naming a repository that does not exist is reported as "Row N: repository: no repository named ..." and the row is skipped.
+
+The problem list appears only when a row has a problem; a clean sheet goes straight to the import options. AHG Extended Fields lists the AHG columns that hold a value, and is not shown when there are none. The results page shows Import Errors only when there were errors.

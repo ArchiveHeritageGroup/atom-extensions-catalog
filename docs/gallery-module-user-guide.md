@@ -124,3 +124,34 @@ Contact your system administrator or curator if you need assistance.
 
 *Part of the AtoM AHG Framework*
 *Last Updated: February 2026*
+
+## Gallery features (December 2026)
+
+Use the search box at the top of Gallery Browse to filter by title, object number, artist or medium. Clear shows all gallery objects again.
+
+Artwork page - related records. The artwork page pulls in information recorded elsewhere, and shows each section only when there is something in it. Exhibition History lists every exhibition the work has been added to, with its dates and venue, above any exhibition notes typed on the record; staff see every exhibition with its status and a link, visitors see only exhibitions that have opened. On loan / Loan history (staff only) lists the work's loans from the Loans module: loan number (linked), incoming or outgoing, borrower or lender, dates, return date and status, current loans first. Accession (signed-in users) shows the accession the work came in with, linked. Rights and licence shows the RightsStatements.org statement, Creative Commons licence and Traditional Knowledge labels set under More > Extended Rights, with their icons, for everyone. If the Creator text is empty, the page shows the linked artist's name.
+Dashboard and reports - value. The Gallery dashboard and Gallery Reports show the number of gallery items, the total current value (the most recent valuation of each item, a total per currency) and the last valuation date; the Valuations report marks each item's most recent valuation "Latest".
+Loans report. The Loans card, Loans report and loans CSV show the loans recorded in the Loans module (gallery loans and any loan that includes a gallery item); loan numbers link to the loan.
+Exports. CSV exports leave empty dates blank. Export items (Excel), on the Gallery dashboard and Gallery Reports, downloads an .xlsx of all gallery items: object number, title, artist, date, work type, medium/materials, dimensions, location, current value, currency and last valuation date.
+
+Saving an existing artwork posts to that artwork's own edit page. The Artist (Creator) list is preselected from the record's linked creator when no artist was chosen on the form before.
+
+"On loan" appears on the artwork page only once a loan has actually gone out or come in and is not yet back; draft, requested and in-preparation loans are listed under "Loan history". Title Language, Alternate Titles and Physical Description show on the artwork page when filled.
+
+When the same image file is attached to several records, visitors see its reference image and thumbnail on every published record, even if another record holding it is a draft. Deleting or replacing a digital object keeps a file that another record still uses; a replacement is stored separately.
+
+Replacing a digital object's master file also rebuilds its reference image and thumbnail, so the record shows the new image straight away; a file another record still uses is left in place. "Auto-generate from master" names the files after the master and replaces any existing reference or thumbnail instead of adding a second one.
+
+Text fields on an artwork page (rights, reproduction conditions, notes and others) show apostrophes and ampersands as typed, and the rights and licence icons are read out by name.
+
+Staff artwork requests: works can be added by identifier (for example GAL-2026-001), gallery object number or record id, separated by commas. An unknown identifier is flagged at once and stops the submission with a message.
+
+Generate label on the artwork page opens the label page, where the barcode can be the item barcode recorded with the location.
+
+The request form shows a red message only when something needs fixing. The Approvers, My artwork requests, review and placements pages say so when the list is empty. Request numbers continue from the year's highest number. Signed-in users find My artwork requests and Request an artwork in the user menu under their username.
+
+Saving the rights form no longer removes Traditional Knowledge labels; with the ICIP plugin enabled, TK labels are managed only there.
+
+Generate identifier shows "Identifier numbering is not set up" under the object number when numbering is not installed; type the number by hand. Additional Fields on the gallery edit form use the same label size as the other fields. On the gallery dashboard, Advanced search opens with the Gallery sector already selected, and the dashboard has Artists and Venues and spaces buttons. Editors open an artwork's valuations from Collections Management > Valuations (or More > Valuations) on its page. Living artists show as "1971 -". The Excel export's Location column shows the item's physical location (container, shelf, row, position, box), otherwise its storage, otherwise its repository. Facility Reports is no longer listed in Gallery Reports.
+
+On the condition check form, a field marked wrong after a refused save clears once you choose a value.

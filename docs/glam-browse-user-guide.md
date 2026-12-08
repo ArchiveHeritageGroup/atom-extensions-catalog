@@ -306,3 +306,19 @@ Where the server has APCu, signed-out visitors browsing without a text search sh
 ---
 
 *Part of the AtoM AHG Framework - GLAM Browse Interface*
+
+## Gallery features (December 2026)
+
+On the Access points tab, Medium / materials finds artworks whose medium, materials, technique or support contains the words you type (for example vellum or oil). Work type finds artworks by work type (for example Triptych or painting). Both fields are also in the Search specific field list.
+
+Page links and filter links keep every advanced search field you entered (artist, subject, place, title and other field searches, date range, medium, work type and custom fields), so moving to page 2 or clicking a filter does not drop part of the search.
+
+The artist search also finds artworks whose artist was typed as text on the cataloguing form, not only those linked to an artist record.
+
+Searching for an exact identifier or object number (such as GAL-2026-001) lists that record first; reference codes such as ABC-12/3 are searched as identifiers, not as free text.
+
+Search lists records whose identifier or title matches your words first - an exact title, then the words as a phrase, then all the words in any order - and top-level records such as single items and fonds are found by keyword search.
+
+A keyword combined with artist, medium, work type, title or other advanced fields returns only records that match all of them.
+
+Medium, work type and artist searches ignore upper and lower case.

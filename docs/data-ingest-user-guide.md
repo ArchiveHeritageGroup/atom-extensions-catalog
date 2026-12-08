@@ -448,3 +448,9 @@ https://github.com/ArchiveHeritageGroup/atom-extensions-catalog/tree/main/docs
 ---
 
 *Part of the AtoM AHG Framework*
+
+## Gallery features (December 2026)
+
+Choose sector Gallery to create gallery records: each gets the gallery display, the gallery type in GLAM browse, and the gallery fields (work type, medium, dimensions, object number, artist and creation date). On the Map step, columns named Artist, Date, Medium, Dimensions, Object Number and Work Type are mapped for you, and the gallery fields are offered whichever standard you choose. The artist is linked as the creator; a year or a year range such as 1984-1986 also sets the earliest and latest dates. Ingested records go into search when the commit finishes and can be published straight away.
+
+On Map & Enrich, Data Preview shows each row's title and level as the current mapping reads them, and updates as you change the mapping, before you save.

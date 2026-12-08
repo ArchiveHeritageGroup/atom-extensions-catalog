@@ -386,3 +386,10 @@ Generate a comprehensive list of all objects for installation planning.
 ---
 
 *Part of the AtoM AHG Framework*
+
+## Gallery features (December 2026)
+
+Installation shots: open an exhibition and scroll to "Installation shots". Editors and administrators see an "Add an installation shot" form below the gallery. Choose a JPEG, PNG or WebP image up to 15 MB, add an optional title, a caption and an optional photo credit, then select Upload (one photograph at a time). The shots appear as a gallery with their captions; select a picture to open the full-size image. Delete under a shot removes the image and its thumbnail. Other file types and files over 15 MB are refused and nothing is saved. Installation shots are seen only by signed-in staff on the exhibition page.
+The Objects list shows a small thumbnail beside each work, the same picture as the Add Object search.
+
+Section cards show the section title and display order; Edit opens filled in; Add Section keeps the Display Order you type. The Object List and its CSV show the object number, display location and section heading. Change Status works as before; it is refused if the page has expired, so reload and retry.
