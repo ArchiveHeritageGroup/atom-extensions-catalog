@@ -49,6 +49,10 @@ Saving a new or edited user returns you to that user's profile view.
 
 **Changing your own password:** every signed-in user can choose **Change password** in the user menu. It always changes your own password; administrators change another person's password on that person's edit page.
 
+**Forgotten password:** choose **Forgot password?** under the sign-in form, or in the **Log in** box at the top of any page, and enter your email address. You receive a link that works once and expires after one hour. Open it, type the new password twice and sign in.
+
+If you see **Forgot your password? Contact an administrator.** instead, the site cannot send reset emails. An administrator can then set a new password on your edit page. To offer the link, an administrator switches email on under **Admin > AHG Settings > Email** and sends a test email. If the message stays after that, the site's database is missing the reset table, which the site update adds.
+
 ## Administration / settings
 
 This module has no settings of its own. It honours the standard AtoM **hits per page**
