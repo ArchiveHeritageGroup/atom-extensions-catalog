@@ -66,7 +66,7 @@ When 2FA is enabled, after entering your username and password you will be promp
 
 ### Email Fallback
 
-If you don't have your authenticator app available, you can request a code via email. The email code is valid for 10 minutes.
+If you don't have your authenticator app available, you can request a code via email. The email code is valid for 10 minutes. This needs email to be switched on under **AHG Settings > Email**. If the code cannot be sent, the page says so: contact an administrator.
 
 ## Security Classification (Bell-LaPadula)
 

@@ -271,6 +271,20 @@ Configure SMTP and notification settings:
 Click **Test Email** to verify your SMTP configuration works correctly. If the mail server refuses,
 the message shows the reason it gave.
 
+### Which emails use these settings
+
+All notices go out through this one mail server: password resets, sign-in codes, clearance expiry
+warnings, backup notices, integrity alerts, service status alerts, scheduled reports, paid orders,
+library notices and reports, and the email that confirms a new contributor's address.
+
+If email is switched off, or the mail server refuses, a failed email is recorded in the error log
+under **AHG Settings** with the reason. When the server is only busy or away, the email waits and is
+tried again for about a day. Emails with a file attached and sign-in codes are not tried again: a
+scheduled report stays available in the report archive, and a new code can be requested.
+
+Library notices and reports are sent from the site's own address. Replies go to the library's address
+if one is set.
+
 ### Who gets the notices
 
 The addresses under **Notification Recipients** only receive emails. They do not give anyone
