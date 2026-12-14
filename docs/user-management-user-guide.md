@@ -51,6 +51,10 @@ Saving a new or edited user returns you to that user's profile view.
 
 **Forgotten password:** choose **Forgot password?** under the sign-in form, or in the **Log in** box at the top of any page, and enter your email address. You receive a link that works once and expires after one hour. Open it, type the new password twice and sign in.
 
+The page gives the same answer for every address, so nobody can use it to find out who has an account. If no email arrives within a few minutes, check the address and the spam folder, then contact an administrator.
+
+**For administrators:** a reset email that could not be sent is recorded in the error log under **AHG Settings**. Send a test email from **AHG Settings > Email** to see the reason.
+
 If you see **Forgot your password? Contact an administrator.** instead, the site cannot send reset emails. An administrator can then set a new password on your edit page. To offer the link, an administrator switches email on under **Admin > AHG Settings > Email** and sends a test email. If the message stays after that, the site's database is missing the reset table, which the site update adds.
 
 ## Administration / settings
