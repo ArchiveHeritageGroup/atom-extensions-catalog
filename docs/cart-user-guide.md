@@ -55,7 +55,7 @@ Use the Cart when you need to:
 - Record title with link to view
 - Indicates if record has digital object
 - Date added
-- Remove individual items
+- Remove individual items: click the bin button, then **Confirm**. You return to the cart.
 - Clear entire cart
 
 ---

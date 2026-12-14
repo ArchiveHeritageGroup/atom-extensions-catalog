@@ -374,7 +374,8 @@ All actions are logged with:
 ### File Logging
 
 Uses Monolog with RotatingFileHandler:
-- Log file: `/var/log/atom/access_request.log`
+- Log file: `/var/log/atom/access_request.log`, or `log/access_request.log` in the AtoM folder when `/var/log/atom` is missing or not writable
+- A log that cannot be written never stops a request from being saved
 - Rotation: 30 days
 - Level: INFO
 
