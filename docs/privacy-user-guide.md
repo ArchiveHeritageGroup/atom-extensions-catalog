@@ -112,6 +112,14 @@ Data protection compliance for POPIA, GDPR, PAIA, and international privacy regu
 
 ---
 
+### Working with a PAIA request
+
+1. Open **Privacy > PAIA** and choose **New PAIA Request** to log a request. The due date is set to 30 days after the received date.
+2. Click a request in the list to open it. The page shows who asked, what they asked for and when the answer is due.
+3. Under **Progress**, set the status, the reason for the outcome, the section you rely on for a refusal, and the fees. Click **Save**. A granted, refused or transferred request gets its completion date automatically.
+
+Only administrators can open PAIA requests.
+
 ## Email notices
 
 When someone sends a privacy request or complaint, the active privacy officers for that jurisdiction

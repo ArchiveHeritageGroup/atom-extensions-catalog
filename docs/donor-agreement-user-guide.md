@@ -157,6 +157,8 @@ Save time by creating template agreements:
 3. Click **Upload Document**
 4. Select your scanned PDF
 
+To get a filed document back, open the agreement and click the download button next to the document. Documents can only be downloaded by signed-in staff (editors and administrators).
+
 ---
 
 ## Linking to Records
