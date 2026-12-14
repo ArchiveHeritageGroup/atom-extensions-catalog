@@ -120,6 +120,7 @@ address. The person gets a confirmation with their reference number. The emails 
 request itself.
 
 If no confirmation could be sent, the page asks the person to save the reference number instead.
+The confirmation page opens only in the browser that sent the form, so nobody else can read it.
 Make sure each site has an active privacy officer, or nobody is told.
 
 ## Troubleshooting

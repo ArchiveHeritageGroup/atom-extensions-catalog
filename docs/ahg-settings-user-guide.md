@@ -281,6 +281,10 @@ permission: only an administrator can approve a researcher or decide a request t
 - **New Booking**: new bookings and reading room item requests.
 - **Publish Requests** and feedback have their own boxes.
 
+Access requests go to the approvers set up under access requests, or to the administrators if there
+are none. Workflow notices go to the people a step is meant for. If a step is open to everyone, only
+the administrators get the email. A workflow notice that could not be sent within two days is dropped.
+
 Administrators also see a banner at the top of every page when registrations, access requests or
 requests to publish are waiting.
 
