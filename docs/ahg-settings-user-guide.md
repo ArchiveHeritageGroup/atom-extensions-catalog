@@ -288,6 +288,9 @@ the administrators get the email. A workflow notice that could not be sent withi
 Administrators also see a banner at the top of every page when registrations, access requests or
 requests to publish are waiting.
 
+The banner also counts feedback that still has the status Pending. **Review** opens that list. Open a
+message, set its status to Completed and save. The line disappears when no message is left.
+
 ### When the mail server is busy
 
 Some mail servers limit how often a site may connect. If the server is busy or away, the site keeps
