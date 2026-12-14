@@ -323,6 +323,10 @@ Searching for an exact identifier or object number (such as GAL-2026-001) lists 
 
 Search lists records whose identifier or title matches your words first - an exact title, then the words as a phrase, then all the words in any order - and top-level records such as single items and fonds are found by keyword search.
 
+The list opens with top-level descriptions only, and the counts in the side panel count the same records.
+If your filters match nothing at the top level, the page shows how many results there are at lower levels.
+Choose **Show all levels** to see them.
+
 A keyword combined with artist, medium, work type, title or other advanced fields returns only records that match all of them.
 
 Medium, work type and artist searches ignore upper and lower case.
