@@ -56,6 +56,22 @@ The coarse area is produced by rounding, not by shifting the point, so looking a
 
 The same rule applies everywhere a position can appear: the site record page, the panel on the authority record, the site record browse list, maps, reports and exports. In lists, a restricted position carries a *restricted* badge and a coarsened one an *approximate* badge.
 
+## Showing codes instead of site names
+
+Some institutions may not publish site names at all. An administrator can switch on **site names restricted** (`site_names_restricted`, off by default). After that only editors and administrators see site names. Visitors, researchers and contributors see the site code, which is the *identifier* on the site's authority record.
+
+- The code replaces the name on every page: descriptions, authority records, places, filters, search results, suggestions, exports and feeds.
+- The web address of a site and of its place changes as well, for example to `/site-abc-xyz1`. The old address, which contained the name, answers "Page not found" for anyone who may not see names.
+- A site without a code, or a name that several sites share, is shown as **Site name withheld**. Give the authority record an identifier to get a code instead.
+- Names that may stay public, such as a town that happens to have a site record, go in `site_names_public`, separated by semicolons.
+- Searching for a protected name finds nothing for these readers. Ordinary words such as *eland* or *shelter* still work. Someone who guesses an ordinary word that is also part of a site name can still find that site's records, but sees only the code.
+- A contributor who opens a form that contains a site name is told that only editors and administrators can edit it. Otherwise saving would replace the name with the code.
+- Nothing in the database changes. Switch the setting off and everything is as it was.
+
+Changes to names and codes show within five minutes. Files are not covered: a PDF, a finding aid, a spreadsheet or an image that has a site name inside it or in its file name still shows it. The same goes for a description that spells a name differently from the authority record. Add such spellings as *other names* on the authority record, and they are hidden too.
+
+Search engines keep old pages for a while. After switching this on, ask them to remove the old addresses, and make the site map again if the site has one.
+
 ## Browsing site records
 
 **Site records** (`/site-record`) lists every site record you are allowed to see, with the badges above. Open one to see the full record, or go to its authority record to see the holdings linked to the site.
