@@ -27,6 +27,9 @@ page (archival descriptions and museum objects). It opens a form at
 If you are signed in, your name and email are filled in for you. A second request for the
 same record from the same email address is not accepted while the first is still pending.
 
+Several images can be requested at once through the cart. After sending the request you get an
+email that confirms it, and another when staff have decided.
+
 ## For staff
 
 Administrators review requests at **`/requesttopublish/browse`**. The list shows a count for
@@ -35,15 +38,33 @@ each status and can be filtered to pending, approved or rejected requests, sorte
 Open a request to see the requester's details, the record and its digital objects. From
 there you can:
 
-- **Approve** it, with notes for the file, such as the credit line or conditions of use.
-- **Reject** it, with the reason in the notes.
-- **Save** notes without changing the status.
+- **Approve** or **reject** it. The requester gets an email with the decision. Type anything they
+  must know, such as the credit line or the reason, under *Message to the requester*. Untick
+  *Email the decision to the requester* if you have already told them.
+- **Decide on a whole submission.** When someone asked for several images at once, tick *Decide on
+  all items of this submission together*. They get one email for all of them.
+- **Save** admin notes without changing the status. The requester never sees these notes.
 
 A request starts as **Pending**; approving or rejecting it changes the status. Deleting a
 request asks for confirmation first.
 
 Check copyright and any restrictions on the record before approving. The plugin records the
 decision; it does not decide whether the institution may grant the permission.
+
+If an email could not be sent, the page says so: contact the requester yourself.
+
+## Email settings
+
+Go to **Admin > AHG Settings > Email**.
+
+- **Publish Requests**, under *Notification Recipients*: the staff addresses that hear about new
+  requests, separated by commas. At first it holds the *New Booking* addresses.
+- **Request to Publish Notifications**, under *Notification Settings*: switches all these emails
+  on or off.
+
+*Smtp Enabled* must be on as well. If nobody would be told about new requests, the list of
+requests shows a warning. Where a site shows codes instead of site names, the emails give only the
+reference of each item.
 
 ## Statuses
 
