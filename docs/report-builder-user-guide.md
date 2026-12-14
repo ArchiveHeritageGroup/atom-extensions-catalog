@@ -141,6 +141,19 @@ Click **Save** in the toolbar. Unsaved changes show asterisk (*):
 
 ---
 
+## Version History
+
+Open a report and choose **History** to see its saved versions, with the description and who saved each one.
+
+- **Compare** shows what changed between that version and the latest one.
+- **Restore** brings that version back. The report as it is now is saved as a version first, so nothing is lost.
+
+## Report Templates
+
+On the **Templates** page, choose **Create Template**, give it a name and category, and decide whether it is for you only or for the whole institution. It then opens for editing.
+
+---
+
 ## Previewing Reports
 
 ### Quick Preview

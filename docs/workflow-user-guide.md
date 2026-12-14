@@ -68,6 +68,8 @@ After claiming, click **[Review]** to open the review interface:
 | **Approve** | Task moves to the next workflow step |
 | **Reject** | Workflow ends, submitter is notified |
 
+**If a task you submitted comes back with the status Returned:** open it, fix the record, add a comment if you want to, and click **Resubmit**. The task goes back for review. Only the person who submitted it can do this.
+
 ---
 
 ## Task Statuses

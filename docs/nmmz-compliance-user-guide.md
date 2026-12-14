@@ -39,7 +39,7 @@ All screens are in the admin area:
 - **Antiquities** — `/admin/nmmz/antiquities`, create `/admin/nmmz/antiquity/create`, view `/admin/nmmz/antiquity/:id`
 - **Export permits** — `/admin/nmmz/permits`, create `/admin/nmmz/permit/create`, view `/admin/nmmz/permit/:id`
 - **Archaeological sites** — `/admin/nmmz/sites`, create `/admin/nmmz/site/create`, view `/admin/nmmz/site/:id`
-- **Heritage impact assessments** — `/admin/nmmz/hia`, create `/admin/nmmz/hia/create`
+- **Heritage impact assessments** — `/admin/nmmz/hia`, create `/admin/nmmz/hia/create`, view `/admin/nmmz/hia/:id` (the eye button in the list)
 - **Reports** — `/admin/nmmz/reports`
 - **Configuration** — `/admin/nmmz/config`
 

@@ -11,6 +11,14 @@
 - **Holds** — place holds, managed as a queue; the next hold is promoted automatically on return.
 - **Overdue** — overdue items are detected and fines calculated per the loan rule.
 
+### Holds and fines on the patron page
+
+Open a patron to see their holds and fines.
+
+- **Cancel** removes a hold.
+- **Pay** records payment of everything still owed on that fine. You are shown the amount before it is recorded. A fine that was partly paid stays in the list until it is settled.
+- **Waive** cancels a fine, and records who waived it.
+
 ## Interlibrary Loan (ISO 10160/10161)
 
 ILL requests follow the **ISO 10160/10161** state machine, so a request only moves through legal transitions:
