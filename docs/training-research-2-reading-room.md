@@ -92,6 +92,9 @@ When an item is fetched, tick it, set **Update Status** to Retrieved, and click 
 
 ![The item retrieved, now in transit.](images/training-research-2/11-retrieved.png)
 
+When a researcher asks for an item, the New Booking addresses get an email. When staff set items to
+**Delivered** or **Unavailable** in the retrieval queue, the researcher gets one email that lists them.
+
 ## 4. On the day
 
 From the booking, click **Check In** when the researcher arrives.

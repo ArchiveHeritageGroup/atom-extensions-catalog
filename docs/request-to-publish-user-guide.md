@@ -51,7 +51,8 @@ request asks for confirmation first.
 Check copyright and any restrictions on the record before approving. The plugin records the
 decision; it does not decide whether the institution may grant the permission.
 
-If an email could not be sent, the page says so: contact the requester yourself.
+If the mail server is busy, the email waits and is sent later. If an email cannot be sent at all, the
+page says so: contact the requester yourself.
 
 ## Email settings
 

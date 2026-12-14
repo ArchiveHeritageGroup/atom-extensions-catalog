@@ -44,6 +44,11 @@ Behind the scenes, file upload/delete and autocomplete use `/researcher/api/uplo
 
 A submission moves through **draft → submitted/under review → approved → published**; a reviewer may **return** it for changes. Items can be added only while a submission is in draft or returned status, and only drafts can have their metadata edited. Submitting starts the review (using `ahgWorkflowPlugin` when available); when the workflow completes, the submission is marked approved.
 
+### Email notices
+
+The researcher gets an email when a submission is published. If no review workflow is set up, the
+New Researcher addresses at **Admin > AHG Settings > Email** are told about each new submission.
+
 ## Administration / settings
 
 The whole module is secured (`is_secure: true`). **Publishing is administrator-only** — only an admin can turn an approved submission into AtoM records, creating information objects, attaching uploaded files as digital objects, and linking creators, subjects, places and genres. The plugin owns four tables (`researcher_submission`, `researcher_submission_item`, `researcher_submission_file`, `researcher_submission_review`), depends on `ahgCorePlugin`, and optionally integrates with `ahgResearchPlugin`, `ahgWorkflowPlugin` and `ahgPortableExportPlugin`.

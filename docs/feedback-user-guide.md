@@ -73,6 +73,12 @@ For each feedback item, you can:
 3. Add any admin notes (optional)
 4. Click **Save**
 
+### Email notices
+
+Staff get an email for each new feedback message. A reply goes straight to the person who sent it.
+Set the addresses at **Admin > AHG Settings > Email**, in the box described as "Email to notify of
+new feedback". Until you save that box, it holds the New Booking addresses. Empty it to stop these emails.
+
 ## Tips
 
 - Be specific in your remarks to help administrators understand your feedback

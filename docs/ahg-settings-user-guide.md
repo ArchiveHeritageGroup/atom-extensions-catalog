@@ -268,7 +268,27 @@ Configure SMTP and notification settings:
 
 ### Test Email
 
-Click **Test Email** to verify your SMTP configuration works correctly.
+Click **Test Email** to verify your SMTP configuration works correctly. If the mail server refuses,
+the message shows the reason it gave.
+
+### Who gets the notices
+
+The addresses under **Notification Recipients** only receive emails. They do not give anyone
+permission: only an administrator can approve a researcher or decide a request to publish.
+
+- **New Researcher**: new researcher registrations, renewals, and submissions without a workflow.
+  If the box is empty, registrations go to the administrators of the site.
+- **New Booking**: new bookings and reading room item requests.
+- **Publish Requests** and feedback have their own boxes.
+
+Administrators also see a banner at the top of every page when registrations, access requests or
+requests to publish are waiting.
+
+### When the mail server is busy
+
+Some mail servers limit how often a site may connect. If the server is busy or away, the site keeps
+the email and tries again by itself, first after five minutes and then less often, for about a day.
+Retries happen when someone opens a page. An address the server rejects outright is not tried again.
 
 ---
 
