@@ -1896,7 +1896,7 @@ Configure reading rooms with the research sidebar:
 **URL:** `/research/activities`
 
 - Scheduled reading room activities (workshops, tours, orientations)
-- **Activity Log** section showing all research actions from `research_activity_log`
+- **Activity Log** section showing all research actions from `research_activity_log` (administrators only)
 - Filter by activity type with counts
 - Shows: date, researcher name, type badge, entity, details
 
