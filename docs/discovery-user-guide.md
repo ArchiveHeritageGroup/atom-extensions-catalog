@@ -148,6 +148,8 @@ On individual record view pages, Discovery can show a **Related Content** sideba
 | ahgAIPlugin (optional) | NER entities improve entity-based search and related content |
 | ahgSemanticSearchPlugin (optional) | Thesaurus synonyms improve query expansion |
 
+Only editors and administrators can build the page index for a record, or see its progress.
+
 ---
 
 ## Troubleshooting

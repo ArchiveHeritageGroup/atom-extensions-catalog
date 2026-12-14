@@ -47,6 +47,8 @@ All routes live under `/user`:
 
 Saving a new or edited user returns you to that user's profile view.
 
+**Changing your own password:** every signed-in user can choose **Change password** in the user menu. It always changes your own password; administrators change another person's password on that person's edit page.
+
 ## Administration / settings
 
 This module has no settings of its own. It honours the standard AtoM **hits per page**

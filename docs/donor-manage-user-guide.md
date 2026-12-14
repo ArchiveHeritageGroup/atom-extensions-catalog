@@ -31,6 +31,8 @@ The browse and management screens live under the `/donor` path. Single-record sc
 
 When you **add** a donor, the only mandatory field is the **authorized form of name**; you may also fill in a contact block on the same form. On save you are redirected to the new donor's view page. **Editing** updates the name and saves the first contact record (creating one if none exists). **Deleting** is confirmed via a form and returns you to the donor browse.
 
+The donor dashboard is for editors and administrators.
+
 ## Administration / settings
 
 This plugin has no dedicated settings screen and creates no database tables of its own — it works directly against AtoM's existing actor/donor and contact-information tables. Behaviour such as hits-per-page and default sort follows the global AtoM settings (`app_hits_per_page`, `app_sort_browser_user`, `app_sort_browser_anonymous`). Access control is enforced through the standard administrator/editor groups.

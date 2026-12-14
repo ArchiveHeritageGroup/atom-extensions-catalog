@@ -64,6 +64,10 @@ Shows:
 - Expiring soon (next 30 days)
 - Embargo statistics
 
+The list shows the reason for each embargo and the days left until it ends. On **Embargoes expiring soon**, **Edit** opens the embargo form and **Lift** opens a confirmation page.
+
+Open an embargo to see its record, type, reason and end date ("Indefinite" when there is none), any access exceptions and its history. Remove an exception with the bin button beside it.
+
 ### Edit an Embargo
 1. Go to the embargoed record
 2. Click "Manage embargo" in sidebar
@@ -158,6 +162,8 @@ After an embargo is created, the record shows that it is embargoed:
 Signed out, the record is closed. The visitor is told it is under embargo, until when, and why:
 
 ![What a visitor sees.](images/training-compliance-4/11-visitor.png)
+
+Visitors see this notice rather than the sign-in page.
 
 ### Embargo Management
 **Embargo Management** (`/extendedRights/embargoes`) lists every active embargo:

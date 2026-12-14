@@ -43,6 +43,8 @@ It works alongside the standard AtoM physical-storage screens, replacing the bro
 - **Assign an object:** `/strongroom/<slug>/assign` - enter the physical object's slug and the size it uses. If this exceeds capacity, the save still succeeds but you get an over-capacity warning.
 - **Unassign:** posted from the occupant list on the strongroom page.
 
+The strongroom list shows 25 rooms to a page.
+
 ## Storage locations
 
 **Browse** - Manage > Storage Locations, or `/storageLocation/browse`. The sidebar shows the hierarchy; the list can be filtered by text or by type.

@@ -541,6 +541,8 @@ php symfony preservica:export --repository=5
 
 **Output Location:** `/uploads/exports/preservica/`
 
+From the Preservica page you can also use the buttons: **Start Export** opens the batch export page, and **Start Import** opens the import wizard.
+
 ---
 
 ## 11. Background Jobs

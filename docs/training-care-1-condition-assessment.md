@@ -94,7 +94,7 @@ Choose **Export report** on the check. The report lists every field, the care ad
 
 The condition page of the record lists every check, newest first, with its date, rating, assessor and the start of the description.
 
-Administrators can open **Condition Reports Administration** (`/admin/condition`) for the totals of checks, photographs and annotations, the checks grouped by condition, and the most recent checks across the catalogue.
+Editors and administrators can open **Condition Reports Administration** (`/admin/condition`) for the totals of checks, photographs and annotations, the checks grouped by condition, and the most recent checks across the catalogue.
 
 ## Recap
 

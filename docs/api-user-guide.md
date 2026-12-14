@@ -336,6 +336,8 @@ GET /api/v2/taxonomies/42/terms
 
 **Solution:** Verify the slug or endpoint URL is correct.
 
+An address under `/api` that does not exist answers with status 404 and the JSON body `{"id":"not-found","message":"Endpoint not found"}`.
+
 ### Error: 429 Too Many Requests
 
 **Solution:** You've exceeded the rate limit (1000 requests/hour). Wait and try again.

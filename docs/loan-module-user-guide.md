@@ -127,6 +127,8 @@ Available actions depend on the current status:
 | On Loan | Initiate Return, Extend |
 | Returned | Verify Condition, Close |
 
+The loan agreement opens from the loan page. **Download PDF Agreement** gives you the same agreement as a PDF file.
+
 ---
 
 ## Condition Reports
