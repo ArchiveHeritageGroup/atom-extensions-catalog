@@ -28,6 +28,17 @@ Data protection compliance for POPIA, GDPR, PAIA, and international privacy regu
 
 ---
 
+### The public privacy page
+
+Visitors read your privacy notice at `/privacy`. Most of its text is fixed, and four parts follow your settings:
+
+- **Data protection laws that apply:** lists only the laws with **Enable this jurisdiction** ticked and saved at `/privacyAdmin/config`. If you have not saved any, the page shows POPIA.
+- **Privacy Officer:** shows the officers you add with the **+** button on the same settings page. Use an office address, because visitors can see it.
+- **Activity logging:** appears only while the audit trail is on. It tells people that sign-ins and changes are recorded, and what is stored.
+- **Our policies:** lists your organisation's own policy documents, such as its privacy notice and PAIA manual. Most organisations already publish these on their main website, and the archive should point to them rather than carry separate policies. Type them in the **Policy links** box on the settings page, one per line: a title, a vertical bar, then the web address - for example `PAIA Manual | https://www.example.org/paia/`. Only addresses starting with http:// or https:// are shown. The section stays hidden while the box is empty, and it names the organisation from the **Organization Name** field.
+
+---
+
 ## Part 2: Data Subject Access Requests (DSARs)
 
 ### DSAR Workflow
