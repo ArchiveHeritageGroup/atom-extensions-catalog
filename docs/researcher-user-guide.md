@@ -2440,3 +2440,17 @@ reviewer). An accepted suggestion is applied to the record by the curator manual
 ---
 
 *This manual covers ahgResearchPlugin v3.3.0. For the latest updates, check the plugin documentation in the AHG Extensions for AtoM repository.*
+
+## Finding the newer research screens
+
+**On a project page** there are two buttons beside Share and Edit. **Collaborators** lists who is working on the project and whether they have accepted. Only the project owner and accepted collaborators can see this list, and only the owner can remove someone. **Live session** shows who is working on the project right now.
+
+**Comparing snapshots.** When a project has two or more snapshots, the Snapshots page shows a **Compare** form under the list. Pick the two snapshots and choose **Compare snapshots** to see what was added, removed or changed between them.
+
+**Bookings.** On a booking, reading room staff see **Assign seat**, which places the researcher at a particular seat for that visit. Only reading room staff can do this. The researcher who made a confirmed booking sees **Book equipment**, to reserve a microfilm reader, scanner or other equipment for the same visit.
+
+**Returned material.** In the retrieval queue, an item that has come back shows a **Verify return** button. Staff use it to check the condition of the item and send it back to the shelf.
+
+**Audit log.** In the research audit log, select a user's name to see everything that user did, or a record number to see every change made to that record.
+
+**Forgotten passwords.** Researchers reset a forgotten password from the main sign-in page, with the **Forgot password** link there. The separate research reset page has been removed.

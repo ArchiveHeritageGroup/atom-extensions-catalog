@@ -83,3 +83,7 @@ You can delete an empty space (no placements). A space with placements is blocke
 - **Browse all spaces** — `/exhibition-space/browse`
 - **Add a space** — `/exhibition-space/add` (requires login)
 - **Strongrooms** (sibling module for back-of-house storage) — `/strongroom/browse`
+
+## Floor plan, analytics and conservation forecast
+
+The page of an exhibition space has three more buttons after Walkthrough. **Floor plan** opens the floor plan builder and is shown to signed-in staff. **Analytics** and **Conservation forecast** open the space's visitor figures and its conservation outlook; each of those pages also links to the other.

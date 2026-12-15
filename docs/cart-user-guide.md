@@ -135,3 +135,7 @@ Use the Cart when you need to:
 ---
 
 *Part of the AtoM AHG Framework*
+
+## My orders
+
+When you are signed in, the cart page has a **My orders** button in the top right. It lists the orders you have placed, with their status.

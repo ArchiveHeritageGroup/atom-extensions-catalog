@@ -351,3 +351,7 @@ Operators can also use the templates as a starting point for further reports —
 ---
 
 *Part of the AtoM AHG Framework*
+
+## Archive and shared view
+
+The **Archive** button at the top of the Report Builder list shows reports that have been archived. A report that is public or shared with others also has a **Shared view** button in its row: it opens the page that other readers see, so you can check it before sending the link on.

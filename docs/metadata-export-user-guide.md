@@ -493,3 +493,7 @@ View cron job examples:
 ---
 
 *For technical support, contact your system administrator or The Archive and Heritage Group.*
+
+## Previewing an export
+
+In the **Quick Export** panel, choose a format and enter the record's slug as usual. **Preview** shows the output on screen, so you can check it before choosing **Export** to download it.

@@ -170,3 +170,9 @@ php symfony workflow:status --format=json
 - **Security Clearance** - Role-based access control
 - **Audit Trail** - Track all workflow actions
 - **Email Settings** - Configure notification delivery
+
+## Finding the workflow screens
+
+The buttons at the top of the workflow dashboard take you to **My work** (tasks assigned to you), **Team work** (what the rest of your team holds) and **Queues** (every queue and what is waiting in it). Everyone with access to workflow sees these three.
+
+Editors and administrators also see **Bulk operations**. It lists the open tasks, which you can narrow by queue or status. Tick the tasks you want, choose what should happen to them - assign them to someone, move them to another queue - and the page shows a preview of the change before anything is saved.

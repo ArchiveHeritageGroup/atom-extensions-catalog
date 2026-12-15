@@ -96,3 +96,7 @@ This keeps HTR requests authenticated and visible in the gateway's audit trail a
 
 - **AI Tools** - using NER, HTR, summarisation and translation day to day.
 - **Provenance Tracking** - provenance for catalogue records generally.
+
+## Sites without model manifests
+
+The governance dashboard now opens on sites where model manifests have not been set up. The models table then simply has no manifest details, and everything else on the page works as before.

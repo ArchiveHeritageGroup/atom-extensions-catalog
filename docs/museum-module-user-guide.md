@@ -277,3 +277,7 @@ Contact your system administrator or collections manager if you need assistance.
 
 *Part of the AtoM AHG Framework - Museum Module v1.2*
 *Last updated: February 2026*
+
+## Comparing objects
+
+Add the objects you want to compare to the clipboard, open the clipboard and choose **Compare**. The first six descriptions on the page are shown side by side.

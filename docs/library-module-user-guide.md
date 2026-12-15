@@ -94,3 +94,7 @@ Contact your system administrator or cataloging librarian if you need assistance
 ---
 
 *Part of the AtoM AHG Framework*
+
+## Advanced search, bulk import and the Open Discovery scorecard
+
+The library browse page has an **Advanced search** button, for searching by several fields at once. On the acquisitions page, **Bulk import** loads a batch of orders from a file. Library Reports has an **Open Discovery (ODI) scorecard** entry in its side menu.

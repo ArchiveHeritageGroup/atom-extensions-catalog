@@ -54,3 +54,7 @@ deployment.
   read-only inventory of names and descriptions, not data.
 - **Do I need to regenerate it after installing a plugin?** No — it is generated live, so new entries
   appear as soon as the plugin is enabled.
+
+## Where to find it
+
+Administrators open the catalogue from the **AHG Plugins** menu (the cubes icon): choose **More**, then **Functions catalogue**.

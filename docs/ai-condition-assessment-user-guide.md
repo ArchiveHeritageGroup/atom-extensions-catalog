@@ -71,3 +71,7 @@ and installation. The plugin depends on `ahgConditionPlugin` and optionally inte
 - **What raises an alert?** Records that fall to the configured notify grade (e.g. "poor").
 - **Can other institutions help improve accuracy?** Yes — reviewed assessments can be contributed as
   training data through a consent-gated, admin-approved workflow.
+
+## API clients and condition history
+
+Administrators see an **API clients** button on the AI condition dashboard. It lists the outside systems that may send images for assessment, and lets you add or revoke them. On a record, the side menu has **AI condition history**, with every AI assessment made for that object.

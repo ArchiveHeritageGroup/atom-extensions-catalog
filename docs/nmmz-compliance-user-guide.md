@@ -73,3 +73,7 @@ Yes — the approval step accepts conditions and records the approving user and 
 
 **Q: How do I classify monuments consistently?**
 Maintain the monument category list and assign each monument to a category on creation.
+
+## Where to find it
+
+Administrators open NMMZ from the **AHG Plugins** menu (the cubes icon): choose **More**, then **NMMZ**. The menu entry is only shown to administrators, and only while the NMMZ plugin is switched on.

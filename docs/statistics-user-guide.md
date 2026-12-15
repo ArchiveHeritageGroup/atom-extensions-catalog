@@ -241,3 +241,7 @@ php symfony statistics:report --type=summary --format=json
 - **Audit Trail** - Track who accessed what
 - **Privacy Plugin** - Data subject requests
 - **Reports Dashboard** - General reporting
+
+## Institution figures and downloads
+
+The statistics dashboard has a **By institution** menu at the top: choose an institution to see its own figures for the same date range. The **Downloads** button next to it lists what has been downloaded. On the statistics administration page, the **Bots** link now opens the list of bots that are kept out of the figures.

@@ -110,3 +110,7 @@ Contact your security administrator or records manager if you:
 ---
 
 *Part of the AtoM AHG Framework*
+
+## Security audit
+
+The **Security audit** button at the top of the Security Clearances page opens the security audit dashboard: who looked at or changed classified material, and when.

@@ -271,3 +271,16 @@ Contact your system administrator or registrar if you need assistance.
 ---
 
 *Part of the AtoM AHG Framework*
+
+## Finding the procedure screens
+
+The **Quick Links** panel on the procedures dashboard now leads to every procedure screen:
+
+- **Outcome proposals** - outcomes a procedure has raised and that are waiting for a decision.
+- **Loans** - the loan dashboard.
+- **Condition checks** - all condition checks across the collection.
+- **Condition risk** - objects whose condition puts them at risk.
+
+On a record, the **Collections Management** panel in the side menu has two further links: **Condition report** for that object, and **Security compliance**, which shows the object's security classification and the retention rules that apply to it.
+
+The old privacy screens that used to sit inside this module have been removed. Privacy work - records of processing, data subject requests, breaches and templates - belongs in the Privacy module, which has its own, fuller screens. The separate install page has also gone: the tables are set up when the plugin is installed.

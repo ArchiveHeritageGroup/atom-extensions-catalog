@@ -154,3 +154,7 @@ Contact your system administrator if you experience issues.
 ---
 
 *Part of the AtoM AHG Framework*
+
+## History of one record
+
+On a description, administrators see **Change history** in the **Collections Management** panel of the side menu. It lists every recorded change to that description, newest first.

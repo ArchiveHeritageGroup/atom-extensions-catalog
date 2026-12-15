@@ -73,3 +73,7 @@ counter and suppress once the threshold is reached. It returns
   the admin list, or via the remove route.
 - **Webhook returns nothing useful?** Confirm the provider sends a JSON body and,
   if you configured a secret, that the `X-Webhook-Secret` header matches.
+
+## Where to find the suppression list
+
+Administrators open the suppression list from the **AHG Plugins** menu (the cubes icon): choose **More**, then **Email suppressions**.

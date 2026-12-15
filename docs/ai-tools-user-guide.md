@@ -743,3 +743,7 @@ Contact your system administrator if you experience issues.
 ---
 
 *Part of the AtoM AHG Framework*
+
+## Document extraction
+
+Editors and administrators open the document extraction dashboard from the **AHG Plugins** menu (the cubes icon): choose **More**, then **Document extraction (AI)**. It shows whether the extraction service is available and how far its training has got.

@@ -620,3 +620,7 @@ The symlink should point to the NAS mount (e.g., `/mnt/nas/heratio/archive`).
 ---
 
 *For technical support, contact The Archive and Heritage Group (Pty) Ltd at johan@theahg.co.za*
+
+## Failed checks
+
+The **Failed checks** button at the top of the Integrity dashboard opens the queue of checks that failed and need attention. From there you can retry a check or dismiss it once the cause has been dealt with.

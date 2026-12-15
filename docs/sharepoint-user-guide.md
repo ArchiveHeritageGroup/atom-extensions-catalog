@@ -264,3 +264,7 @@ php symfony sharepoint:sync --drive=1 --full
 - Heratio package source: `heratio/packages/ahg-sharepoint/`
 - SPFx package: `atom-extensions-catalog/spfx/atom-archive-push/`
 - Microsoft Graph change-notifications reference: <https://learn.microsoft.com/graph/api/resources/change-notifications-api-overview>
+
+## Where to find it
+
+Administrators open SharePoint from the **AHG Plugins** menu (the cubes icon): choose **More**, then **SharePoint**.

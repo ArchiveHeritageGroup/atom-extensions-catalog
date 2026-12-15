@@ -243,3 +243,9 @@ Administrators build or rebuild copies with:
 ```bash
 php symfony iiif:office-preview --limit=20
 ```
+
+## Coverage, validation and reviewing AI extraction
+
+The media processing settings page has two more buttons beside View Queue. **Coverage** shows how many digital objects have their derivatives, and **IIIF validation** checks that the IIIF manifests the site publishes are valid.
+
+When AI extraction has produced text for a record that is still waiting for review, administrators see **Review AI extraction** in the record's side menu, with the number waiting. It opens the review screen for that record.

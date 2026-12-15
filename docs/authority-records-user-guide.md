@@ -76,3 +76,7 @@ Open the **Authority Records** admin section (icon: ID card), or go directly to:
 ## Gallery features (December 2026)
 
 An authority record page always loads to the end; if the contact plugin is not enabled, Contact information is simply empty.
+
+## Contact, occupations and functions
+
+On an authority record, editors and administrators see three links at the bottom of the **External Identifiers** panel: **Contact** for the person's or organisation's contact details, **Occupations** and **Functions**.
