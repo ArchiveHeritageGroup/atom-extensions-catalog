@@ -41,7 +41,7 @@ All screens live under the admin area. Sign in as an administrator and go to:
 - **DPIAs** — `/admin/cdpa/dpia`, create at `/admin/cdpa/dpia/create`, view at `/admin/cdpa/dpia/:id`
 - **Consent records** — `/admin/cdpa/consent`
 - **Breaches** — `/admin/cdpa/breaches`, create at `/admin/cdpa/breach/create`, view at `/admin/cdpa/breach/:id`
-- **Reports** — `/admin/cdpa/reports`
+- **Reports** — `/admin/cdpa/reports`. Each Generate CSV button downloads a spreadsheet file (administrators only): processing activities, data subject requests (with days to complete and an Overdue column), breach register, DPIA summary, consent records, and a compliance overview with the current issues and warnings.
 - **Configuration** — `/admin/cdpa/config`
 
 ### Command line (for scheduled checks)
