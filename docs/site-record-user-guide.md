@@ -58,7 +58,7 @@ The same rule applies everywhere a position can appear: the site record page, th
 
 ## Showing codes instead of site names
 
-Some institutions may not publish site names at all. An administrator can hide them: go to **Manage > Site name settings**, tick **Show site codes instead of site names** and save. It is off by default, and unticking it shows the names again. While it is ticked, only editors, administrators and people you approve by name see site names. Everyone else, including registered researchers and contributors, sees the site code, which is the *identifier* on the site's authority record.
+Some institutions may not publish site names at all. An administrator can hide them: go to **AHG Plugins (the cubes icon in the top bar) > More > Site name settings**, tick **Show site codes instead of site names** and save. It is off by default, and unticking it shows the names again. While it is ticked, only editors, administrators and people you approve by name see site names. Everyone else, including registered researchers and contributors, sees the site code, which is the *identifier* on the site's authority record.
 
 - The code replaces the name on every page: descriptions, authority records, places, filters, search results, suggestions and feeds.
 - Exports are closed to these readers, including the clipboard export, because an export file would hold the names. They see a message that says so.

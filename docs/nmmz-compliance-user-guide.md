@@ -40,7 +40,7 @@ All screens are in the admin area:
 - **Export permits** — `/admin/nmmz/permits`, create `/admin/nmmz/permit/create`, view `/admin/nmmz/permit/:id`
 - **Archaeological sites** — `/admin/nmmz/sites`, create `/admin/nmmz/site/create`, view `/admin/nmmz/site/:id`
 - **Heritage impact assessments** — `/admin/nmmz/hia`, create `/admin/nmmz/hia/create`, view `/admin/nmmz/hia/:id` (the eye button in the list)
-- **Reports** — `/admin/nmmz/reports`
+- **Reports** — `/admin/nmmz/reports`. Each Generate CSV button downloads a spreadsheet file (administrators only): national monuments, antiquities inventory, export permits, archaeological sites, heritage impact assessments, and a compliance overview. GPS positions are left out of the files on purpose, so a file passed on does not reveal where a site is.
 - **Configuration** — `/admin/nmmz/config`
 
 ### Command line
