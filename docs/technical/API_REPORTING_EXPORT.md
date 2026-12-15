@@ -159,7 +159,7 @@ This document catalogs all API endpoints, reporting systems, export functionalit
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
-| `/api/graphql` | POST | Execute GraphQL queries/mutations |
+| `/api/graphql` | POST | Execute GraphQL queries (read-only; mutations are refused) |
 | `/api/graphql` | GET | Introspection |
 | `/api/graphql/playground` | GET | Interactive playground (dev mode only) |
 

@@ -685,7 +685,6 @@ Centralized settings management with 21 sections and 200+ configurable options.
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
-| Extract on Upload | Toggle | On | Auto-extract metadata |
 | Auto-Populate | Toggle | On | Populate fields |
 | Images / PDF / Office / Video / Audio | Toggles | All On | File types to process |
 | Field Mapping (per sector) | Selects | (varies) | Map extracted fields to AtoM fields |

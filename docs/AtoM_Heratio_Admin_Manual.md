@@ -186,7 +186,6 @@ Controls automatic metadata extraction from uploaded files.
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
-| Extract on Upload | Toggle | On | Automatically extract embedded metadata when digital objects are uploaded. |
 | Auto-Populate | Toggle | On | Populate AtoM description fields with extracted metadata values. |
 | Images | Toggle | On | Extract from image files (EXIF, IPTC, XMP). |
 | PDF | Toggle | On | Extract from PDF files (author, title, keywords). |

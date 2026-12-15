@@ -86,4 +86,4 @@ You can delete an empty space (no placements). A space with placements is blocke
 
 ## Floor plan, analytics and conservation forecast
 
-The page of an exhibition space has three more buttons after Walkthrough. **Floor plan** opens the floor plan builder and is shown to signed-in staff. **Analytics** and **Conservation forecast** open the space's visitor figures and its conservation outlook; each of those pages also links to the other.
+The page of an exhibition space has three more buttons after Walkthrough. **Floor plan** opens the floor plan builder, for editors and administrators. Objects you move on the floor plan are saved as you go. Switch to **Wall** view to arrange the objects hung on one wall: drag them into place, and searching for an object there hangs it on the wall shown. Their positions are saved too and used in the 3D walkthrough. **Analytics** and **Conservation forecast** open the space's visitor figures and its conservation outlook; each of those pages also links to the other.

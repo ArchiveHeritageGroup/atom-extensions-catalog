@@ -18,11 +18,11 @@ The dashboard answers all three from one screen. It reads only - nothing on this
 
 The page is served by the `executeGovernance` action in the AI module and rendered by `governanceSuccess.php`. It has three regions.
 
-**Stat cards** along the top: total inferences recorded, count of distinct models seen, how many inferences are signed, and the share of inferences carrying a model manifest.
+**Stat cards** along the top: LLM configurations, how many are active, inferences in total and in the last 7 days, and the average confidence.
 
-**Model inventory table** - one row per configured LLM (from `ahg_llm_config`): the model name, its endpoint, the service it backs, and a manifest badge. API keys are **never** rendered on this page or returned by its JSON endpoints; only their presence is indicated.
+**Model inventory table** - one row per configured LLM (from `ahg_llm_config`): the model name, its endpoint, the service it backs. API keys are **never** rendered on this page or returned by its JSON endpoints; only their presence is indicated.
 
-**Recent inferences table** - the latest rows from `ahg_ai_inference`: service, model name and version, target record, confidence, a manifest key-count badge, and a **signed** column that reads the real `signer_key_id` column.
+**Recent inferences table** - the latest rows from `ahg_ai_inference`: service, model name and version, target record, confidence, elapsed time, and a **signed** column that reads the real `signer_key_id` column.
 
 Two JSON endpoints back the page for scripted audits:
 
@@ -42,7 +42,7 @@ A **model manifest** is a small JSON object that captures the identity and mater
 - **Operator-curated manifest** - an optional JSON blob maintained on the `ahg_llm_config` row. Use it for things the system cannot discover automatically: licence terms, training-data provenance, a model card URL, an internal approval reference.
 - **Per-inference manifest** - a snapshot stored on the `ahg_ai_inference.model_manifest` column when an inference is recorded.
 
-The dashboard shows a key-count badge for each inference's manifest. The `model_manifest` columns exist on both `ahg_llm_config` and `ahg_ai_inference`.
+The dashboard does not show manifests; the per-inference manifest is kept with each recorded inference for audit and can be read from `ahg_ai_inference`.
 
 ## Inference recording and signing
 
@@ -99,4 +99,4 @@ This keeps HTR requests authenticated and visible in the gateway's audit trail a
 
 ## Sites without model manifests
 
-The governance dashboard now opens on sites where model manifests have not been set up. The models table then simply has no manifest details, and everything else on the page works as before.
+The governance dashboard works the same whether or not model manifests are set up, because it does not display them.
