@@ -97,4 +97,4 @@ Contact your system administrator or cataloging librarian if you need assistance
 
 ## Advanced search, bulk import and the Open Discovery scorecard
 
-The library browse page has an **Advanced search** button, for searching by several fields at once. On the acquisitions page, **Bulk import** loads a batch of orders from a file. Library Reports has an **Open Discovery (ODI) scorecard** entry in its side menu.
+The library browse page has an **Advanced search** button, for searching by several fields at once. On the acquisitions page, **Bulk import** adds a batch of catalogue items, each with its copies, from a CSV or MARCXML file. **Download sample** gives a CSV with every column. Columns are separated by semicolons, so a field holding several subjects or authors (also separated by semicolons) must be in double quotes, as the sample shows. Tick **Dry run** to preview without saving. After the import the page lists each row with its outcome; a row whose copy count is not between 1 and 500 is reported as an error and nothing is created for it, which usually means a column has shifted. Library Reports has an **Open Discovery (ODI) scorecard** entry in its side menu.

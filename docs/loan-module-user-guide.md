@@ -105,6 +105,10 @@ Click on any loan number to see:
 - Status history
 - Available actions
 
+### Attaching documents
+
+On the loan page, **Upload document** attaches a file to the loan, such as the signed agreement or an insurance certificate. Choose the document type, add a short description if you like, and pick the file. PDF, Word, Excel, PowerPoint, OpenDocument, RTF, text, CSV and common image files are accepted; other types (web pages, for example) are refused with a message saying why. Pressing upload without choosing a file shows "Choose a file to upload."
+
 ### Filtering and Searching
 
 Use the filter bar to find loans by:

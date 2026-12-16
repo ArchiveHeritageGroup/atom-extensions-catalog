@@ -383,7 +383,6 @@ class DigitalObjectEmbargoFilter
 | extendedRights_batch | `/extendedRights/batch` | batch |
 | extendedRights_browse | `/extendedRights/browse` | browse |
 | extendedRights_embargoes | `/extendedRights/embargoes` | embargoes |
-| extendedRights_liftEmbargo | `/extendedRights/liftEmbargo/:id` | liftEmbargo |
 | extendedRights_admin | `/admin/rights` | index |
 | extendedRights_admin_batch | `/admin/rights/batch` | batch |
 

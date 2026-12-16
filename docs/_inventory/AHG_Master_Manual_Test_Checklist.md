@@ -1345,7 +1345,7 @@ Sources: user guide `extended-rights-user-guide.md`, technical manual.
 | ☑ | Route /extendedRights/batch → batch | TECH | PASS | pw-authed 2026-06-27 | HTTP 200 |
 | ☑ | Route /extendedRights/browse → browse | TECH | PASS | pw-authed 2026-06-27 | HTTP 200 |
 | ☑ | Route /extendedRights/embargoes → embargoes | TECH | PASS | pw-authed 2026-06-27 | HTTP 200 |
-| ☑ | Route /extendedRights/liftEmbargo/:id → liftEmbargo | TECH | PASS | pw-authed 2026-06-27 | HTTP 200 (id=553) |
+| ☑ | Route /extendedRights/liftEmbargo/:id → liftEmbargo | TECH | REMOVED | 2026-12-16 | Address removed (broken, unchecked); embargoes are lifted from the embargo screen (/ahg/rights/embargo/lift/:id, POST, staff only) |
 | ☑ | Route /admin/rights → index | TECH | PASS | pw-authed 2026-06-27 | HTTP 200 |
 | ☑ | Route /admin/rights/batch → batch | TECH | PASS | pw-authed 2026-06-27 | HTTP 200 |
 | ☑ | Route /ahg/rights/embargo → index | TECH | PASS | pw-authed 2026-06-27 | HTTP 200 |
