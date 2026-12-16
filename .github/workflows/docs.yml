@@ -34,6 +34,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install pandoc (the landing build turns plugin READMEs into HTML with it)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq pandoc
+
       - name: Install pinned docs toolchain
         working-directory: atom-extensions-catalog
         run: python -m pip install -r requirements.txt
