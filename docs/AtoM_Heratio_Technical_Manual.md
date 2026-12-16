@@ -175,12 +175,14 @@ php symfony cc
 | `extension:enable <name>` | Enable a plugin |
 | `extension:disable <name>` | Disable a plugin |
 | `extension:info <name>` | Show plugin details |
-| `extension:install <name>` | Install from GitHub |
+| `extension:install <name>` | Install a plugin (the local copy, or from GitHub): installs the plugins it depends on first, creates its tables from `database/install.sql`, then runs its `database/migrations` |
 | `extension:update --all` | Update all plugins |
 | `extension:cleanup` | Delete data past grace period |
 | `framework:install` | Initial setup |
 | `framework:update` | Pull framework updates |
 | `framework:version` | Show version |
+
+To prove every plugin installs on a new site, run `sudo bash atom-framework/bin/check-plugin-installs` on a throwaway AtoM straight after `bin/install`, then run it again. It installs and switches on each plugin, checks that every table the plugin declares exists, and exits with 1 if anything fails. Never run it on a site in use: it switches every plugin on.
 
 ### 3.2 Plugin Commands (`php symfony`)
 
