@@ -75,7 +75,7 @@ The full chain is verified from the command line, and can be scheduled nightly:
 cd /usr/share/nginx/archive && sudo -u www-data php symfony audit:chain
 ```
 
-Entries cannot be edited or deleted through the database either: the log is append-only.
+Entries cannot be edited through the database either: the log is append-only. The one exception is the retention setting below, which deletes the oldest entries on purpose. Deleting old entries does not break the integrity check: only the oldest run of entries is deleted, the point where they were cut is recorded, and the check verifies everything after it. Each run is itself written to the audit trail.
 
 ## 6. Export
 
@@ -88,6 +88,8 @@ Entries cannot be edited or deleted through the database either: the log is appe
 **Settings** decide whether auditing is on, what is logged (views, searches, downloads, API requests, authentication events, classified access) and how personal details in the log are protected (masking sensitive data, anonymising addresses).
 
 ![Audit trail settings.](images/training-compliance-5/09-settings.png)
+
+**Retention** deletes entries older than a set number of days, once a day. It is off until an administrator switches it on, and the period defaults to 365 days. Check how long your laws and policies require you to keep audit records before switching it on.
 
 Logging views records every page a visitor opens. On a busy public site that is most of the log; turn it off if views are not needed for compliance.
 

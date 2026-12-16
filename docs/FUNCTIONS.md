@@ -1259,7 +1259,7 @@ Complete listing of every function available in the AHG Extensions for AtoM and 
 
 ### CLI Commands
 - php symfony display:auto-detect
-- php symfony display:reindex
+- php atom-framework/bin/atom display:reindex (schedule every 10 minutes with --changed-within=15, and nightly in full)
 
 ---
 

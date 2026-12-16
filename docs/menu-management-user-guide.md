@@ -50,3 +50,4 @@ It is an **administrator-only** tool: every screen requires the administrator ro
 - **"A menu with this name already exists."** Menu names must be unique; pick a different internal name.
 - **Deleting a parent** also deletes everything nested under it — move children out first if you want to keep them.
 - **Label vs. Name:** the *label* is what visitors see; the *name* is the internal key the system uses.
+- **Entries under More and Used inside records** in the AHG Plugins menu come from the plugins themselves and are not edited here. Each appears only while its plugin is enabled, and only to the roles allowed to open it. Used inside records lists the overview pages of plugins that mostly work on record pages: museum, library, gallery, digital assets, rights and embargoes, privacy, reproduction orders, publication requests, display configuration and search templates. On a site without the AHG theme the same entries appear in AtoM's own Manage menu.

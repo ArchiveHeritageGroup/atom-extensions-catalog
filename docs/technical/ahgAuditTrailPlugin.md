@@ -133,9 +133,26 @@ class AuditService
 | audit_enabled | true | Enable audit logging |
 | log_views | false | Log view actions |
 | log_searches | false | Log search queries |
-| retention_days | 2555 | 7 years default |
+| retention_enabled | false | Delete entries older than retention_days (audit:retention) |
+| retention_days | 365 | Days to keep audit entries |
 | sensitive_fields | [] | Fields to mask |
 | excluded_actions | [] | Actions to skip |
+
+### Retention
+
+Retention: the Settings page has a Retention section. When 'Delete audit entries older than the retention period' is on, the scheduled audit retention task deletes log, sign-in and access entries older than the number of days set there (default 365), once a day. It is off until an administrator switches it on. Check how long your laws and policies require you to keep audit records first.
+
+```
+cd /path/to/atom && php atom-framework/bin/atom audit:retention            # report only
+php atom-framework/bin/atom audit:retention --apply                          # delete
+php atom-framework/bin/atom audit:retention --apply --export=/var/lib/ahg-audit-export   # keep a gzipped copy first
+php atom-framework/bin/atom audit:retention --days=730                       # another period, even when the setting is off
+
+Schedule (daily):
+15 2 * * * cd /path/to/atom && php atom-framework/bin/atom audit:retention --apply >> /var/log/atom/audit-retention.log 2>&1
+```
+
+Deleting old entries does not break the integrity check: only the oldest run of entries is deleted, the point where they were cut is recorded, and the check verifies everything after it. Each run is itself written to the audit trail. The cut is stored in `ahg_audit_chain_state` (`pruned_through_id`, `pruned_anchor_hash`, `pruned_at`), added by `database/migrations/2026_12_16_audit_retention.sql`; without those columns the task refuses to delete. If a database trigger blocks deletes on `ahg_audit_log`, the first batch fails, the cut is put back and nothing is deleted.
 
 ---
 

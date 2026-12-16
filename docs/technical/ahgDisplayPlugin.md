@@ -420,21 +420,34 @@ class DisplayActionRegistry
 
 ### display:reindex
 
-Reindex display data in Elasticsearch.
+Adds the display fields that GLAM search needs to each record in the search index.
 
 ```bash
-php symfony display:reindex [options]
+php atom-framework/bin/atom display:reindex [options]
 
 Options:
-  --batch=100          Batch size for bulk updates
-  --update-mapping     Update ES mapping before reindexing
+  --batch=100           Batch size for bulk updates
+  --update-mapping      Add the display fields to the index mapping first (safe to repeat)
+  --changed-within=N    Only records changed in the last N minutes
 
 Examples:
-  php symfony display:reindex
-  php symfony display:reindex --batch=200
-  php symfony display:reindex --update-mapping
-  php symfony display:reindex --update-mapping --batch=50
+  php atom-framework/bin/atom display:reindex --update-mapping
+  php atom-framework/bin/atom display:reindex --changed-within=15
 ```
+
+Saving a record makes AtoM rewrite that record's whole search entry, which drops
+the display fields, and GLAM search (`/glam/search/results`) then no longer finds
+it. Schedule a short pass every 10 minutes and a full pass each night:
+
+```
+*/10 * * * * cd /path/to/atom && php atom-framework/bin/atom display:reindex --update-mapping --changed-within=15 >> /var/log/atom/display-reindex.log 2>&1
+30 3 * * *   cd /path/to/atom && php atom-framework/bin/atom display:reindex --update-mapping >> /var/log/atom/display-reindex.log 2>&1
+```
+
+Run the full pass once by hand after installing, after a full `search:populate`,
+and after a large import. `php atom-framework/bin/ahg-cli.php display:reindex`
+takes the same options. (`php symfony display:reindex` is not listed on a stock
+AtoM setup, so use one of these two.)
 
 ### display:auto-detect
 
