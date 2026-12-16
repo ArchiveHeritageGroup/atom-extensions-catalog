@@ -427,7 +427,8 @@
         "dependencies": [
           "ahgCorePlugin",
           "ahgActorManagePlugin",
-          "ahgAIPlugin"
+          "ahgAIPlugin",
+          "ahgWorkflowPlugin"
         ],
         "tables": 7
       },
@@ -1206,7 +1207,7 @@
           "ahgCorePlugin",
           "ahgPreservationPlugin"
         ],
-        "tables": 12
+        "tables": 13
       },
       {
         "name": "ahgJobsManagePlugin",
@@ -1459,7 +1460,7 @@
         "category": "compliance",
         "type": "source",
         "status": "source",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "license": "AGPL-3.0-or-later",
         "requires": {
           "atom_framework": ">=1.0.0",
@@ -1470,7 +1471,7 @@
           "ahgCorePlugin",
           "ahgExtendedRightsPlugin"
         ],
-        "tables": 2
+        "tables": 5
       },
       {
         "name": "ahgNAZPlugin",
@@ -1834,7 +1835,8 @@
           "php": ">=8.1"
         },
         "dependencies": [
-          "ahgCorePlugin"
+          "ahgCorePlugin",
+          "ahgWorkflowPlugin"
         ],
         "tables": 4
       },
@@ -2372,5 +2374,5 @@
     "viewer": "Viewer",
     "workflow": "Workflow"
   },
-  "updated_at": "2026-12-07"
+  "updated_at": "2026-12-16"
 }

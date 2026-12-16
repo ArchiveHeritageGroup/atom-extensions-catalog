@@ -13,6 +13,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -33,7 +34,10 @@ def copy_plugin_data(dst):
         shutil.copy(f, os.path.join(dst, rel))
     for rel in ('README.md', 'docs/plugins/README.md', 'version.json'):
         os.makedirs(os.path.join(dst, os.path.dirname(rel)), exist_ok=True)
-        shutil.copy(os.path.join(PLUGINS, rel), os.path.join(dst, rel))
+        # version.json is not in git (the plugins .gitignore), so a CI checkout has none;
+        # build.py reads it when present and copes without it.
+        if os.path.exists(os.path.join(PLUGINS, rel)):
+            shutil.copy(os.path.join(PLUGINS, rel), os.path.join(dst, rel))
 
 
 def tree_digest(root):
@@ -189,8 +193,12 @@ def main():
         code, log = build(case, out2, cat2, '--write-catalog')
         index = open(os.path.join(out2, 'plugins', 'index.html')).read() if code == 0 else ''
         in_catalog = 'ahgSubtreeExportPlugin' in open(cat2).read()
-        if code == 0 and f'All {total - 1} plugins' in index and not in_catalog:
-            print(f'ok   one manifest fewer: site says {total - 1}, catalog.json regenerated without it')
+        # Compare with the count the baseline site showed, not the manifests on disk: a
+        # generated plugin (ahgRuntimePlugin) has no manifest in a git checkout and is
+        # listed from components.json, so the site can show one more than the manifests.
+        shown = int(re.search(r'All (\d+) plugins', open(os.path.join(out, 'plugins', 'index.html')).read()).group(1))
+        if code == 0 and f'All {shown - 1} plugins' in index and not in_catalog:
+            print(f'ok   one manifest fewer: site says {shown - 1}, catalog.json regenerated without it')
         else:
             failures += 1
             print(f'FAIL count did not follow the manifests: exit {code}\n{log[-400:]}')
