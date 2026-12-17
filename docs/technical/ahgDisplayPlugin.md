@@ -444,12 +444,12 @@ it. Schedule a short pass every 10 minutes and a full pass each night:
 30 3 * * *   cd /path/to/atom && php atom-framework/bin/atom display:reindex --update-mapping >> /var/log/atom/display-reindex.log 2>&1
 ```
 
-Run the full pass once by hand after installing, after a full `search:populate`,
+A full pass takes roughly 7 ms per description, so on a site with a million or more descriptions it runs for hours; such sites schedule it weekly rather than nightly. Run the full pass once by hand after installing, after a full `search:populate`,
 and after a large import. `php atom-framework/bin/ahg-cli.php display:reindex`
 takes the same options. (`php symfony display:reindex` is not listed on a stock
 AtoM setup, so use one of these two.)
 
-The display fields work with OpenSearch, Elasticsearch 7 and later, and Elasticsearch 6.8. On version 6 the service asks the server its version once and names the index's document type (`QubitInformationObject`) in its mapping and update requests, which that version requires. Before plugins v3.121.306 a version 6 server refused them, and `--update-mapping` stopped with "Failed to update mapping".
+The display fields are written to AtoM's own description index, named from `index.name` in `config/search.yml` (or the search plugin's default) plus `_qubitinformationobject`; `app_opensearch_index_name` overrides it. Before v3.121.307 the database name was used instead, so a site whose database and index names differ got "Failed to update mapping". The display fields work with OpenSearch, Elasticsearch 7 and later, and Elasticsearch 6.8. On version 6 the service asks the server its version once and names the index's document type (`QubitInformationObject`) in its mapping and update requests, which that version requires. Before plugins v3.121.306 a version 6 server refused them, and `--update-mapping` stopped with "Failed to update mapping".
 
 AtoM stores a year-only date as `1830-00-00` and a month-only one as `1830-05-00`. The search engine refuses those for a date field, so they are indexed as `1830` and `1830-05` (`DisplaySearchDate::normalise()`, checked by `ahgDisplayPlugin/tests/search_date_test.php`); before v3.121.306 such a record got no display fields at all. If the search engine still refuses a record, the run logs it and does not count it as updated. Medium, dimensions, technique, call number, ISBN and publisher, taken from a record's properties, also reach the index from that version.
 
