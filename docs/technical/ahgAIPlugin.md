@@ -479,7 +479,10 @@ Options:
   --limit=N          Maximum to translate (default: 100)
   --dry-run          Show what would be translated
   --install-package  Install language package if missing
+  --direct           Write into the records instead of the review queue
 ```
+
+Without `--direct`, each translated field is filed as a pending `ahg_description_suggestion` (source_data: kind `translation`, field, culture, evidence) through `BatchProposal::propose()`; approval writes it via `DescriptionService::approveSuggestion()`. Only `DescriptionService::TARGET_FIELDS` can be queued; other fields stop the command unless `--direct`. A field already pending for that record and language is skipped before the model is called. Every result is recorded in `ahg_ai_inference` (service `TRANSLATION`) when ahgProvenancePlugin is enabled.
 
 ### ai:summarize
 
@@ -495,7 +498,10 @@ Options:
   --limit=N          Maximum to process (default: 100)
   --dry-run          Show what would be processed
   --field=NAME       Target field (default: scope_and_content)
+  --direct           Write into the records instead of the review queue
 ```
+
+Without `--direct`, each summary is filed as a pending suggestion (kind `summary`, the record's source culture) and recorded in `ahg_ai_inference` (service `SUMMARIZE`), as for `ai:translate`. On a site with the stock ProjectConfiguration run these tasks through `php atom-framework/bin/ahg-cli.php`.
 
 ### ai:spellcheck
 
