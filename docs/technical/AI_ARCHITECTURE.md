@@ -136,6 +136,7 @@ php symfony ai:uninstall            # remove AI tables
 - **EU AI Act compliance** — `ahgAiCompliancePlugin` produces **cryptographically signed inference receipts** (chain of who/what/when), verifiable with `ai:verify-inference-log`.
 - **Provenance** — `ahgProvenancePlugin` records AI provenance on affected descriptions.
 - **Fail‑safe** — every AI call is wrapped so an unreachable service degrades gracefully (the assistant returns records instead of a generated answer; NER/summarise report "AI unavailable" rather than a 500).
+- **AI exclusion** - editors can exclude a record (and its lower levels) from all AI processing on `/ai/use/<id>`; ICIP-protected records are excluded by default. Every AI path checks `AtomFramework\Services\AI\AiExclusionService`, which fails closed; `php bin/atom ai:excluded-ids` lists excluded records for the indexers. See the ahgAIPlugin manual, "AI Exclusion (opt-out)".
 - **Secrets** — provider API keys are stored encrypted (`api_key_encrypted`) and never logged.
 
 ---

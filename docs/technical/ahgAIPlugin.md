@@ -951,6 +951,60 @@ A suggestion match is reported as reviewed (approved or edited); an inference ma
 
 On-screen translation and LLM suggestions do not write `ahg_ai_inference`, so a translation saved directly from the record screen is not marked.
 
+## AI Exclusion (opt-out)
+
+Added for catalogue#334 (AI4LAM principle 4). Editors can exclude a record, or a record and its lower levels, from all AI processing; ICIP-protected records are excluded by default.
+
+### Rule store and decision
+
+The decision lives in the framework, `AtomFramework\Services\AI\AiExclusionService` (`atom-framework/src/Services/AI/AiExclusionService.php`), so every plugin asks the same question. Tables (migration `atom-framework/database/migrations/2026_12_17_ai_exclusion.sql`):
+
+| Table | Columns |
+| --- | --- |
+| `ahg_ai_exclusion` | `id`, `object_id` (unique), `mode` VARCHAR(10) `exclude, allow`, `include_descendants`, `reason` (required), `set_by`, `set_at` |
+| `ahg_ai_exclusion_history` | one row per set or clear, with the user, time and reason |
+
+: AI exclusion tables
+
+Rules come from the editor's rows and, when the ICIP plugin's tables exist, from ICIP data: an active `icip_access_restriction` or `icip_cultural_notice` on the record or on an ancestor whose entry applies to descendants, or an `object_tk_label`, `icip_tk_label` or `icip_consent` row on the record itself. Coverage uses the nested set (`lft`/`rgt`). The nearest covering rule wins; on the same record an editor rule beats the ICIP default. A site without the tables simply has no editor rules. On any database error every record counts as excluded (`failing()` returns true).
+
+| Method | Use |
+| --- | --- |
+| `isExcluded(int $id)` | single-record gate for on-screen actions |
+| `explain(int $id)` | `excluded`, `source` (`record`, `parent`, `icip` or `error`), `source_id`, `reason` |
+| `allowedIds(array $ids)` | filters a list of ids, in chunks of 2000; fails closed |
+| `takeAllowed($query, $idColumn, $limit, &$skipped)` | pages a batch query (500 at a time) and returns up to `$limit` allowed **ids**, not rows, counting the skipped ones |
+| `excludedIds()` | every excluded description id, for index pruning; throws if the check fails |
+| `ruleFor`, `setRule`, `clearRule`, `history` | the editor's rule and its history |
+
+: AiExclusionService methods
+
+`php bin/atom ai:excluded-ids` prints the excluded ids one per line and exits 1 if the check fails. The discovery indexer's Python scripts read it through `ahgDiscoveryPlugin/scripts/ai_exclusion.py`, which stops the run rather than index with an unknown list.
+
+### Where it is enforced
+
+| Path | Enforcement |
+| --- | --- |
+| `ahgAIPlugin` on-screen actions | `boot()` gate returns 403 JSON with `excluded: true` |
+| `ai:*` batch commands, job queue, NER/summarise pending queues, page classification, Donut, cataloguer, storytelling | `takeAllowed` or a per-record check; skipped records are reported |
+| Chatbot and Collection Assistant | retrieval filtered through `allowedIds`; vector index build skips and prunes excluded records |
+| Discovery | `qdrant_index.py` and `qdrant_image_index.py` skip and delete excluded points; vector and image search results filtered |
+| PageIndex (framework) | tree build and query refused; cross-tree search filtered |
+| Translation | translate action returns 403; applying an existing draft is allowed |
+| Ingest | NER, summarise, face detection and translation run only on allowed rows; OCR is not gated |
+| REST API v2 (`lib/ApiAiExclusion.php`) | record read nulls narrative fields and custom fields and adds `ai_excluded` and `ai_note`; `/text` returns no text; `/citation` has no abstract; `/proposals` returns 403. Applies to every key |
+| Condition (AI assessment, bulk scan, photo analysis), voice describe, IIIF region extraction, Whisper transcription, face detection on upload, TripoSR, Research Studio, exhibition suggestions | refused or filtered at the service that does the work |
+
+: AI exclusion enforcement points
+
+Not gated, by decision: the privacy plugin's PII scan, EXIF/IPTC/XMP extraction and ingest OCR.
+
+### Screens
+
+- Route `ahg_ai_use`, `/ai/use/:id` (`aiActions::executeAiUse`, template `aiUseSuccess.php`), needs update permission on the record.
+- Display panel `ai_use_io` (`templates/display/_ai_use.php`, below-content, weight 50) is drawn only for users who may update the record. Sector record pages have no panel slots, so there the page is reached by URL.
+- Suggestion Review marks pending suggestions whose record is now excluded; it does not withdraw them.
+
 ## Entity Types and Linking
 
 ### Entity Types

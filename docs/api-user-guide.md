@@ -133,6 +133,8 @@ Use the record's slug (URL identifier):
 GET https://your-site.com/api/v2/descriptions/company-records-fonds
 ```
 
+If the record has been excluded from AI processing (see the AI Tools guide), its descriptive text comes back empty, with `"ai_excluded": true` and an `ai_note` explaining why. The same applies to `/text` (no text) and `/citation` (no abstract), and `/proposals` is refused with 403. This holds for every API key. Title, identifier, level and dates are still returned, and search and browse are unchanged.
+
 ### Pagination
 
 For large result sets, use pagination:

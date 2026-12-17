@@ -452,6 +452,52 @@ A translation saved straight from the record screen is not marked yet, because t
 
 To turn the marker off for the whole site, untick **Show AI marker on public record pages** under **Admin > AHG Settings > AI Services > General Settings** and save. It is on by default.
 
+## Keeping a record out of AI processing
+
+Some material should never be read, described or indexed by an AI tool: a community may have refused it, a donor may have asked for it, or the material may depict people who were never asked. Any record can be excluded from AI processing, on its own or together with everything below it.
+
+### The AI use box and page
+
+People who may edit a record see a small box on its page: **AI tools may use this record** or **Excluded from AI processing**, with an **AI use** button. Readers and other visitors never see it. The button opens the record's AI use page, which says whether AI tools may use the record and why, and offers three choices under **Setting for this record**:
+
+| Choice | What it does |
+| --- | --- |
+| No setting here: follow higher levels and ICIP protection | The record follows the nearest higher level that has a setting, and its ICIP protection |
+| Exclude this record from AI processing | AI tools may not use the record |
+| Allow AI on this record (for example, the community has agreed) | AI tools may use the record, even if a higher level or its ICIP protection would exclude it |
+
+: Choices on the AI use page
+
+Tick **Also apply to its lower levels (series, files, items)** to make the choice cover everything below the record. A reason is required to exclude or allow, and it is kept in the **History** list at the foot of the page, with who made each change and when. Choosing the first option removes the setting; that is recorded in the history too.
+
+Library, museum, gallery and digital asset record pages have no space for the box. On those records, open the address `/ai/use/` followed by the record's number.
+
+### How the setting is decided
+
+The nearest level with a setting wins. An item inside an excluded fonds can be allowed on its own, and one item inside an open series can be excluded. On the record itself, an editor's choice beats the ICIP default.
+
+Records with indigenous cultural and intellectual property (ICIP) protection are excluded by default. That means an active ICIP access restriction or cultural notice on the record, or on a higher level whose entry applies to lower levels, or a TK label or community consent record on the record itself. If the community has agreed to AI use, record that by choosing **Allow AI on this record** and giving the reason.
+
+If the check itself cannot be completed, for example because the database is unavailable, every record is treated as excluded until it works again.
+
+### What exclusion stops
+
+| Area | What happens to an excluded record |
+| --- | --- |
+| Buttons on the record (summarise, translate, extract entities, suggest a description, condition assessment, voice describe, IIIF region extraction, 3D model from an image) | The tool refuses with "This record is excluded from AI processing" |
+| Batch commands and background jobs | The record is skipped, and the run reports how many were skipped |
+| Data ingest | Entity extraction, summaries, face detection and translation are not run on its rows |
+| Face detection on upload, audio and video transcription | Not run |
+| Public chatbot, Collection Assistant and discovery search | The record is not used for answers or meaning-based search results, and is removed from their indexes when they are next refreshed |
+| Research Studio and exhibition suggestions | The record is left out of the sources and suggestions |
+| REST API (any key) | The record's descriptive text is returned empty with `ai_excluded: true` and a note; the text endpoint returns no text; the citation has no abstract; proposals are refused. Search and browse are unchanged |
+
+: What the AI exclusion covers
+
+Exclusion does not remove anything. Text already in the record stays, and the record stays as visible to readers as before. Suggestions already waiting in **Suggestion Review** are not withdrawn: they carry the label **Record now excluded from AI processing**, and the editor decides what to do with them. A translation draft that already exists can still be applied.
+
+Some work still runs on excluded records because it is not AI use of the description: text recognition (OCR) at ingest, reading embedded file data such as camera details, and the personal-information scan in the privacy tools, which has to see records to protect what is in them.
+
 ## CLI Commands Reference
 
 ### Installation & Setup
