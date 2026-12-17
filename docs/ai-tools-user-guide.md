@@ -707,8 +707,8 @@ curl https://your-site.com/ai/llm/health
 | AI SETTINGS |  |  |
 |---|---|---|
 | Feature | Setting Key | Default Value |
-| general | api_url | http://192.168.0.112:5004/ai/v1 |
-| general | api_key | ahg_ai_demo_internal_2026 |
+| general | api_url | https://ai.theahg.co.za/ai/v1 |
+| general | api_key | (empty - enter your own key) |
 | general | api_timeout | 60 |
 | ner | enabled | 1 |
 | ner | confidence_threshold | 0.85 |

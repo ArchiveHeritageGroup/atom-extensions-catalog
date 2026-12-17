@@ -141,6 +141,7 @@ nav:
   - User Guides:
     - Advanced Search: advanced-search-user-guide.md
     - AI Tools: ai-tools-user-guide.md
+    - "Responsible AI: AI4LAM Principles": responsible-ai-principles.md
     - Audit Trail: audit-trail-user-guide.md
     - Backup & Restore: backup-restore-user-guide.md
     - Barcode: barcode-user-guide.md
