@@ -501,7 +501,7 @@ Options:
   --direct           Write into the records instead of the review queue
 ```
 
-Without `--direct`, each summary is filed as a pending suggestion (kind `summary`, the record's source culture) and recorded in `ahg_ai_inference` (service `SUMMARIZE`), as for `ai:translate`. On a site with the stock ProjectConfiguration run these tasks through `php atom-framework/bin/ahg-cli.php`.
+Without `--direct`, each summary is filed as a pending suggestion (kind `summary`, the record's source culture) and recorded in `ahg_ai_inference` (service `SUMMARIZE`), as for `ai:translate`. On a site with the stock ProjectConfiguration run these tasks through `php atom-framework/bin/ahg-cli.php`. The `php bin/atom` versions (`lib/Commands/SummarizeCommand.php`, `TranslateCommand.php`) take the same `--direct` option and queue the same way. With `--direct`, a translation into a culture the record does not have yet inserts an i18n row holding only the translated field (earlier versions copied every source field into it).
 
 ### ai:spellcheck
 
@@ -937,6 +937,19 @@ $ocrText = $ocr->full_text;
 ```
 
 ---
+
+## Public AI Marker
+
+Panel `templates/display/_ai_marker.php`, declared in `extension.json` under `display_panels` (context `informationobject`, position `after-content`), so it is drawn by the theme's panel slots or by ahgDisplayPlugin's PanelInjector on a stock theme. It adds no tables.
+
+For each of `DescriptionService::TARGET_FIELDS` it takes the text the page shows (reader's culture, else the record's source culture) and marks the field when either:
+
+- an `ahg_description_suggestion` row for the record with status `approved` or `edited` has that exact text (`edited_text` when edited, else `suggested_text`; field from `source_data.field`, default `scope_and_content`), or
+- an `ahg_ai_inference` row for the record and field has `output_hash` equal to the SHA-256 of the text, or of the text with the Summarize button's `[AI Summarized] ` prefix removed.
+
+A suggestion match is reported as reviewed (approved or edited); an inference match alone as having no recorded review. Any database error is logged and the panel renders nothing. The switch is `ahg_ner_settings.public_ai_marker` (`0` hides the panel; missing or `1` shows it), set by the tick box on AHG Settings > AI Services.
+
+On-screen translation and LLM suggestions do not write `ahg_ai_inference`, so a translation saved directly from the record screen is not marked.
 
 ## Entity Types and Linking
 
