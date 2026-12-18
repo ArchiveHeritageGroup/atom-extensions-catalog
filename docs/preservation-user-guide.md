@@ -570,6 +570,38 @@ The format registry tracks file formats and their preservation risk level. It is
 4. See objects using each format
 5. Click PUID to view details on PRONOM website
 
+### 11. Deleted Files (Trash)
+
+When the trash is on, deleting a digital object no longer removes its files
+at once. The master and its derivatives are moved to a trash folder and kept
+for a set number of days (90 unless you change it), so a mistaken delete can be
+undone. Administrators manage it under **Preservation > Packages > Deleted
+files** (`/admin/preservation/trash`).
+
+**Turning it on.** Open **Trash settings** on that page, enter a folder and the
+number of days, and click **Save**. The folder must be outside the site folder
+and outside `uploads/r`, because files there can be served to the web, and it
+should be on the same disk as the uploads so moving a file is instant. The page
+refuses a folder that breaks these rules or that the web server cannot write to.
+Leave the folder empty, or set 0 days, to turn the trash off.
+
+**Restoring.** Find the file in the list and click **Restore**. The files go
+back where they were and the digital object reappears on its record, with its
+derivatives. Restore is refused, and nothing changes, when the record has been
+deleted, when it has another digital object now (delete that one first), or
+when a file is missing from the trash.
+
+**Deleting for good.** **Delete now** removes the files at once. Otherwise a
+daily `trash:purge` run removes them when their days are up (see the cron
+examples below).
+
+Each move, restore and purge is recorded as a PREMIS event. If the files cannot
+be moved to the trash, for example because the folder is full or not writable,
+the delete is refused and the digital object stays as it was.
+
+The trash covers the Delete button on a digital object, replacing a digital
+object with a new upload, and `digitalobject:delete` on the command line.
+
 ---
 
 ## CLI Command Reference
@@ -602,6 +634,9 @@ The format registry tracks file formats and their preservation risk level. It is
 ```bash
 # Run scheduler every minute (recommended)
 * * * * * cd /usr/share/nginx/archive && php symfony preservation:scheduler >> /var/log/atom/scheduler.log 2>&1
+
+# Remove deleted files whose days in the trash are up (daily)
+20 2 * * * cd /usr/share/nginx/archive && php atom-framework/bin/atom trash:purge
 ```
 
 **Alternative: Individual task scheduling** (manual control):

@@ -1219,6 +1219,71 @@ php symfony preservation:migration plan-status --plan-id=1
 
 ---
 
+## Rebuilding a PDF Text Layer from a Better Transcript
+
+`lib/python/rebuild_text_layer.py` replaces the invisible text of a scanned PDF
+with a better transcript that has no word positions (for example a corrected
+or hand-made transcription), and writes a new PDF/A-2b. It is a command-line
+step for staff: no screen calls it. The source PDF is never changed, and an
+existing output file is refused.
+
+```bash
+/path/to/venv/bin/python ahgPreservationPlugin/lib/python/rebuild_text_layer.py \
+    --input in.pdf --transcript text.txt --output out-pdfa.pdf
+```
+
+How it works: Tesseract finds the word boxes on each page, the transcript is
+aligned to them, and lines that do not anchor are laid out evenly in the
+space left. The text is drawn with the ocrmypdf hOCR renderer and the result
+is converted to PDF/A-2b.
+
+- The transcript is UTF-8 with a form feed between pages.
+- Marker lines `--- region at LEFT TOP WIDTH HEIGHT` (page pixels at `--dpi`,
+  default 300) split a page into regions, for columns or captions.
+- `--tsv-dir` reuses existing Tesseract TSV files named `0001.tsv`, `0002.tsv`.
+
+Two traps it guards against: the renderer silently drops a line whose box is
+far too tall for its text, so boxes are sized to the text; and linearisation
+("fast web view") can corrupt the cross-reference table of very large files,
+so the output is not linearised.
+
+Requirements: `ocrmypdf` 17.x (with `pikepdf` and `fpdf2`) in the Python used
+to run it, `tesseract` with the language pack, `qpdf`, Ghostscript and
+`poppler-utils`. The offline check is `testing/test_rebuild_text_layer.py`.
+
+## Deleted Files Trash (#233)
+
+The service is in the framework, `AtomExtensions\Services\DigitalObjectTrashService`,
+so every delete path shares it; this plugin owns the admin page
+(`preservation/trash`, administrators only). Same table shape as Heratio's
+`ahg_trash` (heratio#1734).
+
+| Piece | Where |
+|-------|-------|
+| Table `ahg_trash` | `atom-framework/database/migrations/2026_12_18_trash.sql` |
+| Settings | `trash_path`, `trash_retention_days` (default 90) in `ahg_settings`, group `integrity`, set on the page |
+| Purge | `php atom-framework/bin/atom trash:purge [--dry-run]`, daily |
+| Callers | `digitalobject/delete` (ahgThemeB5Plugin and ahgDisplayPlugin), `DigitalObjectService::deleteDigitalObject` (replace on upload), `digitalobject:delete` |
+
+`put()` moves the master and derivatives to `<trash_path>/<date>/<digital object id>/`
+(a file another digital object shares is left in place), stores the `object`,
+`digital_object`, `property`, `property_i18n` and `slug` rows as JSON, and
+returns null when any move fails, after moving back what it had moved; the
+callers then delete nothing. The callers still delete the rows themselves and
+find no file to unlink. `restore()` refuses when the record is gone, already has
+a master, the ids are taken, or a file is missing or its original place is
+occupied. Files move back first and the rows go in one transaction.
+
+PREMIS events go to `preservation_event` with `digital_object_id` NULL and the
+digital object named in `linking_object_type`/`linking_object_value`, because
+that table has cascading foreign keys to `digital_object` and
+`information_object`; `information_object_id` is set only when the record is a
+description.
+
+Not covered: deleting a whole description does not delete its digital object at
+all (`InformationObjectCrudService::delete`), so there is nothing for the trash
+to catch there.
+
 ## Version History
 
 | Version | Date | Changes |

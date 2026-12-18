@@ -473,6 +473,38 @@ Output:
   display:   universal: 27
 ```
 
+### display:move-terms
+
+Moves terms from one vocabulary (taxonomy) to another, keeping every link to
+the descriptions that use them. AtoM has no screen for this. Use it to give
+terms their own vocabulary, and so their own browse filter (`browse_vocabulary_facets`).
+
+```bash
+# Report only
+php atom-framework/bin/ahg-cli.php display:move-terms --from=Genre --to=Period --terms="IA"
+# Make the change; the target vocabulary is created when no vocabulary has that name
+php atom-framework/bin/ahg-cli.php display:move-terms --from=Genre --to="Site type" \
+    --terms="Stone walling|Cave site|Open air" --apply
+# Then rebuild the search index so records list the terms under their new vocabulary
+php symfony search:populate
+```
+
+`--from` and `--to` take a vocabulary name (any language) or id; a name that
+two vocabularies share must be given by id. A term name must match exactly one
+term in `--from`, or that name is skipped. Narrower terms move with their
+broader term. Search updates are switched off while it runs, which is why the
+index rebuild afterwards is needed.
+
+### Vocabulary browse filters
+
+Setting `browse_vocabulary_facets` (`ahg_settings`, group `display`) holds a
+comma-separated list of taxonomy ids, set by administrators on
+`/glam/settings`. Each becomes a sidebar facet; the request parameter is
+`vf[<taxonomy id>]=<term id>`, and filters on several vocabularies are
+combined with AND. Counts are always live (like the sector facets), so they
+are not in `display_facet_cache`. Unknown taxonomy ids and non-numeric values
+in `vf` are ignored.
+
 ---
 
 ## Modules and Routes
