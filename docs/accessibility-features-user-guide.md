@@ -107,6 +107,12 @@ From the self-assessment of 1 December 2026, released from version 3.121.253 onw
 - Authority record browse and library item pages: their own page titles
 - Library identifiers (ISBN, ISSN, barcode, call number, Dewey number) in readable dark text
 
+From version 3.121.309 (18 December 2026):
+
+- Badges and filter chips in the light-blue "info" colour use dark text, so they are readable on every theme colour
+- Tables no longer widen the page on a phone: a hidden sort label in a table heading used to push archival institution browse to 363 pixels on a 320-pixel screen
+- Archival institution logos in the browse list are marked as decorative, since the name beside them is the link
+
 ## Questions
 
 **Does the site meet WCAG 2.1 AA?** Not fully. It is partly conformant; the Accessibility Statement lists what is not yet right.

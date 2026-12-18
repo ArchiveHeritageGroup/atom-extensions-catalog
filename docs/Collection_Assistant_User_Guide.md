@@ -105,7 +105,7 @@ Either there are no published records matching your words, or the terms were too
 Treat it as a knowledgeable starting point. The cited **sources** are the authority — open them to confirm.
 
 **Who can use it?**
-Any signed‑in user. It appears under the **Manage** menu.
+Any signed-in user can open it at `/ai/assistant`. The **Manage** menu link is shown to contributors, editors and administrators.
 
 ---
 

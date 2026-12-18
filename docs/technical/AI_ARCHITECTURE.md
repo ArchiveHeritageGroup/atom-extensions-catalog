@@ -65,7 +65,7 @@ This separation keeps the web tier light and lets models be swapped, scaled or m
    - `api_key_encrypted` (stored encrypted), `max_tokens`, `temperature`, `timeout_seconds`,
    - `is_active`, `is_default`.
    The active/default row is what `LlmService::getProvider()` selects.
-4. **Navigation** — `php symfony ai:install-menu` adds the **Collection assistant** link under *Manage* (idempotent; nested‑set safe). *(As of the latest build this also runs automatically at the end of `ai:install`.)*
+4. **Navigation** - nothing to install. The plugin registers the **Collection assistant** and **Researcher Copilot** entries under *Manage* itself (AhgNav, from plugins v3.121.309), so they show while the plugin is enabled and disappear when it is disabled. `ai:install-menu` and `ai:install-research-menu` are kept only so old scripts do not fail; they no longer write menu rows.
 5. **Clear cache + restart** — `rm -rf cache/qubit/prod/* && sudo systemctl restart php8.3-fpm` so new routes and the menu appear.
 
 ### 3.2 Service side (fleet)
@@ -114,8 +114,8 @@ Example — the **Collection assistant** (`/ai/assistant`):
 ## 6. CLI tasks
 
 ```
-php symfony ai:install              # create AI tables (and the nav link)
-php symfony ai:install-menu         # add the Collection assistant nav link (idempotent)
+php symfony ai:install              # create AI tables
+php symfony ai:install-menu         # no longer needed: the menu entry comes from the plugin
 php symfony ai:ner-extract          # extract named entities
 php symfony ai:ner-sync             # sync NER training data
 php symfony ai:htr-extract          # handwritten-text recognition
@@ -155,7 +155,7 @@ php symfony ai:uninstall            # remove AI tables
 |---------|--------------|--------|
 | Assistant badge "AI offline" / `mode:"fallback"` | No active `ahg_llm_config` row, or endpoint unreachable | Check the default row + that the host can reach `endpoint_url`; confirm Ollama is up and the model pulled |
 | NER/summarise "AI unavailable" | `ahg-ai.service` down | `systemctl restart ahg-ai.service`; check `:5004/ai/v1/health` |
-| New AI route 404 / menu link missing | Cache not cleared | `rm -rf cache/qubit/prod/*` + restart php‑fpm; run `ai:install-menu` |
+| New AI route 404 / menu link missing | Cache not cleared | `rm -rf cache/qubit/prod/*` + restart php-fpm (the menu entries come from the plugin; there is no menu task to run) |
 | Generation slow/timeouts | GPU node cold or model large | Warm the node / smaller model; raise `timeout_seconds` in `ahg_llm_config` |
 
 ---

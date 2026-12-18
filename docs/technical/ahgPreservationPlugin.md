@@ -825,7 +825,7 @@ Defined in `modules/preservation/config/module.yml`:
 | `preservation_virus_scan` | `/preservation/virus-scan` | Virus scan UI |
 | `preservation_conversion` | `/preservation/conversion` | Conversion UI |
 | `preservation_backup` | `/preservation/backup` | Backup verification UI |
-| `preservation_extended` | `/preservation/extended` | Extended stats |
+| `preservation_extended` | `/admin/preservation/extended` | Preservation statistics (coverage, 30-day fixity, virus scan, conversion and backup figures, tool status); linked from the OAIS Packages page |
 
 Settings routes in ahgThemeB5Plugin:
 

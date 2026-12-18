@@ -37,7 +37,7 @@ The Digital Preservation plugin helps you protect your digital collections by en
 
 ### Statistics Overview
 
-The dashboard displays key metrics at a glance:
+The **Statistics** button on the OAIS Packages page (the page the preservation menu opens) shows these figures, at `/admin/preservation/extended`. Each row links to the page for that area, and a second table shows whether ClamAV, Siegfried and the conversion tools are installed on the server.
 
 | Metric | Description |
 |--------|-------------|
@@ -50,6 +50,7 @@ The dashboard displays key metrics at a glance:
 | **Virus Scans (30d)** | Files scanned for viruses |
 | **Conversions (30d)** | Format conversions performed |
 | **Backups Verified (30d)** | Backup verifications completed |
+| **Preservation events (30d)** | PREMIS events recorded |
 
 ---
 
