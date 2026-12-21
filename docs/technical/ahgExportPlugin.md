@@ -377,6 +377,7 @@ php symfony export:bulk
 - All export routes require authentication
 - Authentication check in `preExecute()` redirects to login
 - Exports respect publication status (published vs draft)
+- Clipboard export: a draft is included only when "Include drafts" is ticked and the user holds `viewDraft` on it (`AhgCore\Services\DraftAccess`). XML with descendants includes drafts only for a user who may view every draft
 - No write operations performed on database
 
 ---

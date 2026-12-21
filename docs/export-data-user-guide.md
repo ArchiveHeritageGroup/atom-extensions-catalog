@@ -100,6 +100,17 @@ The clipboard lets you collect records and export them together.
 6. Choose format (CSV, EAD, Dublin Core)
 7. Download
 
+### Drafts in an Export
+
+An export contains published records. Drafts are added only for people who may see them:
+
+- **Clipboard, "Include drafts" ticked:** each draft you selected is exported if you have permission to view it. Other drafts are left out, without a message.
+- **Clipboard with descendants, and CSV export from a search:** drafts are included only if you may view every draft on the site. If your permission covers one institution only, select those drafts on the clipboard one by one.
+
+Administrators decide this under **Admin > Users** or **Admin > Groups**, with the archival description permission **View draft**. Editors and contributors have it by default.
+
+If a search export answers "The export could not be started", ask your administrator to restart the job worker.
+
 ---
 
 ## Sector-Specific Exports

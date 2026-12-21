@@ -850,6 +850,24 @@ class WatermarkSettingsService
 
 ---
 
+### DraftAccess
+
+`AhgCore\Services\DraftAccess` decides which unpublished descriptions an export may contain. Call it in the web request, not in a job: AtoM allows everything on the command line.
+
+- `DraftAccess::seesAll()` - true when the user may view every draft.
+- `DraftAccess::visible(array $ids)` - the ids the user may see: published ones, and drafts with `viewDraft`.
+
+The search CSV export passes the answer to `ahgInformationObjectCsvExportJob` as `public`, and the job skips drafts. Restart the job worker after an update: without the AHG job the search export stops with a message for users who may not see every draft.
+
+### XML and Settings Guards
+
+Both are in `lib/Listeners/` and need no setting.
+
+- `XmlEntityGuard` answers PHP's one question before any XML document opens another file. Allowed: the file our own code asked for, and DTDs, entity sets, schemas and stylesheets that AtoM ships, always from the local copy. Anything else is refused and written to the PHP error log as "XML: refused to open an external file named in a document". Entities whose text is inside the document still expand. A plugin that needs an extra schema must keep it inside the AtoM folder.
+- `SettingsCacheGuard` drops a cached settings entry that holds a PHP object. AtoM then rebuilds it from the database.
+
+Test: `php ahgCorePlugin/tests/xml_entity_guard_test.php`
+
 ### AhgAccessGate
 
 Centralized access control with embargo support.
