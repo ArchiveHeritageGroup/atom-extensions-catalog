@@ -196,12 +196,12 @@ Settings are stored in the `ahg_settings` table (setting_group = 'fuseki'):
 # Run Fuseki with Docker
 docker run -d --name fuseki \
   -p 3030:3030 \
-  -e ADMIN_PASSWORD=admin123 \
+  -e ADMIN_PASSWORD='<choose-a-strong-password>' \
   -v fuseki-data:/fuseki \
   stain/jena-fuseki
 
 # Create dataset
-curl -u admin:admin123 -X POST \
+curl -u 'admin:<your-fuseki-password>' -X POST \
   'http://localhost:3030/$/datasets' \
   -H 'Content-Type: application/x-www-form-urlencoded' \
   -d 'dbName=ric&dbType=tdb2'
@@ -298,6 +298,19 @@ To read the password from the site's own configuration instead of typing it:
 ```bash
 export ATOM_DB_PASSWORD=$(php -r '$c=include "/usr/share/nginx/archive/config/config.php"; echo $c["all"]["propel"]["param"]["password"];')
 ```
+
+### Fuseki login
+
+From plugins v3.121.312 `ric_sync.sh` has no built-in Fuseki password either. Set it in the environment, or the script stops with "set FUSEKI_PASS":
+
+```bash
+export FUSEKI_USER=admin               # defaults to admin
+export FUSEKI_PASS='the Fuseki admin password'
+```
+
+`php symfony ric:queue-process` runs the same script, so it needs the same variables. For cron, keep them in a file that only the cron user can read, such as `/etc/atom/ric-sync.env`. The password saved on the settings page is used by the web pages, not by this script.
+
+Earlier versions fell back to a published default password. If your Fuseki server still uses the password from an older copy of this guide, change it.
 
 ### ric_extractor_v5.py
 

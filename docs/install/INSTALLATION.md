@@ -333,7 +333,8 @@ Add the following entries (adjust `/usr/share/nginx/atom` to your AtoM path):
 # ============================================================================
 
 # RIC (Rights in Context) queue processing - every minute
-* * * * * cd /usr/share/nginx/atom && php symfony ric:queue-process --limit=50
+# Runs ric_sync.sh, so it needs the same environment file as RIC sync below.
+* * * * * . /etc/atom/ric-sync.env && cd /usr/share/nginx/atom && php symfony ric:queue-process --limit=50
 
 # RIC integrity check - weekly on Sunday at 2am
 0 2 * * 0 cd /usr/share/nginx/atom && php symfony ric:integrity-check --fix
@@ -342,7 +343,8 @@ Add the following entries (adjust `/usr/share/nginx/atom` to your AtoM path):
 0 3 1 * * cd /usr/share/nginx/atom && php symfony ric:cleanup
 
 # RIC sync (if using remote integration) - every 5 minutes.
-# Needs ATOM_DB_PASSWORD (and ATOM_DB_USER if not root) in the cron environment,
+# Needs ATOM_DB_PASSWORD (and ATOM_DB_USER if not root) and FUSEKI_PASS (the Fuseki
+# admin password, no default) in the cron environment,
 # for example from a root-only file: . /etc/atom/ric-sync.env && ...
 */5 * * * * . /etc/atom/ric-sync.env && /usr/share/nginx/atom/ric_sync.sh --cron
 
