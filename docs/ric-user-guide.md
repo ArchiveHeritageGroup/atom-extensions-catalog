@@ -52,9 +52,11 @@ The graph follows the [OpenRiC drawing convention](https://openric.org/spec/grap
 | Subject, or a document, content or carrier type | Tag | Green | Tag |
 | Anything else, such as a language | Circle | Blue or grey | None |
 
-The **key** below the graph names the kinds that are in it. The record you opened is drawn larger than the others. Each line carries the name of the relation; if the names are hidden, zoom in. Point at an entity to see its full name.
+The **key** below the graph shows the shape and icon of each kind that is in it. The record you opened is drawn larger than the others. Each line carries the name of the relation; if the names are hidden, zoom in. Point at an entity to see its full name.
 
-In 3D the shapes are solid, and the icons are left out.
+In 3D the shapes are solid, and each icon turns with you, so that it always faces you.
+
+The **Knowledge graph** and **Provenance graph** pages use the same shapes, colours, icons and key. On the Provenance graph a dashed line is a gap in the chain of custody, and a white edge means that the person or organisation is verified.
 
 ### The Same Graph as a List
 
