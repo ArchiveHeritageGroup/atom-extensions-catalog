@@ -48,7 +48,7 @@
           "atom": ">=2.8",
           "php": ">=8.1"
         },
-        "tables": 5,
+        "tables": 6,
         "tested_at": "2026-08-18",
         "evidence": "clean-install-20260818",
         "locked": true,
@@ -795,7 +795,7 @@
         "requires": {
           "atom": ">=2.6.0"
         },
-        "tables": 15
+        "tables": 19
       },
       {
         "name": "ahgExportPlugin",
@@ -834,7 +834,7 @@
           "ahgCorePlugin",
           "ahgRightsPlugin"
         ],
-        "tables": 10
+        "tables": 13
       },
       {
         "name": "ahgFavoritesPlugin",
@@ -1129,7 +1129,7 @@
         "dependencies": [
           "ahgCorePlugin"
         ],
-        "tables": 26
+        "tables": 27
       },
       {
         "name": "ahgImageArPlugin",
@@ -1601,7 +1601,7 @@
         "dependencies": [
           "ahgCorePlugin"
         ],
-        "tables": 36
+        "tables": 42
       },
       {
         "name": "ahgProvenancePlugin",
@@ -1816,7 +1816,7 @@
           "ahgCorePlugin",
           "ahgAccessRequestPlugin"
         ],
-        "tables": 145,
+        "tables": 146,
         "tested_at": "2026-08-18",
         "evidence": "clean-install-20260818"
       },
@@ -2333,7 +2333,7 @@
           "ahgCorePlugin",
           "ahgSecurityClearancePlugin"
         ],
-        "tables": 10
+        "tables": 12
       }
     ]
   },
@@ -2374,5 +2374,5 @@
     "viewer": "Viewer",
     "workflow": "Workflow"
   },
-  "updated_at": "2026-12-16"
+  "updated_at": "2026-12-21"
 }
