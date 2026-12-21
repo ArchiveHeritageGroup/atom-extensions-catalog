@@ -330,6 +330,14 @@ The RiC pages and SHACL validation also use the saved address. If none is saved 
 
 `ric_sync.sh --status` now counts the triples in the dataset. Before v3.121.313 it asked the wrong address, so its totals were not real.
 
+### Clearing before a sync
+
+From plugins v3.121.314 `--clear` removes only this site's own records, then syncs again. Its own records are those under `RIC_BASE_URI/ATOM_INSTANCE_ID/`, for example `https://archives.example.org/ric/my-site/`. Named graphs and other sites' records in the same dataset are kept. If the clear fails, the sync stops.
+
+Earlier versions emptied the whole dataset. Do not use `--clear` on them if the dataset is shared.
+
+Give every site that shares a dataset its own `ATOM_INSTANCE_ID`. Sites with the same base address and instance ID clear each other's records. If you change either value, the records under the old address stay until you remove them.
+
 ### ric_extractor_v5.py
 
 The main extraction tool converts AtoM MySQL data to RiC-O JSON-LD:
