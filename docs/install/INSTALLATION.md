@@ -346,6 +346,7 @@ Add the following entries (adjust `/usr/share/nginx/atom` to your AtoM path):
 # Needs ATOM_DB_PASSWORD (and ATOM_DB_USER if not root) and FUSEKI_PASS (the Fuseki
 # admin password, no default) in the cron environment,
 # for example from a root-only file: . /etc/atom/ric-sync.env && ...
+# Uses the Fuseki address saved under AHG Settings, or FUSEKI_ENDPOINT if set.
 */5 * * * * . /etc/atom/ric-sync.env && /usr/share/nginx/atom/ric_sync.sh --cron
 
 # Donor agreement reminders - daily at 8am

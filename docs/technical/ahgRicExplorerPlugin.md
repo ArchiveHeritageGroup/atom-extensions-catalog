@@ -308,9 +308,27 @@ export FUSEKI_USER=admin               # defaults to admin
 export FUSEKI_PASS='the Fuseki admin password'
 ```
 
-`php symfony ric:queue-process` runs the same script, so it needs the same variables. For cron, keep them in a file that only the cron user can read, such as `/etc/atom/ric-sync.env`. The password saved on the settings page is used by the web pages, not by this script.
+`php symfony ric:queue-process` runs the same script, so it needs the same variables, including the database login. For cron, keep them in a file that only the cron user can read, such as `/etc/atom/ric-sync.env`. The password saved on the settings page is used by the web pages, not by this script.
 
 Earlier versions fell back to a published default password. If your Fuseki server still uses the password from an older copy of this guide, change it.
+
+### Fuseki address
+
+From plugins v3.121.313 `ric_sync.sh` uses the site's own Fuseki address. Earlier versions always connected to one fixed server, whatever the settings said.
+
+The script reads the Fuseki SPARQL endpoint saved under **Admin > AHG Settings**, in the Fuseki section. Include the dataset, for example `http://localhost:3030/ric`. Check that it is your own server and save the page, because an address that is shown but was never saved is not used.
+
+To use a different address for the script only, set it in the environment:
+
+```bash
+export FUSEKI_ENDPOINT=http://localhost:3030/ric
+```
+
+Without a usable address the script stops with "no usable Fuseki address" and sends nothing. The variables `FUSEKI_URL` and `FUSEKI_DATASET` are not used. Validation and authority linking, when run by the script, now use the same address.
+
+The RiC pages and SHACL validation also use the saved address. If none is saved they use `http://localhost:3030/ric`.
+
+`ric_sync.sh --status` now counts the triples in the dataset. Before v3.121.313 it asked the wrong address, so its totals were not real.
 
 ### ric_extractor_v5.py
 
