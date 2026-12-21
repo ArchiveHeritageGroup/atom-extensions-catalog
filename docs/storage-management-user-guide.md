@@ -51,9 +51,47 @@ The strongroom list shows 25 rooms to a page.
 
 **Add a location** - Add new. A location needs a **name** and a **type**. Choosing a **parent** puts it inside another location: pick the room to create a shelf in it. Leave the parent empty for a top-level location such as a building.
 
+**Add many locations at once** - see *Load locations from a CSV file* below.
+
 **Move a location** - edit it and change its parent. Everything underneath moves with it, and the move is written to the movement log. Clearing the parent moves it back to the top level.
 
 **Delete a location** - only possible when it is empty. A location is refused if it has child locations, still holds objects, or appears in the movement log. The history outlives the shelf, deliberately: deleting a location must not erase the record of what passed through it.
+
+On a large site the hierarchy in the sidebar shows the top of the tree. A link such as "46 more" opens the full list, page by page.
+
+## Load locations from a CSV file
+
+Administrators can load a whole building in one go.
+
+1. Go to **Manage > Storage Locations** and click **Import CSV**.
+2. Click **Download a sample CSV file** to see the layout, and fill in your own.
+3. Choose your file. Leave **Only check the file, save nothing** ticked and click **Continue**.
+4. If a row is wrong, you see its row number and what to correct. Nothing is saved while the file has a fault.
+5. When the file is correct, choose it again, untick the box and click **Continue**.
+
+| Column | What to enter |
+| --- | --- |
+| `name` | Required. The name of the location. |
+| `locationType` | Required. Building, floor, room, aisle, bay, rack, shelf, container or storage unit, or a type your archive added in the Dropdown Manager. |
+| `legacyId` | Your own number for the row, used once in the file. |
+| `parentId` | The `legacyId` of the location this one is in. Leave it empty for a building or other top level location. |
+| `parentName` | Instead of `parentId`: the name of the location this one is in, from the file or already in the system. The name must occur only once. |
+| `capacityValue`, `capacityUnit` | How much it holds, for example 40 and boxes. Units: linear meters, shelves, boxes, cubic meters, items. |
+| `description`, `notes` | Free text. |
+
+: Columns of the storage location file
+
+- Save the file as **CSV UTF-8**. Commas and semicolons both work.
+- The rows can be in any order.
+- A location that is already there, with the same name and type in the same place, is left as it is. So you can add rows to your file and load it again.
+- The page takes up to 3,000 rows. For a larger file, ask your system administrator to run this on the server. Without `--apply` it only checks the file:
+
+```bash
+php atom-framework/bin/atom storage:import-locations locations.csv
+php atom-framework/bin/atom storage:import-locations locations.csv --apply
+```
+
+**Export CSV**, on the same page, downloads every location in the same columns, for a backup or to move them to another system. Staff who can browse storage locations can use it. The same file can be loaded in Heratio, except for the units shelves and cubic meters, which Heratio does not have.
 
 ## Moving things, and the record of it
 
@@ -70,8 +108,8 @@ The log is append-only. A move entered wrongly is corrected by making another mo
 ## Administration / settings
 
 - **Permissions:** Strongroom *browse* and *show* are public; *create, edit, delete, assign* and *unassign* require the **administrator** credential.
-- **Storage locations:** browse, view and the JSON endpoints are public; *create, edit, delete* and *move objects* require the **administrator** credential.
-- **Capacity units** are fixed to: Linear meters, Shelves, Boxes, Cubic meters.
+- **Storage locations:** browse, view, CSV export and the JSON endpoints are for signed-in staff (translator, contributor, editor or administrator); *create, edit, delete*, *move objects* and *CSV import* require the **administrator** credential.
+- **Capacity units** are fixed to: Linear meters, Shelves, Boxes, Cubic meters and, for storage locations, Items.
 - A strongroom **cannot be deleted while it still has occupants** - move or unassign them first.
 
 ## Tips & FAQ

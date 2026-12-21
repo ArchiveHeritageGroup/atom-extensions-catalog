@@ -39,6 +39,9 @@ See `database/install.sql` for the schema (sidecar tables only; no Qubit base-ta
 | `physicalobject_boxlist_override` | `/physicalobject/boxList` | boxList |
 | `physicalobject_holdings_export_override` | `/physicalobject/holdingsReportExport` | holdingsReportExport |
 | `storagelocation_browse` | `/storagelocation/browse` | browse |
+| `storagelocation_import` | `/storagelocation/import` | import |
+| `storagelocation_import_sample` | `/storagelocation/import/sample` | importSample |
+| `storagelocation_export` | `/storagelocation/export` | export |
 | `storagelocation_view` | `/storagelocation/view` | view |
 | `storagelocation_create` | `/storagelocation/add` | create |
 | `storagelocation_save` | `/storagelocation/save` | save |
@@ -54,9 +57,9 @@ See `database/install.sql` for the schema (sidecar tables only; no Qubit base-ta
 **`storageManage`** — `browse`, `autocomplete`, `boxList`, `holdingsReportExport`
 **`physicalobject`** — `index`, `edit`, `delete`, `autocomplete`, `boxList`, `holdingsReportExport`
 **`strongroom`** - `browse`, `show`, `create`, `edit`, `delete`, `assign`, `unassign`
-**`storageLocation`** - `browse`, `view`, `create`, `save`, `edit`, `update`, `delete`, `moveObjects`, `apiLocations`, `apiTree`, `apiSearch`
+**`storageLocation`** - `browse`, `view`, `import`, `importSample`, `export`, `create`, `save`, `edit`, `update`, `delete`, `moveObjects`, `apiLocations`, `apiTree`, `apiSearch`
 
-`storageLocation` must appear in `sf_enabled_modules` (set in the plugin configuration class) or every URL throws `sfConfigurationException` before the action loads. Its `config/security.yml` is not optional: the application default is `is_secure: false`, so a module without one leaves `save`, `update`, `delete` and `moveObjects` reachable anonymously. Reads are public; writes require `administrator`.
+`storageLocation` must appear in `sf_enabled_modules` (set in the plugin configuration class) or every URL throws `sfConfigurationException` before the action loads. Its `config/security.yml` is not optional: the application default is `is_secure: false`, so a module without one leaves `save`, `update`, `delete` and `moveObjects` reachable anonymously. Reads and the CSV export are for signed-in staff; writes and the CSV import require `administrator`.
 
 ## Service layer
 
@@ -81,6 +84,15 @@ Public methods: `getById()`, `getBySlug()`, `create()`, `update()`, `delete()`, 
 Public methods: `createLocation()`, `updateLocation()`, `deleteLocation()`, `getLocationById()`, `getLocations()`, `getLocationTree()`, `getLocationPath()`, `getDescendants()`, `getChildren()`, `getAllLocationsWithHierarchy()`, `searchLocations()`, `rebuildClosure()`
 
 Notes: reads do not swallow database errors, so a missing table surfaces as a failure rather than an empty screen. Slugs fold accents and take a numeric discriminator on collision. Clearing `parent_id` moves a location to the root. A location that has children, holds objects, or appears in the movement log cannot be deleted.
+
+### `StorageLocationCsvService`  
+`lib/Services/StorageLocationCsvService.php`
+
+Public methods: `import($path, $save, $limit)`, `export()`
+
+Same columns and rules as Heratio. The whole file is checked first; the check runs the real import in a transaction and rolls it back, so it cannot disagree with the save. Existing locations and slugs are read once, not per row: 5,051 rows took 22 seconds on a small test server. The web page stops at 3,000 rows (`WEB_LIMIT`); the command `storage:import-locations` (`lib/Commands/`) has no limit. It is a `bin/atom` command because `php symfony` does not see plugin tasks on a site with AtoM's own `ProjectConfiguration`. Test: `testing/storage-csv-check.php`.
+
+The sidebar tree draws at most 200 locations and the lists on a location's page 100 each (`TREE_LIMIT`, `LIST_LIMIT`); the rest is a link to the paged list.
 
 ### `StorageMovementService`  
 `lib/Services/StorageMovementService.php`
