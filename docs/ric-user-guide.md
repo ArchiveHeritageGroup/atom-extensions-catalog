@@ -29,18 +29,36 @@ Visitors who are not signed in do not see the panel. You only see records that y
 
 ## Understanding the Graph View
 
-### What the Colours Mean
+The graph follows the [OpenRiC drawing convention](https://openric.org/spec/graph-drawing.html), so you can read it in the same way as other graphs that follow the convention. Each kind of entity has its own shape, colour and icon.
 
-| Colour | Entity type |
-|--------|-------------|
-| Teal | Records (fonds, series, files) |
-| Red | People and families |
-| Yellow | Organisations |
-| Purple | Activities, such as creation |
-| Orange | Places |
-| Green | Subjects, and document, content and carrier types |
-| Blue | Languages |
-| Grey | Everything else |
+### What the Shapes Mean
+
+| Entity | Shape | Colour | Icon |
+|--------|-------|--------|------|
+| Record set (fonds, series) | Rounded square | Teal | Archive box |
+| Record | Rounded square | Light blue | Page with text |
+| Record part | Rounded square | Pale green | Page |
+| Digital or physical copy | Rounded square | Dark teal | Picture |
+| Person | Hexagon | Red | Person |
+| Family | Hexagon | Pink | Three people |
+| Organisation | Circle | Yellow | Buildings |
+| Holder (the repository that keeps the records) | Octagon | Yellow | Bank |
+| Place | Pentagon | Orange | Map pin |
+| Date | Diamond | Green | Calendar |
+| Activity, such as creation | Triangle | Purple | Pen nib |
+| Rule | Barrel | Purple | Scales |
+| Mechanism | Barrel | Red | Wrench |
+| Function | Barrel | Grey | Briefcase |
+| Subject, or a document, content or carrier type | Tag | Green | Tag |
+| Anything else, such as a language | Circle | Blue or grey | None |
+
+The **key** below the graph names the kinds that are in it. The record you opened is drawn larger than the others. Each line carries the name of the relation; if the names are hidden, zoom in. Point at an entity to see its full name.
+
+In 3D the shapes are solid, and the icons are left out.
+
+### The Same Graph as a List
+
+Open **Show these relationships as a list** below the graph to read every relation in words. The names link to their own pages where they have one. Use the list if you cannot use the drawing, for example with a screen reader.
 
 ### Movement
 
