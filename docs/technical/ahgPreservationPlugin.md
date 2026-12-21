@@ -1260,7 +1260,7 @@ so every delete path shares it; this plugin owns the admin page
 
 | Piece | Where |
 |-------|-------|
-| Table `ahg_trash` | `atom-framework/database/migrations/2026_12_18_trash.sql` |
+| Table `ahg_trash` | `atom-framework/database/install.sql` (new sites) and `atom-framework/database/migrations/2026_12_18_trash.sql` (existing sites) |
 | Settings | `trash_path`, `trash_retention_days` (default 90) in `ahg_settings`, group `integrity`, set on the page |
 | Purge | `php atom-framework/bin/atom trash:purge [--dry-run]`, daily |
 | Callers | `digitalobject/delete` (ahgThemeB5Plugin and ahgDisplayPlugin), `DigitalObjectService::deleteDigitalObject` (replace on upload), `digitalobject:delete` |

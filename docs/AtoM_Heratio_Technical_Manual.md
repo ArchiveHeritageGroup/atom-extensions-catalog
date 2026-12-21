@@ -182,7 +182,7 @@ php symfony cc
 | `framework:update` | Pull framework updates |
 | `framework:version` | Show version |
 
-To prove every plugin installs on a new site, run `sudo bash atom-framework/bin/check-plugin-installs` on a throwaway AtoM straight after `bin/install`, then run it again. It installs and switches on each plugin, checks that every table the plugin declares exists, and exits with 1 if anything fails. Never run it on a site in use: it switches every plugin on.
+To prove every plugin installs on a new site, run `sudo bash atom-framework/bin/check-plugin-installs` on a throwaway AtoM straight after `bin/install`, then run it again. It installs and switches on each plugin, checks that every table named in the framework's and the plugin's SQL files exists (update files included, so a table missing from `install.sql` is caught), and exits with 1 if anything fails. Never run it on a site in use: it switches every plugin on.
 
 ### 3.2 Plugin Commands (`php symfony`)
 

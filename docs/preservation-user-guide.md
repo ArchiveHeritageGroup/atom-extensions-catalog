@@ -583,6 +583,8 @@ number of days, and click **Save**. The folder must be outside the site folder
 and outside `uploads/r`, because files there can be served to the web, and it
 should be on the same disk as the uploads so moving a file is instant. The page
 refuses a folder that breaks these rules or that the web server cannot write to.
+It also refuses when the trash is not installed on the site; the message names the
+database file your system administrator needs to run.
 Leave the folder empty, or set 0 days, to turn the trash off.
 
 **Restoring.** Find the file in the list and click **Restore**. The files go
