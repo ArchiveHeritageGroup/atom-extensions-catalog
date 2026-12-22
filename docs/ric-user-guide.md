@@ -56,7 +56,7 @@ The **key** below the graph shows the shape and icon of each kind that is in it.
 
 In 3D the shapes are solid, and each icon turns with you, so that it always faces you.
 
-The **Knowledge graph** and **Provenance graph** pages use the same shapes, colours, icons and key. On the Provenance graph a dashed line is a gap in the chain of custody, and a white edge means that the person or organisation is verified.
+The **Knowledge graph** and **Provenance graph** pages use the same shapes, colours, icons and key. For an archaeology context, the Knowledge graph also shows its stratigraphic neighbours from the Harris matrix, in the relation's own words ("cuts", "is below", "is filled by" and so on), with a count beside the other counts. A context with no record of its own is left out; the Harris matrix page shows those. On the Provenance graph a dashed line is a gap in the chain of custody, and a white edge means that the person or organisation is verified.
 
 ### The Same Graph as a List
 

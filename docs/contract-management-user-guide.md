@@ -196,17 +196,33 @@ Save time by creating template contracts.
 
 Never miss a deadline.
 
+Contracts are under **Manage > Contracts**.
+
 ### Creating a Reminder
 
-1. Go to the contract
-2. Click **Add Reminder**
+1. Open the contract
+2. Open **Add a reminder** below the reminders list
 3. Fill in:
-   - Type (Expiry warning, Review due, Payment due, etc.)
-   - Subject
-   - Date
-   - Priority
-   - Who to notify
-4. Save
+   - Subject and date
+   - Days before the date to send the email (0 = on the date)
+   - Type and priority
+   - Repeats (none, monthly, quarterly or yearly)
+   - Who to email: one or more addresses, separated by commas. Left empty, the email goes to whoever added the reminder.
+4. Leave **Send an email** ticked, and click **Add reminder**
+
+### Marking a Reminder Done
+
+Click **Done** next to a reminder. A one-off reminder is then completed. A repeating reminder moves on to its next date (a month, three months or a year later) and stays active.
+
+### All Reminders
+
+**Reminders** on the contracts list (or **All reminders** on a contract) shows every open reminder across all contracts, soonest first, with a **Done** button on each.
+
+### Reminder Emails
+
+Reminder emails are sent once a day by the scheduled task `vendor:contract-reminders`, which the site administrator sets up (see the operator note below). A reminder is emailed once for each date; a repeating reminder emails again for its next date after you mark it done.
+
+**Operator note.** Add a daily cron line as the web server user, for example `15 7 * * * www-data cd /usr/share/nginx/archive && php atom-framework/bin/atom vendor:contract-reminders`. Use `--dry-run` to list what would be sent without sending.
 
 ### Reminder Types
 
@@ -222,10 +238,7 @@ Never miss a deadline.
 
 ### Recurring Reminders
 
-For ongoing obligations:
-1. Check **Is Recurring**
-2. Select pattern (Monthly, Quarterly, Yearly)
-3. Set end date
+For ongoing obligations, choose **Repeats: monthly, quarterly or yearly** when adding the reminder. Each time you mark it done it moves to the next date.
 
 ---
 
