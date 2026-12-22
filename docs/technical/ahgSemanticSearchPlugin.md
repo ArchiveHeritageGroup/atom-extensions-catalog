@@ -260,7 +260,6 @@ class WikidataSyncService
 | min_synonym_weight | 0.6 | string | Minimum weight threshold |
 | datamuse_rate_limit_ms | 100 | int | Datamuse API rate limit |
 | wikidata_rate_limit_ms | 500 | int | Wikidata API rate limit |
-| ollama_endpoint | http://localhost:11434 | string | Ollama API endpoint |
 | ollama_model | nomic-embed-text | string | Embedding model |
 | elasticsearch_synonyms_path | /etc/elasticsearch/synonyms/ahg_synonyms.txt | string | ES synonyms file path |
 | show_expansion_info | true | bool | Show expansion to users |
@@ -535,31 +534,15 @@ The plugin can optionally integrate with Python services for advanced NLP:
 
 ---
 
-## Ollama Setup
+## Embeddings through the AI gateway
 
-### Installation
+Embeddings are generated through the AHG AI gateway only (catalogue#242), with `AiGatewayClient::embed()` (framework). The gateway URL and key come from the AI settings (feature `gateway`, then `general`), and otherwise from the **API URL** and **API key** on the AI Services settings page. There is no direct call to an Ollama port and no `ollama_endpoint` setting: an old value in the settings table is ignored. Without a gateway key, embeddings are skipped and logged, and keyword search keeps working.
 
-```bash
-# Install Ollama
-curl -fsSL https://ollama.com/install.sh | sh
-
-# Pull embedding model
-ollama pull nomic-embed-text
-
-# Start Ollama service
-sudo systemctl enable ollama
-sudo systemctl start ollama
-
-# Verify
-curl http://localhost:11434/api/tags
-```
-
-### Configuration
+`EmbeddingService::isAvailable()` asks the gateway's `/health`, and `getAvailableModels()` lists the models the gateway offers (`/ollama/api/tags` through the gateway).
 
 ```php
 // Settings table
-ollama_endpoint = 'http://localhost:11434'
-ollama_model = 'nomic-embed-text'
+ollama_model = 'nomic-embed-text'   // the embedding model asked of the gateway
 ```
 
 ---

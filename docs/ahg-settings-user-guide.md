@@ -222,6 +222,10 @@ Configure AI-powered features for your archive:
 
 **Show AI marker on public record pages** (General Settings, ticked by default) adds a short box to the public record page listing each field whose current text came from an AI tool, with the tool and whether staff reviewed it. Untick it and save to hide the box on every record. The AI Tools guide explains what the box says.
 
+**GPU power for energy estimate (watts)** sets the wattage the AI Governance page uses to estimate the energy of AI calls: each call's recorded time multiplied by this figure. The default is 350 W. Values above 5,000 or below 1 are not accepted and the default is kept.
+
+The **API URL** and **API key** here are used by every AI call that goes through the AI gateway (entity recognition, summaries, handwriting, translation jobs, the Donut document reader and semantic-search embeddings), unless the AI settings already give a gateway URL and key.
+
 ### Supported Languages
 
 Translation supports South African and international languages:

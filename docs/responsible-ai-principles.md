@@ -26,7 +26,7 @@ This page goes through them one by one and says what the AHG Extensions for AtoM
 
 ## Sustainability
 
-**9. Environmental impact.** Most of the AI tools run on small models: spaCy for entity recognition, NLLB-200 or Argos Translate for translation, and OpenCV for face detection by default. A large language model is needed only for description suggestions, the public chatbot and the Collection Assistant. *Gap:* there is no record of the energy used per AI call.
+**9. Environmental impact.** Most of the AI tools run on small models: spaCy for entity recognition, NLLB-200 or Argos Translate for translation, and OpenCV for face detection by default. A large language model is needed only for description suggestions, the public chatbot and the Collection Assistant. The AI Governance page shows an estimated energy use per AI service and per call, worked out from each call's recorded time and a wattage set under AI Services settings. It is an estimate: the AI gateway does not yet report which GPU served each call.
 
 **10. Knowledge and labour.** Entity extraction, description suggestions and the batch summarise and translate commands propose, and a person accepts, edits or rejects. The batch commands can still write straight into records with `--direct`, for an operator who has decided the text needs no review.
 
@@ -39,7 +39,7 @@ This page goes through them one by one and says what the AHG Extensions for AtoM
 | Principle | Gap |
 | --- | --- |
 | 3 Transparency | A translation saved straight from the record screen is not marked on the public record page |
-| 9 Environmental impact | No energy estimate per AI call |
+| 9 Environmental impact | Energy is estimated from call time and one site-wide wattage, not measured per GPU |
 
 : Gaps against the AI4LAM principles
 

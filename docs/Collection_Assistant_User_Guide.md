@@ -50,6 +50,14 @@ Each reply has two parts:
 
 > **Always open the sources to confirm.** The answer is a helpful starting point, not a substitute for reading the record itself.
 
+## Citing an answer
+
+A generated answer has a **Cite this answer** button under it. It opens a citation page with a stable link and the citation in Chicago, APA, BibTeX and RIS. The citation names the model that wrote the answer, its inference receipt (the record the AI Governance page keeps of every AI call) and the records the answer drew on.
+
+Only the person who asked can cite an answer, from the same conversation. Anyone who opens the citation sees only the cited records they are allowed to see. If some are hidden from them, the page says so.
+
+The assistant now also remembers the earlier questions in a conversation until you leave the page.
+
 ---
 
 ## Writing good questions

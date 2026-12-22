@@ -63,6 +63,14 @@ The private key is written to the AtoM install's `data/ahg-ai-signing/` director
 
 Reviewer corrections are recorded into `ahg_ai_override` without ever overwriting the original inference.
 
+## Estimated energy
+
+The **Estimated energy by service** table lists, for each AI service, how many calls were made, how many of them recorded their duration, the total time and an estimated energy use in watt-hours. Each inference row also shows its own estimate.
+
+The figure is an estimate, not a measurement: each call's recorded time multiplied by one wattage, which you set under **Admin > AHG Settings > AI Services** as *GPU power for energy estimate*. The default, 350 W, is the board power of the strongest GPU the AI gateway uses. The time includes network and queue time, and the wattage is the GPU alone, so treat the figure as a rough upper guide to compare services and track change over time. Calls that did not record their duration count as nothing, which is why the timed count is shown beside the total.
+
+This answers principle 9 of the AI4LAM statement (environmental impact). The AI gateway does not yet report which GPU served each call, so one site-wide wattage is used for all of them.
+
 ## RAG guardrails
 
 Every LLM call the AHG plugins make passes through a policy guardrail before the prompt is dispatched, with the generated text checked for grounding afterwards. The guardrails enforce three things:
@@ -84,13 +92,15 @@ Handwriting transcription (HTR) is routed through the gateway:
 
 This keeps HTR requests authenticated and visible in the gateway's audit trail alongside NER, translation and summarisation.
 
+Entity recognition, summaries (including from PDFs), translation in batch jobs, the Donut document reader and semantic-search embeddings all go through the same gateway client. It uses the URL and key from the AI settings, falling back to the **API URL** and **API key** on the AI Services settings page. None of them call a GPU machine directly any more. The Donut reader no longer uses a separate service address, and semantic search has no Ollama address of its own.
+
 ## Frequently asked questions
 
 **Does opening this page run any models or change records?** No. It is entirely read-only.
 
 **Where are API keys?** Stored in `ahg_llm_config`, never shown here. The dashboard only reports whether a key is present.
 
-**Can I export this for an audit?** Yes - the `/ai/governance/models` and `/ai/governance/inferences` JSON endpoints give you the inventory and the inference log in machine-readable form.
+**Can I export this for an audit?** Yes - the `/ai/governance/models` and `/ai/governance/inferences` JSON endpoints give you the inventory and the inference log in machine-readable form. The inferences endpoint also returns the energy estimate under `energy`.
 
 ## See also
 
