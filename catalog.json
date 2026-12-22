@@ -1563,7 +1563,7 @@
         "dependencies": [
           "ahgCorePlugin"
         ],
-        "tables": 3
+        "tables": 10
       },
       {
         "name": "ahgPreservationPlugin",

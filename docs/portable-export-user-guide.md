@@ -330,6 +330,57 @@ that can be submitted to the archive for import via ahgResearcherPlugin.
 
 ---
 
+## Versioned Releases (DOI)
+
+A versioned release turns a Portable Export into something a researcher can cite. Each version is frozen, checksummed and given its own DOI, and a second DOI for the whole series (the concept DOI) always resolves to the newest version. When a figure or a description is corrected, you release v2: v1 stays where it was, its DOI keeps working, and its page says that a newer version exists.
+
+Open it from **Manage > Portable Export > Versioned releases (DOI)**, or go to `/portable-export/releases`. Administrators only.
+
+### Before the first release
+
+- **DOI settings.** Releases use the DataCite account in the DOI plugin's settings (prefix, repository ID and password). A repository with its own DataCite settings uses those for series of its records; otherwise the global settings apply.
+- **A public site address.** DOIs point at this site's release pages, so the site base URL (Admin > Settings > Site information) must be the public address. If the site is reached under another name, set the AHG setting `portable_release_base_url`. A private or local address is refused.
+- **A deposit target.** Add one on the releases page. *This institution's repository* keeps the package on this site and serves it from the public release page. *Zenodo* also deposits it at zenodo.org (or sandbox.zenodo.org for trials) with its DOI and version links; it needs the Zenodo API token, which is stored encrypted, and the series needs a licence.
+
+### Releasing a version
+
+1. Build a Portable Export in **Read only** mode, **without master files**. Editable copies, full archive exports and packages with masters are never offered.
+2. On the releases page, create a **release series** from that export: title, description, creator and publisher as they should be cited, and a licence such as `CC-BY-4.0`.
+3. On the series page, choose the export and click **Check and freeze**. The freeze runs in the background; reload the page for the result. It copies the package, checks every file against its checksum and checks every record again as it stands today: still published, not under ICIP/TK or ODRL restriction, visible to a visitor who is not signed in (security classification, donor closure, embargo), and no PII redaction on a record whose files are in the package. If anything fails, the reasons are listed and nothing is frozen.
+4. A frozen version is private. Choose the deposit target, tick the confirmation and click **Approve and publish**. Registered DOIs and published Zenodo deposits cannot be undone, which is why this step needs an administrator and the tick.
+5. Publishing registers the DOIs as drafts first, then makes the deposit, and only then makes the DOIs findable and links them (v2 *is new version of* v1, and so on). If DataCite or Zenodo fails part way, the version stays **Approved** with the error on the page; **Retry publishing** carries on from where it stopped.
+
+### Corrections and later versions
+
+Log corrections on the series page as you find them (type, record reference, what it was, what it is now, and why). They are published in the next version's changelog, so never put restricted or personal information in them. The changelog also lists records added, withdrawn and changed since the last release; a withdrawn record that is no longer public is counted but not named.
+
+Every later version must come from an export of the same scope. For a clipboard selection, which has no fixed scope, a new version must keep at least half of the previous version's records; a different selection is a new series.
+
+### Abandoning a version
+
+A frozen or approved version that has not gone public can be abandoned, for example when a record in it has become restricted. Give a reason and tick the box. Its number is never reused (the next one is v4 if v3 was abandoned), its corrections go back to the pending list, and an unpublished Zenodo draft is deleted. Once the version DOI is findable it can no longer be abandoned.
+
+### The public pages
+
+- `/portable-release/<key>` goes to the newest released version (this is where the concept DOI points).
+- `/portable-release/<key>/v<n>` shows the citation, both DOIs, the SHA-256 of the package, what changed and links to every version.
+- The package, its manifest and the changelog download from that page.
+
+The records are checked again on every visit. If one has since become unpublished or restricted, the page stays (its DOI must keep resolving) but says the version is withheld pending review, and the package and change list are not offered. To move on, release a new version from an export without that record.
+
+### For the operator
+
+- Frozen versions are stored outside the web root, in `/var/lib/ahg-portable-releases/<database>` (or the AHG setting `portable_release_path`). The folder must exist and be writable by the web server user. Files are made read-only at freeze.
+- The pages start the work in the background with `php atom-framework/bin/atom portable:release-run`. Add it to cron every five minutes so anything a restart interrupted is picked up:
+
+```
+*/5 * * * * www-data cd /usr/share/nginx/archive && php atom-framework/bin/atom portable:release-run >> /var/lib/ahg-portable-releases/release-run-cron.log 2>&1
+```
+
+- Run one step by hand with `--freeze=<request id>` or `--publish=<release id>`.
+
+---
+
 ## Sharing Exports
 
 ### Generate a Download Token
