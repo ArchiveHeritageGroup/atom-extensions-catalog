@@ -44,6 +44,16 @@ Open any information object or actor. The **Versions** panel below the descripti
 
 `:entity` is `information_object` or `actor`.
 
+### Master file versions
+
+When someone replaces a record's master file (**Edit digital object > Replace master file**), the file it replaces is kept as a version instead of being deleted. With the new file, choose **Minor change** (1.0 to 1.1) or **Major change** (1.x to 2.0) and say what changed.
+
+The **File versions** table on the record's version history page lists every version with its size, note, who replaced it, when, and a SHA-256 fingerprint. Anyone who may see the record's master file can **Download** any version. Someone who may also edit the record can **Make current** an older version: it comes back as a new version, so nothing is lost. The reference image and thumbnail are not remade by Make current; regenerate them on the edit page if they should show it.
+
+When one file is shared by several records, replacing or restoring it on one record gives that record a file of its own; the other records keep theirs.
+
+Kept files are stored outside the web folder, in `/var/lib/ahg-file-versions/<database name>/` (or the folder in the `file_versions_dir` setting). That folder must exist and be writable by the web server; if it is not, the master is not replaced and the page says why.
+
 ### Command line
 
 ```bash
