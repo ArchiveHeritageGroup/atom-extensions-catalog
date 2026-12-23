@@ -1,0 +1,62 @@
+name: Feature wish
+description: Ask for a new feature in AHG Extensions for AtoM. Wishes are reviewed monthly for the roadmap; a wish is not a promise.
+title: "[Wish] "
+labels: ["wishlist", "type: feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for something the extensions do not do yet. For something that is broken, open a normal issue instead.
+        Wishes are reviewed each month. A wish taken into the roadmap is built for the next major release, not the current stable line.
+        This tracker is public: do not include passwords, personal information or details of a security weakness.
+  - type: input
+    id: who
+    attributes:
+      label: Who needs it
+      description: The kind of institution or role, for example "provincial archive, reading room staff". No personal names.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you are trying to do today, and what gets in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: What would solve it
+      description: Describe the feature as you imagine it. Screens, fields, reports or standards it should follow.
+    validations:
+      required: true
+  - type: dropdown
+    id: sector
+    attributes:
+      label: Sector
+      multiple: true
+      options:
+        - Archives
+        - Libraries
+        - Museums
+        - Galleries
+        - Digital asset management
+        - Research
+        - All
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: How much does it matter to you
+      options:
+        - Would be nice
+        - Important
+        - We cannot work without it
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Links, examples from other systems, or standards (ISAD(G), RiC, Dublin Core and so on).
