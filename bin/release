@@ -35,8 +35,9 @@ esac
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 FW="$HERE/../atom-framework"; [ -x "$FW/bin/release-ci-check" ] || FW=/usr/share/nginx/archive/atom-framework
 
-# Branch (23 December 2026): main is the stable line, next the development line for 1.14.0.
-# Refuses any other branch, and next from a running site. Runs before anything changes.
+# Branch (23 December 2026): main is the stable line, atom-catalogue-1.14 the development line
+# for 1.14.0 (line "next"). Refuses any other branch, and the major branch from a running site.
+# Runs before anything changes.
 B="$FW/bin/release-branch-check"
 if [ -x "$B" ]; then LINE=$("$B" "$HERE") || die "$LINE"; else echo "NOTE: branch check not found at $B - releasing from main only."; LINE=main; fi
 
@@ -52,7 +53,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(git -C "$SCRIPT_DIR/.." rev-parse --show-toplevel 2>/dev/null)" || die "not inside a git checkout"
 cd "$ROOT"
 
-BRANCH_EXPECTED=${RELEASE_BRANCH:-$LINE}
+# The branch the check accepted: main, or this repository's major branch.
+BRANCH_EXPECTED=${RELEASE_BRANCH:-$(git -C "$HERE" symbolic-ref --quiet --short HEAD)}
 REMOTE_EXPECTED=${RELEASE_EXPECTED_REMOTE:-'^(https://github\.com/|git@github\.com:|ssh://git@github\.com/)ArchiveHeritageGroup/atom-extensions-catalog(\.git)?$'}
 # Untracked paths a release may add. docs/_inventory is deliberately excluded:
 # runtime inventories never go into the public repository.
@@ -77,8 +79,8 @@ ORIGIN="$(git remote get-url origin 2>/dev/null)" || die "no origin remote"
 [ -f version.json ] || die "version.json not found"
 CURRENT="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' version.json)" \
     || die "version.json has no readable version"
-if [ "$BRANCH" = next ]; then
-    # On next every release is a pre-release of the next major (1.14.0-next.N); the type is ignored.
+if [ "$LINE" = next ]; then
+    # On the major branch every release is a pre-release of 1.14.0 (1.14.0-dev.N); the type is ignored.
     NEW="$("$B" "$ROOT" --next-version)" || die "$NEW"
 else
 SEMVER='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
