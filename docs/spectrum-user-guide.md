@@ -167,6 +167,8 @@ Four procedures have their own record form. Open a description, go to its collec
 - A record number left blank is filled in for you (for example EX-20261223-619 for an exit).
 - Each record lists under the form. Click **Edit** to change one.
 - Insurance cover can only be linked to this object's own loans out and valuations.
+- A conservation treatment can start from a condition check that recommends one. On the Condition Report, click **Start conservation treatment**; or, on the conservation form, pick the check under **Start from a condition check**. The form opens with the condition found, the recommended treatment and its priority, and the check's reference in **Condition report**. Add the conservator and start date, check the rest, and save.
+- A value too long for its field is refused, and the form names the field.
 - Every new or changed record appears in the procedure's Activity History, with its record number, alongside the workflow steps.
 
 These forms are part of version 4.0.0.
