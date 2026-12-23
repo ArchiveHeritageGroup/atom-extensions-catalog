@@ -169,6 +169,7 @@ Four procedures have their own record form. Open a description, go to its collec
 - Insurance cover can only be linked to this object's own loans out and valuations.
 - A conservation treatment can start from a condition check that recommends one. On the Condition Report, click **Start conservation treatment**; or, on the conservation form, pick the check under **Start from a condition check**. The form opens with the condition found, the recommended treatment and its priority, and the check's reference in **Condition report**. Add the conservator and start date, check the rest, and save.
 - A value too long for its field is refused, and the form names the field.
+- The collections procedures dashboard lists **Insurance renewals** for editors and administrators: insurance and indemnity whose renewal date (or, without one, cover end) has passed or falls within 60 days, soonest first, with overdue ones marked. Click the object to open the policy. Recording a newer policy for the same object and cover type takes the old one off the list. The repository filter applies.
 - Every new or changed record appears in the procedure's Activity History, with its record number, alongside the workflow steps.
 
 These forms are part of version 4.0.0.
