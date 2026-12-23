@@ -661,3 +661,9 @@ SPDX-License-Identifier: GPL-3.0-or-later
 [![by TAHDCG](https://img.shields.io/badge/by-TAHDCG-green.svg)](https://theahg.co.za)
 
 </div>
+
+## Asking for a new feature
+
+Add a wish to the public wish list: open a new issue in this repository and choose **Feature wish**. The form asks who needs it, the problem, what would solve it, the sector and how much it matters. Wishes carry the `wishlist` label, and the open ones make up the list: https://github.com/ArchiveHeritageGroup/atom-extensions-catalog/issues?q=is%3Aopen+label%3Awishlist
+
+Wishes are reviewed each month. One taken into the roadmap is built for the next major release, not the current stable line. For something that is broken, open a normal issue instead. Do not post security weaknesses here.
