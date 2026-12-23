@@ -150,9 +150,9 @@ The dashboard alerts you when renewals are due.
 
 ---
 
-## Exits, Conservation, Loss and Damage, and Insurance Cover
+## Procedure Record Forms
 
-Four procedures have their own record form. Open a description, go to its collections procedures, choose the procedure, and click the button under the steps:
+Nine procedures have their own record form. Open a description, go to its collections procedures, choose the procedure, and click the button under the steps:
 
 | Procedure | Button | What you record |
 |-----------|--------|-----------------|
@@ -160,6 +160,11 @@ Four procedures have their own record form. Open a description, go to its collec
 | Conservation | Record or review conservation treatments | Conservator, dates, condition before and after, proposal, treatment, materials, cost, recommendations, state |
 | Loss and damage | Report or review loss and damage | What happened (damage, loss, theft, destruction), when, where, who reported it, police reference, insurance claim and its status |
 | Insurance and indemnity | Record or review insurance and indemnity | Insurance, government indemnity or self-insured; policy, insurer, insured value, cover dates, renewal, the loan out it covers and the valuation it rests on |
+| Emergency planning | Record or review salvage details | Salvage priority (1 save first, 2 save next, 3 save if time allows), where it is kept, how to remove it, packing, handling, hazards, who is responsible, review date |
+| Documentation planning | Plan or review documentation work | What needs doing (cataloguing, photography, measurements, inscriptions and marks, provenance research, digitisation and others), priority, who it is assigned to, target date, status |
+| Collections review | Record or review collections reviews | Reviewer, date, five scores from 1 (low) to 5 (high): significance, condition, fit with collecting policy, documentation, and use and potential, the total, the recommended action and why |
+| Deaccession | Record or review deaccession | Proposal and decision, reason, who authorised it, whether legal requirements are met, disposal method and recipient |
+| Use of collections | Record or review use of this object | Type of use (handling session, research visit, study or teaching, filming, photography, event, education programme and others), who used it, purpose, dates, supervision, fee, outcome |
 
 : Procedure record forms
 
@@ -171,8 +176,29 @@ Four procedures have their own record form. Open a description, go to its collec
 - A value too long for its field is refused, and the form names the field.
 - The collections procedures dashboard lists **Insurance renewals** for editors and administrators: insurance and indemnity whose renewal date (or, without one, cover end) has passed or falls within 60 days, soonest first, with overdue ones marked. Click the object to open the policy. Recording a newer policy for the same object and cover type takes the old one off the list. The repository filter applies.
 - Every new or changed record appears in the procedure's Activity History, with its record number, alongside the workflow steps.
+- A collections review adds up its scores for you. When a review recommends deaccession, its row has a **Start deaccession** button; the deaccession form opens with the review's date and reasoning filled in. On the deaccession form you can also pick the review under **Start from a collections review**.
 
 These forms are part of version 4.0.0.
+
+## Emergency Plan, Documentation Backlog and Inventory Rounds
+
+Three pages work across the whole collection. Open them from **Quick Links** on the collections procedures dashboard. Editors and administrators can use them.
+
+**Emergency plan.** The contacts to call, then every object with salvage details, grouped by location and ordered by priority, with the priority 1 objects highlighted. Only each object's latest salvage record counts. Click **Add a contact** to add a name with a phone number or an email, and **Remove** to take one off. Click **Print** for a paper copy to keep at each exit; the buttons and forms are left off the print.
+
+**Documentation backlog.** Every documentation plan item still open or in progress, highest priority first, then by target date, with overdue items marked. Click an object to open its plan item. Setting an item to Done or Deferred takes it off the list.
+
+**Inventory rounds.** A round is one count of the collection or part of it.
+
+1. Click **Inventory rounds**, give the round a name (and a scope, such as a store or a gallery), and click **Start round**.
+2. Scan or type each object's number, item barcode or slug, and press Enter or click **Found**. Add where it was if that is not where it should be.
+3. For an object you cannot find, enter its number and click **Not found**.
+4. Checking the same object again in the same round replaces the earlier check. **Undo** removes a check.
+5. Click **Close round** when you finish. A closed round takes no more checks; **Reopen round** opens it again.
+
+**Objects not found** lists every object whose latest check, in any round, was not found. Finding it in a later round takes it off the list. An object's Inventory Control procedure page shows its last result and links to the rounds. Every check also appears in that procedure's Activity History.
+
+The repository filter applies to the emergency plan, the backlog and the not-found list.
 
 ## Quick Tips
 
