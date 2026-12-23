@@ -35,6 +35,10 @@ esac
 G=/usr/share/nginx/workbench/bin/release-freeze-check
 if [ -x "$G" ]; then "$G" psis "$TYPE" "$MSG" || exit 1; fi
 
+# CI gate (23 December 2026): stop when the last release is not green on GitHub. Runs before anything changes.
+C="$(cd "$(dirname "$0")/.." && pwd)/../atom-framework/bin/release-ci-check"
+if [ -x "$C" ]; then "$C" "$(cd "$(dirname "$0")/.." && pwd)" || exit 1; else echo "NOTE: CI check not found at $C - not run."; fi
+
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(git -C "$SCRIPT_DIR/.." rev-parse --show-toplevel 2>/dev/null)" || die "not inside a git checkout"
 cd "$ROOT"
