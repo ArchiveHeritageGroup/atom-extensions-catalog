@@ -167,7 +167,7 @@ Four procedures have their own record form. Open a description, go to its collec
 - A record number left blank is filled in for you (for example EX-20261223-619 for an exit).
 - Each record lists under the form. Click **Edit** to change one.
 - Insurance cover can only be linked to this object's own loans out and valuations.
-- Every new or changed record is written to the object's procedure history.
+- Every new or changed record appears in the procedure's Activity History, with its record number, alongside the workflow steps.
 
 These forms are part of version 4.0.0.
 
