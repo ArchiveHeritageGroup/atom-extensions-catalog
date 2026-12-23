@@ -18,7 +18,7 @@ OAIS-aligned multi-stage ingestion pipeline for batch import of archival records
 |---|---|
 | **[Wizard]   6-Step Pipeline** | Guided wizard from config |
 | to commit with rollback |  |
-| **[Upload]   Multi-Format** | CSV, ZIP (with DOs), EAD XML |
+| **[Upload]   Multi-Format** | CSV, ZIP (with DOs), EAD XML, ONIX XML, Dublin Core XML |
 | **[Map]      Auto-Mapping** | Confidence-based field |
 | matching with saved profiles |  |
 | **[Check]    Validation** | Required fields, dates, |
@@ -288,10 +288,37 @@ Download pre-built CSV templates for each GLAM sector from the dashboard:
 | ZIP | .zip | Archive containing CSV + digital objects |
 | EAD XML | .xml | EAD 2002 or EAD3 finding aid, read with its hierarchy |
 | ONIX XML | .xml | ONIX for Books message (library sector) |
+| Dublin Core XML | .xml | dcterms or DC 1.1 records (oai_dc, RDF/XML or your own wrapper), mapped by the dcterms crosswalk |
 
 : Upload formats
 
 **EAD finding aids.** The top description (`<archdesc>`) and every component (`<c>` or `<c01>` to `<c12>`) become one row each, linked to their parent, so the commit rebuilds the tree: under the parent chosen in step 1, or at top level. The rows already carry AtoM's field names, so the mapping step matches them without help. Read from each description: reference code, title, level, extent, creators, dates (the text as written, and start and end dates from the `normal` attribute or EAD3 structured dates), the ISAD(G) notes (scope and content, archival history, acquisition, appraisal, accruals, arrangement, access and reproduction conditions, physical characteristics, finding aids, location of originals and copies, related units), the subject, place, name and genre access points, and the repository. Not read: digital object links (`<dao>`), biographical history (in AtoM this belongs to the creator's authority record) and the finding aid's own header. A date written only as text, such as "c. 1925", is kept as text and the validation step warns that it has no start date.
+
+**Dublin Core records.** Every element holding dcterms or DC 1.1 elements is one record: an `oai_dc:dc` in an OAI-PMH response, an `rdf:Description`, or a `<record>` of your own. Each term goes to the AtoM field the dcterms crosswalk names (it follows the OpenRiC draft crosswalk from dcterms to RiC-O 1.1), so the mapping step needs no help. A record whose `isPartOf` gives another record's identifier is placed under that record.
+
+The same crosswalk maps CSV and Excel column headers written as `dcterms:title`, `dc:creator` or `http://purl.org/dc/terms/abstract`.
+
+| dcterms term | AtoM field |
+|--------------|------------|
+| title | Title |
+| alternative | Alternate title |
+| identifier | Identifier |
+| creator | Creators (with the date as the creation date) |
+| subject | Subject access points |
+| description, abstract | Scope and content |
+| date, created | Creation dates |
+| extent, format, medium | Extent and medium |
+| relation | Related units of description |
+| coverage, spatial | Place access points |
+| accessRights | Conditions governing access |
+| rights | Conditions governing reproduction |
+| provenance | Archival history |
+| accrualMethod, accrualPeriodicity, accrualPolicy | Accruals |
+| conformsTo | Rules or conventions |
+
+: dcterms crosswalk used by the ingest
+
+Not read, because AtoM has no field the ingest saves them in or their meaning differs: publisher (in Dublin Core the party that made a resource available, not the archive holding it; choose the repository in step 1), contributor, type, language, the other dates and terms with no match. Map any of them by hand in step 3 if your data uses them differently.
 
 ### Digital Object Formats (within ZIP)
 
