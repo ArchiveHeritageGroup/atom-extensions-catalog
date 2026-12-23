@@ -7,7 +7,7 @@ name: docs
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, next]
   pull_request:
 
 permissions:

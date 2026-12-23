@@ -31,19 +31,28 @@ case "$TYPE" in
     *) usage ;;
 esac
 
-# Feature freeze gate (same host-local gate as the framework release). Runs before anything changes.
+# The framework's release guards: beside this checkout, or the PSIS copy when releasing from a worktree.
+HERE="$(cd "$(dirname "$0")/.." && pwd)"
+FW="$HERE/../atom-framework"; [ -x "$FW/bin/release-ci-check" ] || FW=/usr/share/nginx/archive/atom-framework
+
+# Branch (23 December 2026): main is the stable line, next the development line for 1.14.0.
+# Refuses any other branch, and next from a running site. Runs before anything changes.
+B="$FW/bin/release-branch-check"
+if [ -x "$B" ]; then LINE=$("$B" "$HERE") || die "$LINE"; else echo "NOTE: branch check not found at $B - releasing from main only."; LINE=main; fi
+
+# Feature freeze gate (same host-local gate as the framework release), told the branch. Runs before anything changes.
 G=/usr/share/nginx/workbench/bin/release-freeze-check
-if [ -x "$G" ]; then "$G" psis "$TYPE" "$MSG" || exit 1; fi
+if [ -x "$G" ]; then "$G" psis "$TYPE" "$MSG" "$LINE" || exit 1; fi
 
 # CI gate (23 December 2026): stop when the last release is not green on GitHub. Runs before anything changes.
-C="$(cd "$(dirname "$0")/.." && pwd)/../atom-framework/bin/release-ci-check"
-if [ -x "$C" ]; then "$C" "$(cd "$(dirname "$0")/.." && pwd)" || exit 1; else echo "NOTE: CI check not found at $C - not run."; fi
+C="$FW/bin/release-ci-check"
+if [ -x "$C" ]; then "$C" "$HERE" || exit 1; else echo "NOTE: CI check not found at $C - not run."; fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(git -C "$SCRIPT_DIR/.." rev-parse --show-toplevel 2>/dev/null)" || die "not inside a git checkout"
 cd "$ROOT"
 
-BRANCH_EXPECTED=${RELEASE_BRANCH:-main}
+BRANCH_EXPECTED=${RELEASE_BRANCH:-$LINE}
 REMOTE_EXPECTED=${RELEASE_EXPECTED_REMOTE:-'^(https://github\.com/|git@github\.com:|ssh://git@github\.com/)ArchiveHeritageGroup/atom-extensions-catalog(\.git)?$'}
 # Untracked paths a release may add. docs/_inventory is deliberately excluded:
 # runtime inventories never go into the public repository.
@@ -68,6 +77,10 @@ ORIGIN="$(git remote get-url origin 2>/dev/null)" || die "no origin remote"
 [ -f version.json ] || die "version.json not found"
 CURRENT="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' version.json)" \
     || die "version.json has no readable version"
+if [ "$BRANCH" = next ]; then
+    # On next every release is a pre-release of the next major (1.14.0-next.N); the type is ignored.
+    NEW="$("$B" "$ROOT" --next-version)" || die "$NEW"
+else
 SEMVER='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
 [[ "$CURRENT" =~ $SEMVER ]] || die "current version '${CURRENT}' is not X.Y.Z"
 MAJOR=${BASH_REMATCH[1]}; MINOR=${BASH_REMATCH[2]}; PATCH=${BASH_REMATCH[3]}
@@ -78,6 +91,7 @@ case "$TYPE" in
     patch) PATCH=$((PATCH + 1)) ;;
 esac
 NEW="${MAJOR}.${MINOR}.${PATCH}"
+fi
 TAG="v${NEW}"
 DATE=$(date +%Y-%m-%d)
 
