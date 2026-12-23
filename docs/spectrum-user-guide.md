@@ -150,6 +150,27 @@ The dashboard alerts you when renewals are due.
 
 ---
 
+## Exits, Conservation, Loss and Damage, and Insurance Cover
+
+Four procedures have their own record form. Open a description, go to its collections procedures, choose the procedure, and click the button under the steps:
+
+| Procedure | Button | What you record |
+|-----------|--------|-----------------|
+| Object exit | Record or review object exits | Exit date, reason, destination, recipient, who authorised it, courier, expected return |
+| Conservation | Record or review conservation treatments | Conservator, dates, condition before and after, proposal, treatment, materials, cost, recommendations, state |
+| Loss and damage | Report or review loss and damage | What happened (damage, loss, theft, destruction), when, where, who reported it, police reference, insurance claim and its status |
+| Insurance and indemnity | Record or review insurance and indemnity | Insurance, government indemnity or self-insured; policy, insurer, insured value, cover dates, renewal, the loan out it covers and the valuation it rests on |
+
+: Procedure record forms
+
+- Fields marked * are required. If something is missing or a date is not a real date, the form says which fields to check and keeps what you typed.
+- A record number left blank is filled in for you (for example EX-20261223-619 for an exit).
+- Each record lists under the form. Click **Edit** to change one.
+- Insurance cover can only be linked to this object's own loans out and valuations.
+- Every new or changed record is written to the object's procedure history.
+
+These forms are part of version 4.0.0.
+
 ## Quick Tips
 
 **Start each day with the Dashboard**
