@@ -46,6 +46,7 @@ GENERATED = COMPONENTS['generated']
 RETIRED = COMPONENTS['retired']
 EVIDENCE = COMPONENTS['evidence']
 SITE = 'https://www.atom-extensions.com'
+ROADMAP = 'https://github.com/ArchiveHeritageGroup/atom-ahg-plugins/blob/atom-plugins-4/docs/roadmap-next.md'
 DEMO = 'https://psis.theahg.co.za'
 REPO = 'https://github.com/ArchiveHeritageGroup/atom-ahg-plugins'
 DOCS = 'https://github.com/ArchiveHeritageGroup/atom-extensions-catalog/tree/main/docs'
@@ -844,6 +845,11 @@ def build(check_ext=False, write_catalog=False):
 <section><div class="wrap">
 <h2>Learn it</h2>
 <p>Training videos take you through the research portal, compliance and rights, museum collections, digital preservation and discovery, step by step, each with a written guide. Watch them on the <a href="{YOUTUBE}">AHG YouTube channel</a> and read the guides in the <a href="{DOCS}">documentation</a>.</p>
+</div></section>
+<section id="releases"><div class="wrap">
+<h2>How releases work</h2>
+<p>Fixes are released as soon as they are tested. New features arrive together in a minor release every three months, and a minor release must not break a running site. A new major version comes only with a big new addition, and anything that could break a site waits for it, announced at least six months ahead.</p>
+<p>The next release is the <strong>AHG Extensions for AtoM, March 2027 release</strong>: plugins 4.0.0 with framework 3.0.0. The first minor after it, 4.1.0, is planned for the end of June 2027. See the <a href="{ROADMAP}">roadmap and progress</a>.</p>
 </div></section>
 <section id="contact"><div class="wrap">
 <h2>Installation, hosting and support</h2>
