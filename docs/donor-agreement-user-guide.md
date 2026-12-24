@@ -188,7 +188,7 @@ Never forget an important follow-up:
    - Due date
    - Who should be reminded (yourself or colleague)
 
-Reminders appear on the dashboard and can send email notifications.
+Reminders appear on the dashboard. On the reminder date the daily `donor:reminders` task emails each reminder once to the address(es) in its notify field (separate several with commas). The same task changes any Active agreement whose expiry date has passed to Expired. Your administrator sets up the task to run each morning.
 
 ### Common Reminders
 

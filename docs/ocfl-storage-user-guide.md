@@ -20,7 +20,7 @@ original software.
 
 - **OCFL v1.1 storage root** holding each information object as a versioned
   OCFL object (object id `urn:atom:io:{id}`).
-- **Content-addressed versioning** — each `ocfl:ingest` snapshots the object's
+- **Content-addressed versioning** - each `ocfl:ingest` snapshots the object's
   current digital files into a new version directory (v1, v2, …) with a
   deterministic `inventory.json`.
 - **SHA-512 digests by default** (SHA-256 selectable per OCFL §6.1).
@@ -28,7 +28,7 @@ original software.
 - **Tar export** of any OCFL object for off-site replication or hand-off.
 - **IO → OCFL object map** (`ahg_ocfl_object_map`) linking each AtoM record to
   its OCFL object.
-- **Selectable storage layout** — `flat-id`, `pairtree` or `hashed-n-tuple`.
+- **Selectable storage layout** - `flat-id`, `pairtree` or `hashed-n-tuple`.
 
 ## How to use it
 
@@ -74,8 +74,10 @@ The dashboard drives these JSON endpoints, also callable directly:
 ## Administration / setup
 
 Configuration is resolved at runtime from the `ahg_settings` table
-(group `ocfl`); set values via **Admin > AHG Settings** or
-`AhgSettingsService::set()`:
+(group `ocfl`). There is no OCFL section in **Admin > AHG Settings** and no
+browser form yet: an administrator sets the values in the `ahg_settings`
+table directly or with `AhgSettingsService::set()`. The storage root and
+digest algorithm in use are shown on the OCFL dashboard (`/admin/ocfl`).
 
 | Setting | Default | Meaning |
 |---------|---------|---------|
@@ -92,7 +94,7 @@ the first ingest.
 
 - **Which layout should I choose?** `flat-id` for up to roughly 10,000 objects,
   `pairtree` for larger collections, `hashed-n-tuple` for millions.
-- **Does ingest move my files?** No — it copies the current digital files into a
+- **Does ingest move my files?** No - it copies the current digital files into a
   new OCFL version; the live AtoM uploads tree is untouched.
 - **Re-running ingest** on the same object creates a new version only when the
   files have changed, preserving full history in `inventory.json`.
