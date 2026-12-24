@@ -46,7 +46,7 @@ Open **Donor Management** at `/donor/dashboard`. The cards along the top show:
 
 Below them are counts by status (drafts, review due, expired, terminated), the most recent agreements, and the reminders. The repository list at the top narrows the dashboard to one repository.
 
-An agreement's status is set by hand: an agreement past its expiry date stays Active until someone changes it, so use **Expiring soon** to catch them in time.
+An agreement past its expiry date is changed from Active to Expired automatically by the daily `donor:reminders` task, so use **Expiring soon** to catch renewals before that happens. Every other status change is made by hand.
 
 ## 2. Add a donor
 
@@ -80,9 +80,9 @@ Set the **status** (draft, pending review, pending signature, active, expired or
 
 ## 4. Add reminders
 
-In the **Reminders** section of the form, choose **Add Reminder** and pick the kind: review due, expiry warning, renewal required, donor contact, follow up, restriction ending, payment due, anniversary, audit, preservation check or custom. Give it a date and a short message. Add as many as the agreement needs.
+In the **Reminders** section of the form, choose **Add Reminder** and pick the kind: review due, expiry warning, renewal required, donor contact, follow up, restriction ending, payment due, anniversary, audit, preservation check or custom. Give it a date, the email address(es) to notify (separate several with commas) and a short message. Add as many as the agreement needs.
 
-Reminders appear on the agreement's page, on the dashboard, and on **Pending reminders** (`/donor/agreement/reminders`), which lists every active reminder due in the next 30 days across all agreements. Reminders are shown in the system; they are not sent by email.
+Reminders appear on the agreement's page, on the dashboard, and on **Pending reminders** (`/donor/agreement/reminders`), which lists every active reminder due in the next 30 days across all agreements. On the reminder date the daily `donor:reminders` task also emails each reminder once to its notify address(es).
 
 ## 5. The agreement page
 
