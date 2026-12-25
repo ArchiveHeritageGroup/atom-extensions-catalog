@@ -82,7 +82,7 @@ Set the **status** (draft, pending review, pending signature, active, expired or
 
 In the **Reminders** section of the form, choose **Add Reminder** and pick the kind: review due, expiry warning, renewal required, donor contact, follow up, restriction ending, payment due, anniversary, audit, preservation check or custom. Give it a date, the email address(es) to notify (separate several with commas) and a short message. Add as many as the agreement needs.
 
-Reminders appear on the agreement's page, on the dashboard, and on **Pending reminders** (`/donor/agreement/reminders`), which lists every active reminder due in the next 30 days across all agreements. On the reminder date the daily `donor:reminders` task also emails each reminder once to its notify address(es).
+Reminders appear on the agreement's page, on the dashboard, and on **Pending reminders** (`/donor/agreement/reminders`), which lists every active reminder due in the next 30 days across all agreements. On the reminder date the daily `donor:reminders` task also emails each reminder once to its notify address(es). A reminder more than 30 days overdue is not emailed; it shows as Missed on the agreement page.
 
 ## 5. The agreement page
 
