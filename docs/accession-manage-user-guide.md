@@ -34,6 +34,7 @@ Single-record screens use the numeric accession ID; browse/admin screens use fix
 - **Appraisal:** `/admin/accessions/:id/appraisal` (save at `/appraisal/save`)
 - **Valuation:** `/admin/accessions/:id/valuation` (add at `/valuation/add`)
 - **Containers / rights:** `/admin/accessions/:id/containers`, `/admin/accessions/:id/rights`
+- **Offers and material not kept (4.0.0):** `/admin/accessions/offers`, report at `/admin/accessions/offers/report`
 
 From a record you can also **create a linked information object** and view the **related donor**'s primary contact.
 
@@ -56,6 +57,67 @@ To export:
 If no accessions match, nothing is exported and the page says so. If more than 60,000 accessions match, the export is refused with a request to narrow the search or filters; split the export into smaller selections, for example by repository or processing status.
 
 The file is the same CSV that base AtoM's accession export produces.
+
+## Offers and material not kept (from release 4.0.0)
+
+Not everything that is offered to the archive is taken in. A donor rings, writes or arrives with material, and the archive accepts it, accepts part of it, declines it, refers it to another repository, or the donor withdraws it. Each of those decisions is a record in its own right, and this screen keeps it, whether or not an accession ever follows.
+
+The same record keeps **appraisal-out decisions**: material inside an accession you did accept that, after appraisal, was not kept.
+
+**Where to find it:** **Manage > Accession offers**, or `/admin/accessions/offers`. Contributors, editors and administrators can view offers and the report. Only editors and administrators can record or change them.
+
+### Record an offer
+
+1. Go to **Manage > Accession offers** and press **Record an offer**.
+2. Under **Donor or offeror**, start typing. Existing donors are suggested; choose one to link the offer to that donor. Anyone else can be typed in by name.
+3. Give the **Offer date**, describe **What was offered**, and add the **Extent** and the **Dates of the material** if you know them.
+4. Leave the **Outcome** as **Pending** while the offer is being considered, and press **Save**. The offer gets a reference such as OFF-12.
+
+### Record the decision
+
+1. Open the offer and press **Edit**.
+2. Choose the **Outcome**: Accepted, Accepted in part, Declined, Referred to another repository, or Withdrawn by the donor.
+3. Fill in the **Decision-maker** (a person or a body such as the acquisitions committee; your user name is filled in to start with) and the **Decision date** (today if left empty).
+4. For **Declined** and **Referred**, choose a **Reason**. The record is not saved without one. If the reason is **Other**, explain it in the **Reason note**. For a referral, also name the repository under **Referred to**.
+5. Optionally record the **Appraisal criteria template** you used and a note of the **Appraisal criteria used**.
+6. Press **Save**.
+
+### Turn an accepted offer into an accession
+
+When an offer is **Accepted** or **Accepted in part**, its page shows **Create accession from this offer**. Press it and an accession is created with the description, extent, source of acquisition and appraisal note copied from the offer, and with the donor linked if the offer was linked to one. You are taken to the new accession's edit form to give it an accession number and finish the details.
+
+The offer and the accession stay linked: the offer page shows **Became accession** with a link, and the accession's timeline has an entry "Created from offer". From the accession's intake page (**Quick links > Offer and material not kept**) you can get back to the offer.
+
+### Record material not kept from an accession
+
+1. Open the accession's intake page (`/admin/accessions/:id/intake`) and choose **Quick links > Offer and material not kept**.
+2. Press **Record material not kept from this accession**.
+3. Describe the material, its extent and dates, and choose what happened to it: **Declined** (not kept), **Referred to another repository**, or **Withdrawn by the donor**.
+4. The same rules apply as for offers: a decision-maker always, and a reason for declined and referred material.
+
+These records get a reference such as AOUT-7.
+
+### Find offers
+
+The list at **Manage > Accession offers** can be searched by **Donor or offeror** (part of a name is enough), by a **Date from** and **Date to** range, by **Outcome** and by **Type** (offers, or material not kept). The date range finds a record if either its offer date or its decision date falls inside it. Each row shows the reason and who decided.
+
+### The outcome report
+
+Press **Outcome report** on the list, or go to `/admin/accessions/offers/report`. Choose a period and, if you want, offers only or material not kept only. The report counts records by outcome and reason; each count links to the matching records. Records are dated by their decision date, or by the offer date while still pending. Press **CSV** to download the same figures.
+
+### Retention
+
+If your site has retention schedules from its disposal authority loaded (the same schedules used for disposal of other records), the offer form shows a **Retention schedule** choice. Choose the schedule your disposal authority sets for acquisition decisions; the offer page then shows the **Disposal due** date, worked out from the decision date and the schedule's periods.
+
+### RiC-O
+
+Each offer page has a **RiC-O (JSON-LD)** link. It describes the appraisal as a RiC-O activity with its outcome, reason, decision-maker and date, and the accession it led to if there is one. It is there even when nothing was acquired.
+
+### Known limits
+
+- The disposal due date is shown on the offer page, but offers do not yet appear in the disposal workflow's lists of records due. Check offers that fall due by hand.
+- An offer can only become a new accession. Linking an offer to an accession that already exists is not offered.
+- Reasons are a fixed list.
 
 ## Administration / settings
 

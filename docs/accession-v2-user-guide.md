@@ -31,6 +31,7 @@ Accession Management V2 provides a comprehensive accession lifecycle management 
 
 - A structured intake queue with status-based workflow
 - Formal appraisal with weighted scoring criteria
+- Offers and appraisal-out decisions recorded even when nothing is acquired (from 4.0.0)
 - Heritage asset valuation tracking (GRAP 103/IPSAS 45)
 - Physical container tracking with barcode support
 - PREMIS-aligned rights management with inheritance to child records
@@ -204,6 +205,15 @@ Scores update in real-time via AJAX. The weighted average is displayed in the si
 | Reject | Recommend rejection |
 | Partial | Accept portion of accession |
 | Defer | Defer decision |
+
+### Offers before an accession, and material not kept (from release 4.0.0)
+
+An appraisal here belongs to an accession you have already created. Two related decisions are recorded elsewhere, with a reason and a decision-maker:
+
+- **Offers** that come in before any accession exists, including the ones you decline, refer to another repository, or the donor withdraws. Go to **Manage > Accession offers** (`/admin/accessions/offers`). An accepted offer can be turned into an accession with one button, and the two stay linked.
+- **Material not kept** after appraising an accepted accession. Open the accession's intake page and choose **Quick links > Offer and material not kept**, then **Record material not kept from this accession**.
+
+Declined or referred material cannot be saved without a reason. Both kinds of record appear in the outcome report at `/admin/accessions/offers/report`. See the Accession Management guide, section "Offers and material not kept", for the full steps.
 
 ---
 

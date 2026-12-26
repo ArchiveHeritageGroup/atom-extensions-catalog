@@ -33,6 +33,10 @@ When you **add** a donor, the only mandatory field is the **authorized form of n
 
 The donor dashboard is for editors and administrators.
 
+### Offers from a donor (from release 4.0.0)
+
+Offers a donor makes, including those the archive declined or referred elsewhere, are kept under **Manage > Accession offers** (`/admin/accessions/offers`). When you record an offer, start typing in **Donor or offeror** and choose the donor from the suggestions to link the offer to their record. To see everything a donor has offered, type part of their name in the **Donor or offeror** search on that page, and add a date range if you need one. See the Accession Management guide, section "Offers and material not kept".
+
 ## Administration / settings
 
 This plugin has no dedicated settings screen and creates no database tables of its own — it works directly against AtoM's existing actor/donor and contact-information tables. Behaviour such as hits-per-page and default sort follows the global AtoM settings (`app_hits_per_page`, `app_sort_browser_user`, `app_sort_browser_anonymous`). Access control is enforced through the standard administrator/editor groups.
