@@ -14,7 +14,7 @@ It works alongside the standard AtoM physical-storage screens, replacing the bro
 
 - **Physical storage browse** with inline text search across name, location and type.
 - **Sorting** by name or location, ascending or descending (`nameUp`, `nameDown`, `locationUp`, `locationDown`).
-- **Autocomplete** for picking physical objects by name.
+- **Autocomplete** for picking physical objects by name; from release 4.0.0 each suggestion shows the full label (type, name and location).
 - **Box list** view showing the descriptions linked to a physical object.
 - **Holdings report export** - a background job producing a CSV report.
 - **Strongroom space allocation** - create strongrooms, record their capacity (linear meters, shelves, boxes or cubic meters), assign physical objects, and see used vs. remaining capacity.
@@ -44,6 +44,16 @@ It works alongside the standard AtoM physical-storage screens, replacing the bro
 - **Unassign:** posted from the occupant list on the strongroom page.
 
 The strongroom list shows 25 rooms to a page.
+
+## Container picker shows the full label (from release 4.0.0)
+
+When you link a description to a container (on a description, choose **Link physical storage**, then type in the box under **Add container links (duplicate links will be ignored)**), the suggestions list now shows each container's full label: its type, its name and its location, in the form "Type: Name - Location". For example:
+
+> Box: Box 12 - Strongroom 2, shelf 4
+
+Before, the list showed the name alone, so two boxes called "Box 12" in different strongrooms looked the same. A container with no type or no location simply leaves that part out.
+
+The box label report (**Reports > Box label** on a description) is still produced by base AtoM's own report job, so it does not yet show the physical object type and location columns that AtoM 2.11 adds there.
 
 ## Storage locations
 
