@@ -19,13 +19,14 @@
 - Resource List (full inventory, paginated)
 - Change List (recent updates + tombstones, configurable horizon)
 - OAI-PMH publication filter parity (status type_id=158 / status_id=160)
-- Tombstones sourced from oai_deleted_record (shared with OAI-PMH)
+- Automatic tombstones: records that leave the public lists are detected on page 1 of the Resource List or Change List (resourcesync_listing) and reported as change="deleted" under the URL they were listed with
+- Hand-recorded tombstones from oai_deleted_record (shared with OAI-PMH; resourcesync:mark-deleted)
 - Sitemap-formatted XML with rs:md / rs:ln ResourceSync extension
 
 ## Database tables
 
-- `IF`
 - `oai_deleted_record`
+- `resourcesync_listing`
 
 See `database/install.sql` for the schema (sidecar tables only; no Qubit base-table changes).
 

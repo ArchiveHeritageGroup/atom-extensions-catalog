@@ -9,7 +9,7 @@ author: "Dr Johan Pieterse"
 | Document title | Training: Export, Sharing and Integration, Part 4 - Keeping Aggregators in Step with ResourceSync |
 | Author | Dr Johan Pieterse |
 | Owner | The Archive and Heritage Group (Pty) Ltd |
-| Version | 1.0 |
+| Version | 1.1 |
 | Status | Released |
 | Date | 26 December 2026 |
 | Prepared for | Administrators who share their catalogue with portals, aggregators and search services |
@@ -24,9 +24,9 @@ This guide goes with part 4 of the export, sharing and integration training vide
 
 | What | Notes |
 |---|---|
-| Account | None to read the lists: they are public. Changing the page size or recording a withdrawn record needs your system administrator. |
+| Account | None to read the lists: they are public. Changing the page size needs your system administrator. |
 | Plugin | ResourceSync (ahgResourceSyncPlugin), enabled. |
-| Version | Plugins v3.121.346 or later. Before v3.121.344 the discovery file `/.well-known/resourcesync` answered "not found", so aggregators could not find the other lists; before v3.121.346 the change list was not in date order. |
+| Version | Plugins v3.121.348 or later. Before v3.121.344 the discovery file `/.well-known/resourcesync` answered "not found", so aggregators could not find the other lists; before v3.121.346 the change list was not in date order; before v3.121.348 a withdrawn record only reached the change list if your system administrator recorded it. |
 | What to give the aggregator | Your site's address. It finds everything else from `/.well-known/resourcesync`. |
 
 : What you need before you start
@@ -64,7 +64,7 @@ The change list covers a window of 30 days; its `from` and `until` dates are sho
 |---|---|
 | created | The description was published and has not been edited since. |
 | updated | The description changed within the window. |
-| deleted | The description was recorded as withdrawn (see section 5). |
+| deleted | The description was withdrawn from the public lists (see section 5). |
 
 : Change types
 
@@ -72,7 +72,11 @@ An aggregator that visited last week reads only these entries, not the whole res
 
 ## 5. Withdrawn records
 
-Deleting or unpublishing a description removes it from the resource list straight away, but it does not add a "deleted" entry to the change list by itself. Your system administrator records the withdrawal on the server, and from then on the change list reports it as deleted, so aggregators remove their copy too. Tell your system administrator when you withdraw descriptions that aggregators may hold.
+Deleting or unpublishing a description removes it from the resource list straight away. The next time an aggregator reads the lists, the description appears in the change list as deleted, under the same address it was listed with, so the aggregator removes its copy too. The same happens when a description is hidden from the public for another reason, such as an embargo. You do not need to do anything else.
+
+If you publish the description again, the deleted entry goes away and the description is listed again.
+
+Descriptions withdrawn before your site had v3.121.348 are not covered. Your system administrator can still record those on the server.
 
 ## 6. Page size and window
 
@@ -87,7 +91,8 @@ Both are set by your system administrator, not on a settings screen:
 
 ## Known limits
 
-- A withdrawal only reaches the change list once your system administrator records it (section 5).
+- A withdrawal reaches the change list when an aggregator next reads the lists, and carries that time, not the moment of the change.
+- If a description's address (slug) changes, the old address is not reported as deleted.
 - "Created" is shown only for a description that has not been edited since it was published; anything edited since shows as "updated".
 - Your catalogue is the source only. It publishes lists for others to read; it does not read other sites' ResourceSync lists. To bring in records from another catalogue, use OAI-PMH harvesting (part 3).
 
@@ -97,4 +102,4 @@ Both are set by your system administrator, not on a settings screen:
 2. The resource list holds every published description, in pages.
 3. The change list shows what was created, updated or withdrawn in the last 30 days.
 4. Drafts are never listed.
-5. Withdrawals need your system administrator to record them.
+5. Withdrawals are reported automatically: unpublish or delete, and aggregators are told.
