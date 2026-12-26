@@ -22,6 +22,7 @@
 12. [Configuration](#12-configuration)
 13. [CLI Commands](#13-cli-commands)
 14. [Troubleshooting](#14-troubleshooting)
+15. [Provenance into descriptions](#15-provenance-into-descriptions)
 
 ---
 
@@ -385,6 +386,14 @@ php symfony accession:report --export-csv --repository=12345
 | Rights inheritance shows 0 | Ensure container items are linked to information objects first. |
 | Numbering not working | Check that `auto_assign_enabled` is set to `1` in configuration. |
 | Settings section not visible | Ensure ahgAccessionManagePlugin is enabled in the plugin manager. |
+
+---
+
+## 15. Provenance into descriptions
+
+From release 4.0.0, a description created from or linked to an accession is offered the accession's custodial history as its Archival history (ISAD(G) 3.2.3), and the accession's donors and acquisition method as its Immediate source of acquisition (3.2.4). An editor accepts, edits or declines each proposal on the review page, reached from the **Provenance from accessions** panel on the description. Nothing is written without that step, every decision is kept with the reviewer and time, and a later change to the accession marks the description as possibly out of date without changing it.
+
+The full steps are in the Accession Management guide, under "Carry the accession's provenance into the description".
 
 ---
 

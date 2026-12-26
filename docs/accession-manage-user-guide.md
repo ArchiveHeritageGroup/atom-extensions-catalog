@@ -35,7 +35,7 @@ Single-record screens use the numeric accession ID; browse/admin screens use fix
 - **Valuation:** `/admin/accessions/:id/valuation` (add at `/valuation/add`)
 - **Containers / rights:** `/admin/accessions/:id/containers`, `/admin/accessions/:id/rights`
 
-From a record you can also **create a linked information object** and view the **related donor**'s primary contact.
+From a record you can also **create a linked information object** and view the **related donor**'s primary contact. From release 4.0.0 the new description is then offered the accession's provenance for review (see below).
 
 ## Export CSV from the browse page (from release 4.0.0)
 
@@ -56,6 +56,46 @@ To export:
 If no accessions match, nothing is exported and the page says so. If more than 60,000 accessions match, the export is refused with a request to narrow the search or filters; split the export into smaller selections, for example by repository or processing status.
 
 The file is the same CSV that base AtoM's accession export produces.
+
+## Carry the accession's provenance into the description (from release 4.0.0)
+
+An accession already says where the material came from and who held it before. When a description is created from an accession, or linked to one, the description is offered two proposals built from the accession:
+
+| Description field (ISAD(G)) | Proposed from the accession (CAAIS) |
+|---|---|
+| 3.2.3 Archival history | 2.2 Custodial history |
+| 3.2.4 Immediate source of acquisition or transfer | 2.1 Source of material (the donors) and 1.5 Acquisition method, with the accession date and number |
+
+: Where the proposals come from
+
+Nothing is written into the description until you decide. You accept, edit or decline each proposal on its own, and every decision is kept with your name and the time.
+
+Who can do it: editors and administrators who may edit the description. Other users do not see the panel or the review page.
+
+### Review the proposals
+
+1. Open the description. A **Provenance from accessions** panel shows each field with its state: **Proposal - not yet reviewed**, **Reviewed**, or **Accession changed - may be out of date**. The panel only appears when a linked accession has something to propose.
+2. Press **Review provenance proposals**. The review page is at `/admin/accessions/provenance/<description slug>`. It lists the linked accessions and, for each field, what the description holds now and the proposal in an edit box.
+3. For each field, choose one:
+    - **Accept** to write the proposal as it stands. If you change the text in the box first, your version is written and the decision is recorded as edited.
+    - **Decline** to leave the field empty. The decline is recorded.
+4. The **Decisions** table at the foot of the page lists every decision on this description: when, which field, the decision, who made it and the text written.
+
+AtoM itself copies the accession's custodial history into Archival history when it creates a description from an accession. The review page says so when the field still holds that copy word for word. It counts as unreviewed until you decide, and declining empties the field. A field holding text you wrote yourself is never emptied by a decline.
+
+### When the accession changes later
+
+If someone edits the accession after you reviewed a field, so that the proposal would now read differently, the description is marked **Accession changed - may be out of date**. The description text is not touched. Open the review page, compare the new proposal with what the description holds, and decide again if needed.
+
+### Several accessions
+
+A description linked to more than one accession is offered all of them: one paragraph of custodial history per accession, each starting with its accession number, and one line per accession for the source of acquisition.
+
+### Known limits
+
+- Donors marked confidential in the accession's CAAIS source section are left out of the proposal. The review page says how many were left out.
+- The proposal wording ("Gift from ..., 2026-03-01. Accession 2026.001.") is in English, whatever language the description is in. Edit it before accepting if needed.
+- Linking an existing description to an accession is done with AtoM's own screens; this feature then offers the proposals on the description page.
 
 ## Administration / settings
 
