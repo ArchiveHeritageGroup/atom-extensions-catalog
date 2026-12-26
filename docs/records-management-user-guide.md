@@ -60,8 +60,42 @@ Bring business email under records control as a three-stage queue: **captured â†
 
 ---
 
+## 3. File plan classes and functions (4.0)
+
+**Where:** **Manage > File plan**, then **Classes and functions**, or directly at `/recordsManage/functionMapping`.
+
+A file plan class can point at one ISDF function, so the function, the file plan class and the retention rule sit on one tree. A class without its own function takes the function of the nearest class above it that has one. The file plan now shows each class's function in the **Function** column.
+
+### Map existing classes to functions
+
+Each class appears once, with its current function, any exact match (same name, or a function whose identifier or ISDF classification equals the class code) and the last decision made for it. For each class you can:
+
+- **Link** - choose an existing function and link the class to it (merge).
+- **Create function** - make a new ISDF function from the class: its title becomes the function's name, its code the identifier and classification, and its description is copied. The class is linked to the new function. This needs the ISDF Function Manage plugin.
+- **Keep apart** - leave the class without a function link of its own. If it had one, the link is removed.
+
+**Link all classes with exactly one matching function** links, in one step, every class that has no link, no earlier decision and exactly one exact match. Classes with several matches are left for you to choose.
+
+Nothing in a class is changed or deleted by the mapping step: only the function link. Every decision is logged with the date and the link it replaced, so the step can be reviewed and reversed.
+
+### Declare a record under a class
+
+1. Sign in as an editor or administrator and open the archival description.
+2. In the **File plan and function** panel, choose the class under **Declare under file plan class**.
+3. Click **Declare**. The panel shows the class (as its path in the file plan) and the function the record belongs to; signed-in users also see the retention rule.
+
+To move the record, choose another class and click **Declare** again; **Remove declaration** removes it. Captured emails declared as records (section 2) are counted as declared under their class too.
+
+Visitors see the panel only when the record has been declared. The function page lists the declared records, and the record's RiC-O export (from the RiC panel) states the function it documents.
+
+### Retention and disposal on the function
+
+Retention and disposal stay on the class: retention period, disposal action and disposal class. Where the Extended Rights plugin is installed, the retention schedule whose code equals the class code is shown with them. Through the class link they hang off the function, so the function page shows each class with its retention rule.
+
+---
+
 ## Permissions
-All Records Management screens require the **administrator** credential.
+All Records Management screens require the **administrator** credential, except declaring a record under a file plan class, which editors may also do.
 
 ---
 
