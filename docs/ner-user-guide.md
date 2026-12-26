@@ -14,7 +14,8 @@
 6. [Spell Checking](#spell-checking)
 7. [NER Review Dashboard](#ner-review-dashboard)
 8. [Batch Processing](#batch-processing)
-9. [Troubleshooting](#troubleshooting)
+9. [Grounded names and the place-name review list](#grounded-names-and-the-place-name-review-list-from-release-400)
+10. [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -290,6 +291,66 @@ SELECT
     (SELECT COUNT(*) FROM information_object WHERE id != 1) - 
     (SELECT COUNT(*) FROM ahg_ner_extraction) as pending;
 "
+```
+
+---
+
+## Grounded names and the place-name review list (from release 4.0.0)
+
+### Grounded names
+
+Grounded name finding reads each record's own text and asks the language model, through the AI gateway, for the people, places and organisations it names. The text used is the record's OCR text if it has any, otherwise the transcript of its digital object, otherwise its scope and content.
+
+A name is kept only when it is printed word for word in that text. The printed form is what is kept, never a tidied-up or "canonical" version the model might suggest. Kept names arrive as pending entities in **Entity review (AI)** (on the **Manage** menu), where they are reviewed like any other extracted entity. Nothing is linked or created automatically.
+
+Grounded names are found for one collection at a time, in two ways:
+
+- On the place-name review page (below), open a collection and press **Find names in this collection's text**. The work runs in the background; refresh the page after a few minutes. The button is unavailable between 18:00 and 06:00, when the GPUs are off, and the page says so if no AI gateway key is set.
+- From the command line, for the person who runs the server:
+
+```bash
+# Find names in every record under a collection (id or slug), skipping records already read this way
+php symfony ai:grounded-entities --ancestor=<slug> --skip-done
+
+# Try a few records first: show the names and write nothing
+php symfony ai:grounded-entities --ancestor=<slug> --limit=20 --dry-run
+```
+
+The command runs by day only, like the button. If it is still running at 18:00 it stops; run it again the next day with `--skip-done`. Records excluded from AI processing are left alone either way.
+
+### The place-name review list
+
+Choose **Manage > Place names to review (AI)**, or go to `/ai/places`. The page, titled **Place names to review**, is for editors and administrators.
+
+It lists the place names found in the records' text, grouped by how they are printed. Titles and ranks are ignored for grouping, and spellings that differ by a single OCR slip are merged; a group printed in more than one way shows **Printed as:** with each form. Each name is looked up in an offline GeoNames gazetteer and in the place access points already in the catalogue, and the **Gazetteer** column shows one of three results:
+
+- **In gazetteer**, with the matching place, its kind (such as town, water, hill/mountain or farm/building), its country and the source it came from.
+- **Possible misspelling**, when no exact match was found but a gazetteer spelling is 85% alike or more. The percentage is shown.
+- **Not in gazetteer**.
+
+The **Records** column gives how many records print the name, with links to the first few.
+
+To narrow the list, type a collection's slug in **Collection (slug)** and choose **Not yet decided** under **Show**, then press **Show**. **Download CSV** gives the whole list, which matters on a large collection because the page lists only the first part of it.
+
+### Deciding
+
+For each name, choose a **Decision** and press **Save**:
+
+- **Correct place name**
+- **Misspelt: correct form**, with the correct spelling typed in **Correct form** (for a possible misspelling the gazetteer's spelling is filled in for you)
+- **Not a place**
+- **Unsure**
+
+A decision covers every record that prints that spelling. Records and transcripts are never changed by this page: the decision is kept beside them for cataloguers to act on.
+
+### Loading the gazetteer
+
+Until a gazetteer is loaded, names are checked only against the place access points already in the catalogue, and the page says so. An administrator loads GeoNames country files at the foot of the page, under **Gazetteer**: choose a **GeoNames file** (`.txt` or `.zip`, from download.geonames.org/export/dump, licensed CC BY 4.0) and press **Load**. Loading the same file again adds nothing new. Nothing is fetched from the web; the file you upload is the only source.
+
+The person who runs the server can also load files from the command line:
+
+```bash
+php symfony ai:gazetteer-load <file> [<file> ...]
 ```
 
 ---
