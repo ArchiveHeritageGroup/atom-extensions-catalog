@@ -82,6 +82,7 @@ Use the inline search bar to filter terms:
 - **Direct filter**: Toggle "Only results directly related" to exclude inherited relationships
 - **Faceted search**: Filter by language, places, subjects, genres
 - **Sort options**: Date modified, Title, Reference code, Start date
+- **Names, authority and position** (places only, from release 4.0.0, when the Places plugin is on): the place's dated names, its GeoNames and Wikidata links, its position and the places it was within over time. Editors use **Edit names, authority and position** to change them. See the Places user guide.
 
 ---
 
@@ -94,6 +95,6 @@ Use the inline search bar to filter terms:
 ## Tips
 
 - **Use the treeview sidebar** to navigate between terms in the same taxonomy without returning to the listing
-- **Search by "Use for" labels** to find terms even when you know them by an alternate name
+- **Search by "Use for" labels** to find terms even when you know them by an alternate name. For places, every name added on the place's names page (former, colonial, Indigenous and so on) is a "Use for" label, so a place is found by any of its names
 - **Sort alphabetically** when looking for a specific term; sort by date modified to see recently updated terms first
 - **IO and Actor counts** reflect the total number of directly related records (not inherited through the hierarchy)
