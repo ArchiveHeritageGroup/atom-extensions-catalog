@@ -2,7 +2,6 @@
 
 ## A Guide for Administrators and Editors
 
----
 
 ## What is it?
 

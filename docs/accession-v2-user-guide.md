@@ -1,10 +1,9 @@
-# AHG Extensions for AtoM — Accession Management V2: User Manual
+# AHG Extensions for AtoM - Accession Management V2: User Manual
 
 **Version:** 2.0.0
 **Date:** February 2026
 **Author:** The Archive and Heritage Group (Pty) Ltd
 
----
 
 ## Table of Contents
 
@@ -24,7 +23,6 @@
 14. [Troubleshooting](#14-troubleshooting)
 15. [Provenance into descriptions](#15-provenance-into-descriptions)
 
----
 
 ## 1. Introduction
 
@@ -38,7 +36,6 @@ Accession Management V2 provides a comprehensive accession lifecycle management 
 - PREMIS-aligned rights management with inheritance to child records
 - Full audit trail via immutable timeline
 
----
 
 ## 2. Getting Started
 
@@ -62,7 +59,6 @@ The accession dashboard provides KPIs and recent activity:
 - **Submit/Review/Accept/Reject**: Users with Editor or Administrator credentials
 - **Configuration**: Administrator only
 
----
 
 ## 3. Intake Queue
 
@@ -98,7 +94,6 @@ The queue dashboard displays:
 
 Click the **user icon** in the actions column to assign an accession to a staff member. The assignee will appear in the queue table and timeline.
 
----
 
 ## 4. Checklists
 
@@ -127,7 +122,6 @@ A default "Standard Intake" template is provided with common items:
 - Storage location assigned
 - Accession number assigned
 
----
 
 ## 5. Attachments
 
@@ -153,7 +147,6 @@ Files are stored on the filesystem at:
 uploads/accessions/{tenant}/{accession_id}/
 ```
 
----
 
 ## 6. Timeline
 
@@ -166,7 +159,6 @@ The timeline provides a complete, immutable audit trail of every action taken on
 
 Each event records the actor, timestamp, description, and optional metadata.
 
----
 
 ## 7. Appraisal
 
@@ -181,8 +173,8 @@ Each event records the actor, timestamp, description, and optional metadata.
 
 When a template is applied, the scoring grid appears with:
 - **Criterion name**: What is being evaluated
-- **Weight**: Relative importance (0.00–1.00)
-- **Score**: 1–5 radio buttons (click to score)
+- **Weight**: Relative importance (0.00-1.00)
+- **Score**: 1-5 radio buttons (click to score)
 - **Weighted score**: Automatically calculated
 
 Scores update in real-time via AJAX. The weighted average is displayed in the sidebar.
@@ -216,7 +208,6 @@ An appraisal here belongs to an accession you have already created. Two related 
 
 Declined or referred material cannot be saved without a reason. Both kinds of record appear in the outcome report at `/admin/accessions/offers/report`. See the Accession Management guide, section "Offers and material not kept", for the full steps.
 
----
 
 ## 8. Valuation
 
@@ -247,7 +238,6 @@ The **Valuation Report** (accessible from the browse page) shows:
 - Number of valued accessions
 - Recent valuations with links to accession records
 
----
 
 ## 9. Containers
 
@@ -272,7 +262,6 @@ Expand a container to view and manage its items. Each item has:
 
 Enter a barcode in the lookup field to find its container across all accessions.
 
----
 
 ## 10. Rights Management
 
@@ -295,7 +284,6 @@ Copyright, License, Statute, Policy, Donor, Other
 
 None, Restricted, Conditional, Closed, Partial
 
----
 
 ## 11. Numbering
 
@@ -315,7 +303,6 @@ When enabled, accession numbers are automatically generated using a configurable
 
 Sequences reset annually and are tracked per-repository.
 
----
 
 ## 12. Configuration
 
@@ -333,7 +320,6 @@ Navigate to **Admin > AHG Settings > Accession Management** to configure:
 | Allow Container Barcodes | Enable barcode field on containers |
 | Rights Inheritance | Enable rights inheritance to child IOs |
 
----
 
 ## 13. CLI Commands
 
@@ -384,7 +370,6 @@ php symfony accession:report --export-csv --date-from=2024-01-01 --date-to=2025-
 php symfony accession:report --export-csv --repository=12345
 ```
 
----
 
 ## 14. Troubleshooting
 
@@ -397,7 +382,6 @@ php symfony accession:report --export-csv --repository=12345
 | Numbering not working | Check that `auto_assign_enabled` is set to `1` in configuration. |
 | Settings section not visible | Ensure ahgAccessionManagePlugin is enabled in the plugin manager. |
 
----
 
 ## 15. Provenance into descriptions
 
@@ -405,7 +389,6 @@ From release 4.0.0, a description created from or linked to an accession is offe
 
 The full steps are in the Accession Management guide, under "Carry the accession's provenance into the description".
 
----
 
 *The Archive and Heritage Group (Pty) Ltd*
 *https://theahg.co.za*

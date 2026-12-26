@@ -2,11 +2,10 @@
 
 ## A Guide for Archivists and Administrators
 
----
 
 ## What is it?
 
-The AHG Donor Manage plugin is a high-performance browse and management interface for **donor** authority records in AtoM with the AHG Extensions. It replaces the legacy donor browse with a Laravel Query Builder–backed listing and provides theme-compatible view, create, edit, and delete screens, along with a donor autocomplete service used by other parts of the system. Donor records are treated as sensitive: viewing, creating, editing, and deleting all require an authenticated user, and create/edit/delete require the administrator or editor group.
+The AHG Donor Manage plugin is a high-performance browse and management interface for **donor** authority records in AtoM with the AHG Extensions. It replaces the legacy donor browse with a Laravel Query Builder-backed listing and provides theme-compatible view, create, edit, and delete screens, along with a donor autocomplete service used by other parts of the system. Donor records are treated as sensitive: viewing, creating, editing, and deleting all require an authenticated user, and create/edit/delete require the administrator or editor group.
 
 ## Key features
 
@@ -39,11 +38,11 @@ Offers a donor makes, including those the archive declined or referred elsewhere
 
 ## Administration / settings
 
-This plugin has no dedicated settings screen and creates no database tables of its own — it works directly against AtoM's existing actor/donor and contact-information tables. Behaviour such as hits-per-page and default sort follows the global AtoM settings (`app_hits_per_page`, `app_sort_browser_user`, `app_sort_browser_anonymous`). Access control is enforced through the standard administrator/editor groups.
+This plugin has no dedicated settings screen and creates no database tables of its own - it works directly against AtoM's existing actor/donor and contact-information tables. Behaviour such as hits-per-page and default sort follows the global AtoM settings (`app_hits_per_page`, `app_sort_browser_user`, `app_sort_browser_anonymous`). Access control is enforced through the standard administrator/editor groups.
 
 ## Tips & FAQ
 
-- **Why can't an anonymous visitor see donors?** By design — all donor screens require authentication, and creating/editing/deleting requires editor or administrator membership.
+- **Why can't an anonymous visitor see donors?** By design - all donor screens require authentication, and creating/editing/deleting requires editor or administrator membership.
 - **Search not finding a donor?** Search matches the authorized form of name; check spelling and culture.
 - **Autocomplete** is intended for use in other forms (it powers type-ahead donor pickers) rather than as a page you visit directly.
 - **A deleted donor still appears in search briefly?** Deletion also removes the Elasticsearch document, but if that step fails the database delete still completes; a reindex resolves any lingering entries.

@@ -2,7 +2,6 @@
 
 ## A Guide for Archivists and Administrators
 
----
 
 ## What is it?
 
@@ -161,10 +160,10 @@ Each offer page has a **RiC-O (JSON-LD)** link. It describes the appraisal as a 
 
 ## Administration / settings
 
-- **Configuration:** `/admin/accessions/config` — saves intake settings and lists checklist and appraisal templates (editor only).
-- **Numbering:** `/admin/accessions/numbering` — per-repository numbering sequences with a default mask (e.g. `{YEAR}-{SEQ:5}`).
-- **Appraisal templates:** `/admin/accessions/appraisal-templates` — create/delete weighted-criteria templates.
-- **Valuation report:** `/admin/accessions/valuation-report` — portfolio totals plus the 50 most recent valuations.
+- **Configuration:** `/admin/accessions/config` - saves intake settings and lists checklist and appraisal templates (editor only).
+- **Numbering:** `/admin/accessions/numbering` - per-repository numbering sequences with a default mask (e.g. `{YEAR}-{SEQ:5}`).
+- **Appraisal templates:** `/admin/accessions/appraisal-templates` - create/delete weighted-criteria templates.
+- **Valuation report:** `/admin/accessions/valuation-report` - portfolio totals plus the 50 most recent valuations.
 - **CLI tasks:** `accession:intake` and `accession:report`.
 
 ## Tips & FAQ

@@ -2,13 +2,12 @@
 
 ## A Guide for Archivists
 
----
 
 ## What is it?
 
-The ISDF Function Manage plugin (`ahgFunctionManagePlugin`) provides fast browse, view, create, edit, and delete screens for **functions** described to **ISDF — the International Standard for Describing Functions**. Functions record the activities, processes, and responsibilities of the organisations (and people) that create records, providing important context alongside archival descriptions and authority records.
+The ISDF Function Manage plugin (`ahgFunctionManagePlugin`) provides fast browse, view, create, edit, and delete screens for **functions** described to **ISDF - the International Standard for Describing Functions**. Functions record the activities, processes, and responsibilities of the organisations (and people) that create records, providing important context alongside archival descriptions and authority records.
 
-The plugin replaces the legacy function screens with a Laravel Query Builder implementation for better performance, and adds no new database tables — it reads and writes the standard AtoM function tables.
+The plugin replaces the legacy function screens with a Laravel Query Builder implementation for better performance, and adds no new database tables - it reads and writes the standard AtoM function tables.
 
 ## Key features
 
@@ -21,9 +20,9 @@ The plugin replaces the legacy function screens with a Laravel Query Builder imp
 - **Create / edit** a function (`/function/add`, `/function/<slug>/edit`) using an ISDF-structured form.
 - **Delete** a function (`/function/<slug>/delete`).
 - ISDF form areas include:
-  - **Identity area** — Type, authorized form of name, parallel form(s) of name, other form(s) of name, classification.
-  - **Context area** — Dates, description, history, legislation.
-  - **Control area** — Description identifier, institution identifier, rules and/or conventions used, status, level of detail, dates of creation/revision/deletion, sources, source standard, maintenance notes.
+  - **Identity area** - Type, authorized form of name, parallel form(s) of name, other form(s) of name, classification.
+  - **Context area** - Dates, description, history, legislation.
+  - **Control area** - Description identifier, institution identifier, rules and/or conventions used, status, level of detail, dates of creation/revision/deletion, sources, source standard, maintenance notes.
 
 ## How to use it
 
@@ -74,6 +73,6 @@ Click **RiC-O export** at the foot of the function page (`/function/<slug>/ric`)
 ## Tips & FAQ
 
 - **What's a "function" for?** Functions describe the activities and mandates behind record creation. Linking descriptions and authority records to functions captures *why* records exist, which strengthens provenance and context.
-- **Parallel vs. other forms of name.** Use parallel forms for the same name in another language, and other forms for variants/abbreviations — enter one per line where the form invites it.
+- **Parallel vs. other forms of name.** Use parallel forms for the same name in another language, and other forms for variants/abbreviations - enter one per line where the form invites it.
 - **Sort default.** The default sort follows your site's browser-sort setting (typically most-recently-updated first).
 - **No dedicated settings.** This plugin has no admin settings of its own; browse behaviour follows the site-wide AtoM settings.
