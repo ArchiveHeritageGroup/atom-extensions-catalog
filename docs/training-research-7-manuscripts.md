@@ -18,7 +18,7 @@ author: "Dr Johan Pieterse"
 
 : Document control
 
-This guide goes with part 7, the last of the research portal training videos. The researcher chooses a journal to publish in and drafts her article in the manuscript workspace. She checks it against the journal's requirements, then downloads it as a Word document ready to submit. Allow about 15 minutes.
+This guide goes with part 7, the last of the research portal training videos ([watch on YouTube](https://youtu.be/0ygSP2sc5Xs)). The researcher chooses a journal to publish in and drafts her article in the manuscript workspace. She checks it against the journal's requirements, then downloads it as a Word document ready to submit. Allow about 15 minutes.
 
 ## Before you start
 

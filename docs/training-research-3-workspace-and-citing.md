@@ -18,7 +18,7 @@ author: "Dr Johan Pieterse"
 
 : Document control
 
-This guide goes with part 3 of the research portal training videos. The researcher gathers records into an evidence set and adds notes to them. Then she cites a record correctly and builds a bibliography she can take to a reference manager. Allow about 15 minutes.
+This guide goes with part 3 of the research portal training videos ([watch on YouTube](https://youtu.be/ZxTbdRG2Pgs)). The researcher gathers records into an evidence set and adds notes to them. Then she cites a record correctly and builds a bibliography she can take to a reference manager. Allow about 15 minutes.
 
 ## Before you start
 

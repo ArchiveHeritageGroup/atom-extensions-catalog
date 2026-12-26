@@ -18,7 +18,7 @@ author: "Dr Johan Pieterse"
 
 : Document control
 
-This guide goes with part 5 of the research portal training videos. A researcher asks for copies of two records. Staff then triage the request from the Requests Dashboard, keep the correspondence with it, and close it once it is fulfilled. Allow about 15 minutes.
+This guide goes with part 5 of the research portal training videos ([watch on YouTube](https://youtu.be/wbmPSIxUT1o)). A researcher asks for copies of two records. Staff then triage the request from the Requests Dashboard, keep the correspondence with it, and close it once it is fulfilled. Allow about 15 minutes.
 
 ## Before you start
 

@@ -18,7 +18,7 @@ author: "Dr Johan Pieterse"
 
 : Document control
 
-This guide goes with part 4 of the research portal training videos. The researcher sets up a research project, plans it with milestones and attaches the records she works from. She keeps a research journal along the way, then drafts a report from a template and exports it. Allow about 20 minutes.
+This guide goes with part 4 of the research portal training videos ([watch on YouTube](https://youtu.be/AQvt1lONODg)). The researcher sets up a research project, plans it with milestones and attaches the records she works from. She keeps a research journal along the way, then drafts a report from a template and exports it. Allow about 20 minutes.
 
 ## Before you start
 

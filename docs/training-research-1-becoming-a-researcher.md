@@ -18,7 +18,7 @@ author: "Dr Johan Pieterse"
 
 : Document control
 
-This guide goes with part 1 of the research portal training videos. A visitor registers as a researcher, an archivist reviews and approves the application, and the researcher signs in to the research dashboard. Everything else in the series - the reading room, the workspace, projects, reproductions - starts here. Allow about 10 minutes.
+This guide goes with part 1 of the research portal training videos ([watch on YouTube](https://youtu.be/k1KxezZSfJ0)). A visitor registers as a researcher, an archivist reviews and approves the application, and the researcher signs in to the research dashboard. Everything else in the series - the reading room, the workspace, projects, reproductions - starts here. Allow about 10 minutes.
 
 ## Before you start
 
