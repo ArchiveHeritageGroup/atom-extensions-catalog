@@ -75,6 +75,14 @@ When you are signed in, each search you make from the browse pages is added to y
 
 ---
 
+## Search box suggestions: Genre (from release 4.0.0)
+
+As you type in the search box at the top of the page, a list of suggestions opens below it, grouped by kind: descriptions, institutions, people and organisations, places, and subjects. From release 4.0.0 the list also has a **Genre** section, between places and subjects, as AtoM 2.11 has.
+
+The Genre section shows up to three genre terms whose names match what you typed. Each one links to that term's page. When more than three genres match, the section ends with **all matching genres**, which opens the genre taxonomy filtered to your words. (Upstream AtoM points this link at places by mistake; here it opens the genres.)
+
+The section uses the genre label your site has set, so it may read differently from "Genre" on your site. It appears only when at least one genre matches.
+
 ## Search Tips
 
 ### Finding What You Need
