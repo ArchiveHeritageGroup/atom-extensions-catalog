@@ -114,6 +114,36 @@ Manage AHG plugin settings organized by category:
 
 ---
 
+## Treeview sort order (from release 4.0.0)
+
+### Where the setting is
+
+Go to **Admin > Settings** and choose **Treeview** in the settings menu (or open `/ahgSettings/treeview`). The page is titled **Treeview settings**.
+
+**Sort (information object)** now sits in the **General** section of this page, because it applies to both the sidebar treeview and the full width treeview. The separate **Sidebar** section, which held only this setting, is gone. The stored value is unchanged, so nothing needs to be saved again after the upgrade.
+
+The setting has three choices:
+
+| Choice | How siblings are ordered |
+| --- | --- |
+| **Manual** | The stored order, unchanged |
+| **Title** | By title, then the stored order for equal titles |
+| **Identifier - Title** | By identifier (descriptions without one first), then title, then the stored order |
+
+: Treeview sort choices
+
+### The full width treeview follows the setting
+
+Before release 4.0.0 the full width treeview ignored this setting. It now orders the children at each level the same way as the sidebar treeview.
+
+In the full width treeview, titles are read in your interface language, falling back to the description's original language. Upper and lower case and accents do not affect the order, and numbers sort as numbers, so A-9 comes before A-10. The sort works on one page of siblings at a time, up to the **Items per page** set in the **Full width** section. Visitors still never see drafts, and hidden descriptions stay out of the tree.
+
+### The sidebar treeview compares identifiers as text
+
+The sidebar treeview is base AtoM's own and has not changed. It follows the same setting, but with **Identifier - Title** it compares identifiers as plain text, so A-10 comes before A-9 there. If identifiers carry numbers of different lengths, the two treeviews can therefore show siblings in a slightly different order.
+
+---
+
 ## Plugin Management
 
 Enable or disable plugins from a central interface:
