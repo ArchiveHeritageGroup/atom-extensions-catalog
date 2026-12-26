@@ -37,6 +37,26 @@ Single-record screens use the numeric accession ID; browse/admin screens use fix
 
 From a record you can also **create a linked information object** and view the **related donor**'s primary contact.
 
+## Export CSV from the browse page (from release 4.0.0)
+
+The accession browse page (`/accession/browse`) has an **Export CSV** button for editors and administrators. It exports every accession the browse is showing, across all pages, not just the page on screen:
+
+- the words in the search box,
+- the repository, if the browse is limited to one,
+- any facets you have selected (acquisition type, resource type, processing status, processing priority, donor or creator).
+
+With nothing searched or selected, it exports all accessions, as base AtoM does. An accession that is hidden from you, for example another tenant's on a multi-tenant site, is never included.
+
+To export:
+
+1. Browse to `/accession/browse` and search or narrow the list until it shows the accessions you want.
+2. Press **Export CSV**.
+3. A message says the export package is being built, with a link to the job management page. The file is built by a background job, and the job management page shows its progress and a download link when it is done.
+
+If no accessions match, nothing is exported and the page says so. If more than 60,000 accessions match, the export is refused with a request to narrow the search or filters; split the export into smaller selections, for example by repository or processing status.
+
+The file is the same CSV that base AtoM's accession export produces.
+
 ## Administration / settings
 
 - **Configuration:** `/admin/accessions/config` — saves intake settings and lists checklist and appraisal templates (editor only).
@@ -47,7 +67,7 @@ From a record you can also **create a linked information object** and view the *
 
 ## Tips & FAQ
 
-- **CSV export** of accessions runs as a background job; track progress and download from the Jobs page.
+- **CSV export** of accessions runs as a background job; track progress and download from the Jobs page. From release 4.0.0 the export on the browse page holds only what the browse is showing (see above).
 - **An accession won't submit?** Check its current status and that the intake checklist is complete.
 - **Barcode lookup** is available for containers via the barcode API endpoint.
 - **Rights inheritance** copies a rights record to child information objects only when you trigger the inherit action.
