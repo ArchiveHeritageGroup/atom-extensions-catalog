@@ -13,7 +13,8 @@ Connect your applications to AtoM and access your archival collections programma
 5. [Searching](#searching)
 6. [Webhooks](#webhooks)
 7. [Common Tasks](#common-tasks)
-8. [Troubleshooting](#troubleshooting)
+8. [Access rules, OpenRiC and agents](#access-rules-openric-and-agents-from-release-400)
+9. [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -179,6 +180,8 @@ Content-Type: application/json
 | `date_end` | Records until this date |
 | `level` | Level of description |
 
+From release 4.0.0 the search applies two filters only: `repository` (a repository slug) and `level` (the term id of a level of description). See [Access rules, OpenRiC and agents](#access-rules-openric-and-agents-from-release-400).
+
 ---
 
 ## Webhooks
@@ -320,6 +323,65 @@ GET /api/v2/taxonomies/42/terms
 
 ---
 
+## Access rules, OpenRiC and agents (from release 4.0.0)
+
+### The same access rules on every read
+
+From release 4.0.0 every read through the API acts as the owner of the key and applies the same rules as the catalogue's own web pages. That covers `/descriptions`, `/descriptions/{slug}` and its `/ric`, `/iiif`, `/text` and `/citation` views, `/search`, and `/authorities`.
+
+- **Drafts** are given only to staff keys, meaning keys whose owner is an administrator, editor or contributor.
+- **Restricted records** are never given to a key whose owner may not see them: security classification, donor restrictions, a full embargo, and ICIP and ODRL policies all apply. Administrators see everything.
+- **Hidden means missing.** A record the key may not see answers `404`, exactly as a record that does not exist. It is left out of search results and the search total, out of browse lists, out of a parent's list of children and its `children_count`, and out of the hierarchy (ancestors) of a record the key can see. Asking for the children of a hidden parent gives an empty list.
+- **Authority records** that are held back from the public are not served, and are not named on a description, except to staff. The authorities endpoints serve authority records only; users, donors, rights holders and repositories are no longer listed there.
+
+Search now leaves out every record the key may not see, both from the rows and from the total. If the search index still holds a record the key may no longer see, that record is dropped from the rows and taken off the total, and the answer says `"total_exact": false`. Search results carry no text snippets, highlights or facet counts, so nothing about a withheld record shows through. The search filters are `repository` (a repository slug) and `level` (the term id of a level of description), and `limit` runs from 1 to 100.
+
+### When files are withheld
+
+A link to a file (thumbnail, reference copy or master), the IIIF manifest address and the text held for a record's files are given only when all of these allow it:
+
+- **The rights in force.** There must be no Local Contexts label asking for no reuse (TK Secret/Sacred, Community Use Only, Women Restricted, Men Restricted) and no PREMIS rights grant that disallows render, disseminate or use. Where rules disagree, the strictest one wins. This applies to every key, staff keys included.
+- **Embargoes.** An embargo on the record, or on a level above it, withholds the files unless the key's owner may edit the record. A file embargo may still allow the thumbnail, as it does on the web.
+- **AtoM's own permissions** to read thumbnails, reference copies and masters.
+
+If the rights cannot be read at all, no file is given. A full read (`?full=true`) says why files were withheld in `files_withheld`, and `rights.use` gives the combined decision: `withheld`, `conditions` or `not_stated`, with the reasons in `rights.why`.
+
+### IIIF manifest address
+
+```
+GET https://your-site.com/api/v2/descriptions/company-records-fonds/iiif
+```
+
+The answer gives the number of images, the IIIF manifest address in `manifest`, the same address for IIIF Presentation version 2 in `manifest_v2`, and `withheld` and `why`. `manifest` is empty when the record has no reference image the key may view. When the files are withheld, `withheld` is `true` and `why` gives the reason. A hidden record answers `404`.
+
+### OpenRiC profile
+
+Add `?profile=openric` to a read, or send the header `Accept: application/ld+json`, and the answer comes back as RiC-O 1.1 JSON-LD in the shape of the OpenRiC mapping (openric.org), with no `success` envelope. This works on `/descriptions`, `/descriptions/{slug}`, `/search`, `/authorities` and `/authorities/{slug}`.
+
+```
+GET https://your-site.com/api/v2/descriptions/company-records-fonds?profile=openric
+```
+
+- A description becomes a `rico:RecordSet`, `rico:Record` or `rico:RecordPart`, according to its level, with its identifier, title, scope and content, history, extent, dates, creators, subjects, holder, the record it is part of, its visible parts, and its viewable files.
+- Lists become an `openricx:RecordList` or `openricx:AgentList`, with `openric:total`, `openric:limit`, `openric:skip` and `openric:items`.
+- An authority record becomes a `rico:Person`, `rico:CorporateBody` or `rico:Family`.
+
+`/descriptions/{slug}/ric` and `/authorities/{slug}/ric` are the same reads with the profile already chosen. The profile is built from the normal answer after every access rule, redaction and AI exclusion has been applied, so it can never show more than the normal answer. Without the profile, every endpoint answers as before.
+
+### A key for an assistant: the propose scope
+
+API keys now have five scopes: `read`, `propose`, `write`, `delete` and `batch`. On the **API keys** page (`/api/keys`) the new one is listed as **Propose changes for review only (for assistants)**. A key with `propose` can queue proposals for review (`POST /descriptions/{slug}/proposals`) but cannot change any record. Give an assistant's key `read` and `propose`, never `write`. As before, a key can never do more than the person it belongs to.
+
+### Call log for agents
+
+Each read made with an API key is written to a call log: the key, the endpoint, the record asked for, the number of results, the HTTP status and the time. The endpoints are recorded by name (`search`, `descriptions`, `description`, `description.full`, `description.ric`, `description.iiif`, `description.text`, `authorities`, `authority`). Search words are not stored. Reads made from a signed-in browser session are not logged here, and a failure to log never stops a read.
+
+A client can name the tool it is serving by sending an `X-Agent-Tool` header (letters, digits and `_ . : -`, up to 64 characters). The name is logged with the call; any other value is left out.
+
+The log is kept in the database table `ahg_api_call_log`. There is no screen for it yet, so an administrator reads it from the database. Existing sites create the table with `ahgAPIPlugin/database/migrations/2026_12_24_api_call_log.sql`; new installations get it automatically.
+
+---
+
 ## Troubleshooting
 
 ### Error: 401 Unauthorized
@@ -337,6 +399,8 @@ GET /api/v2/taxonomies/42/terms
 ```
 
 **Solution:** Verify the slug or endpoint URL is correct.
+
+From release 4.0.0 a record your key may not see (a draft, or a restricted or embargoed record) also answers 404, exactly as a record that does not exist.
 
 An address under `/api` that does not exist answers with status 404 and the JSON body `{"id":"not-found","message":"Endpoint not found"}`.
 
