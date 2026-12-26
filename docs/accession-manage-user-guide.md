@@ -107,7 +107,7 @@ Press **Outcome report** on the list, or go to `/admin/accessions/offers/report`
 
 ### Retention
 
-If your site has retention schedules from its disposal authority loaded (the same schedules used for disposal of other records), the offer form shows a **Retention schedule** choice. Choose the schedule your disposal authority sets for acquisition decisions; the offer page then shows the **Disposal due** date, worked out from the decision date and the schedule's periods.
+If your site has retention schedules from its disposal authority loaded (the same schedules used for disposal of other records), the offer form shows a **Retention schedule** choice. Choose the schedule your disposal authority sets for acquisition decisions; the offer page then shows the **Disposal due** date, worked out from the decision date and the schedule's periods. To see which offers fall due, open **Manage > Accession offers**, enter a date under **Disposal due by** and choose **Search**; the list shows each record's disposal due date.
 
 ### RiC-O
 
@@ -115,7 +115,7 @@ Each offer page has a **RiC-O (JSON-LD)** link. It describes the appraisal as a 
 
 ### Known limits
 
-- The disposal due date is shown on the offer page, but offers do not yet appear in the disposal workflow's lists of records due. Check offers that fall due by hand.
+- Offers that fall due are found with the **Disposal due by** filter on the offers list. They do not appear in the NARSSA disposal manifests, which cover archival descriptions only.
 - An offer can only become a new accession. Linking an offer to an accession that already exists is not offered.
 - Reasons are a fixed list.
 
