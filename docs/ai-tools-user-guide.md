@@ -30,6 +30,7 @@ AI requests go to the AHG AI gateway unless your site sets its own address. Noth
 | Suggest Descr. | LLM-powered scope_and_content from OCR/metadata |
 | Spellcheck | Spelling and grammar checking |
 | HTR | Handwriting Text Recognition for images |
+| OCR engine | Vision-model OCR with Tesseract as cross-check (from release 4.0.0) |
 
 ---
 
@@ -431,6 +432,58 @@ Extract text from handwritten documents using AI-powered recognition with zone d
 | date | Optimized for date recognition |
 | digits | Optimized for numeric content |
 | letters | Optimized for alphabetic text |
+
+---
+
+## OCR engine: vision model with Tesseract as cross-check (from release 4.0.0)
+
+### What it does
+
+Printed text in page images has always been read by Tesseract, on your own server. From release 4.0.0 an administrator can choose a second engine: a vision model that reads the page image through the AI gateway, with Tesseract kept beside it as an independent check. Tesseract stays the default, so nothing changes on a site until an administrator switches engines.
+
+In vision mode Tesseract's words are never stored as the text. They are the yardstick each part of the page is measured against.
+
+### How a page is read
+
+1. The page image is cut into strips of about 1,200 pixels, each cut made at the whitest row nearby so that no line of text is split.
+2. Each strip is read by the vision model, which is told not to correct, modernise or complete words.
+3. Each reading is compared with Tesseract's reading of the same strip. A strip fails the check when the vision reading is much shorter than Tesseract's, repeats a line, shares few words with Tesseract, or drops a line Tesseract found.
+4. A strip that fails is read again by a larger model. If that reading fails too, it is kept, but flagged for a person to check. It is never quietly accepted.
+5. Remarks the model adds that are not on the page, such as "[Top of image is cut off]", are removed. Real bracketed text that is printed on the page, such as a byline, stays.
+
+The Tesseract text is kept instead of a vision reading whenever the vision read cannot run: outside GPU hours (18:00 to 06:00), for a record excluded from AI processing (see **Keeping a record out of AI processing**), when no AI gateway key is set, or when the gateway fails.
+
+The chosen engine is used by the AI batch OCR job, by the IIIF OCR extraction of image masters, and by the `ai:ocr` command.
+
+### The OCR engine page
+
+Choose **Manage > OCR engine and flagged strips**, or go to `/ai/ocr`. Editors and administrators can open the page; only administrators can change the settings.
+
+Under **Engine**, choose:
+
+- **Tesseract (default): read on this server, no AI.**
+- **Vision model through the AI gateway, with Tesseract as cross-check.**
+
+The other fields are **Vision model**, **Larger model for a second read**, **Timeout per strip (s)** (30 to 1,800 seconds) and **Tesseract languages** (for example `eng`). Press **Save**. Below the form the page says whether the AI gateway key is set, and if it is outside GPU hours, that vision reads wait for the day.
+
+### Checking flagged strips
+
+Under **Flagged strips** the page counts the strips that are open, checked, and passed the check. Each open strip shows the record it belongs to, the strip number and its position on the page in pixels, the model that read it, and **Why:** it was flagged (for example "much shorter than Tesseract" or "drops a line Tesseract found"). The **Vision reading (stored)** and the **Tesseract reading** are shown side by side.
+
+Compare the two readings with the page image. When you are satisfied, press **Mark checked**. The strip leaves the open list; the stored text is not changed by this button.
+
+### From the command line
+
+For the person who runs the server:
+
+```bash
+# Read one or more records with the configured engine
+php symfony ai:ocr --slug=<slug>[,<slug>...]
+php symfony ai:ocr --id=<id>[,<id>...]
+
+# Print the text without storing or logging anything
+php symfony ai:ocr --slug=<slug> --dry-run
+```
 
 ---
 
