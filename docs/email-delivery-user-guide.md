@@ -19,7 +19,7 @@ bounce rates low.
   (server-to-server JSON).
 - **Smart bounce handling** - hard bounces and complaints suppress immediately;
   soft (transient) bounces only suppress once they cross a threshold, with a
-  bounce counter that increments on repeats.
+  bounce counter that increments on repeats. A soft bounce never weakens an existing block: an address blocked by hand, by a complaint or by a hard bounce stays blocked.
 - **Send-time gate** - every email the AHG plugins send through the shared
   email service is checked against the list first, while this plugin is enabled.
   A suppressed address gets no mail, and the refusal is written to the server's
