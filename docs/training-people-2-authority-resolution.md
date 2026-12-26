@@ -27,7 +27,7 @@ This guide goes with part 2 of the authorities and people training videos. Name 
 | Account | An editor. The lookup settings page is for administrators. |
 | Plugin | Authority resolution (ahgAuthorityResolutionPlugin), enabled, with the actor management and AI plugins it depends on. |
 | Names | Extracted by the AI plugin's name recognition, then promoted into the review queue. |
-| External sources | Optional. VIAF, Wikidata, GeoNames and others are off until an administrator enables them under **Lookup settings**; until then no outside service is called. |
+| External sources | Optional. VIAF, Wikidata, GeoNames and others are off until an administrator enables them under **Lookup settings**; until then no outside service is called. The same settings serve **Find a match** on a place's names page (from release 4.0.0, see the Places user guide). |
 
 : What you need before you start
 

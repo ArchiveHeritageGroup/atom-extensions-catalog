@@ -222,6 +222,7 @@ nav:
     - NER: ner-user-guide.md
     - OpenSeadragon: openseadragon-user-guide.md
     - PDF Merge: pdf-merge-user-guide.md
+    - Places: places-user-guide.md
     - Portable Export: portable-export-user-guide.md
     - Preservation: preservation-user-guide.md
     - Privacy Compliance: privacy-user-guide.md

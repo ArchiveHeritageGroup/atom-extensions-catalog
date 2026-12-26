@@ -347,6 +347,8 @@ A decision covers every record that prints that spelling. Records and transcript
 
 Until a gazetteer is loaded, names are checked only against the place access points already in the catalogue, and the page says so. An administrator loads GeoNames country files at the foot of the page, under **Gazetteer**: choose a **GeoNames file** (`.txt` or `.zip`, from download.geonames.org/export/dump, licensed CC BY 4.0) and press **Load**. Loading the same file again adds nothing new. Nothing is fetched from the web; the file you upload is the only source.
 
+From release 4.0.0, when the Places plugin is on, a loaded gazetteer also offers matches under **Find a match** on a place's names page, so an archivist can take the GeoNames link and position from it without calling GeoNames. See the Places user guide.
+
 The person who runs the server can also load files from the command line:
 
 ```bash
