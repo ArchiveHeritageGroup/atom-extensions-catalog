@@ -80,3 +80,12 @@ An authority record page always loads to the end; if the contact plugin is not e
 ## Contact, occupations and functions
 
 On an authority record, editors and administrators see three links at the bottom of the **External Identifiers** panel: **Contact** for the person's or organisation's contact details, **Occupations** and **Functions**.
+
+## Functions and mandates on the authority record (4.0)
+
+Two panels may appear on an authority record page:
+
+- **Functions performed** - the ISDF functions the agent performs, each with the dates of the link and the nature of the relationship. Links are made on the function page (see the ISDF Function Management guide).
+- **Mandates (linked)** - the mandates that authorise the agent, with dates, when the Mandates plugin is enabled.
+
+The ISAAR field **Mandates/sources of authority** keeps its text and still shows as before. Editors see each mention in that text in the **Mandates (linked)** panel with a **Make this a link** button: it opens the mandate link form with the mention filled in, so you can choose an existing mandate or create one from it, add dates and save. The link remembers the mention it came from, and that mention is no longer offered. See the Mandates guide for details.
