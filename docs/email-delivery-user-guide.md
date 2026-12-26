@@ -2,7 +2,6 @@
 
 ## A Guide for Administrators
 
----
 
 ## What is it?
 
@@ -18,11 +17,15 @@ bounce rates low.
   emailed, with the reason recorded (bounce, spam complaint, or manual block).
 - **Bounce / complaint webhook** for your email provider to POST delivery events
   (server-to-server JSON).
-- **Smart bounce handling** — hard bounces and complaints suppress immediately;
+- **Smart bounce handling** - hard bounces and complaints suppress immediately;
   soft (transient) bounces only suppress once they cross a threshold, with a
   bounce counter that increments on repeats.
-- **Send-time gate** — `isSuppressed()` / `filterDeliverable()` let the
-  application skip suppressed addresses before sending.
+- **Send-time gate** - every email the AHG plugins send through the shared
+  email service is checked against the list first, while this plugin is enabled.
+  A suppressed address gets no mail, and the refusal is written to the server's
+  PHP error log. For notices that report their failures (backup notices, for
+  example) it also appears in the error log under AHG Settings. Some older screens still send mail on their own and are not
+  checked yet.
 - **Admin suppression management** with search, reason filter, manual add and
   removal (for recovered addresses).
 
@@ -60,16 +63,16 @@ counter and suppress once the threshold is reached. It returns
 - **Secure the webhook (recommended):** set `app_email_webhook_secret` in
   `config.php`. When set, the endpoint requires a matching `X-Webhook-Secret`
   header (or `secret` parameter) on every POST.
-- The application's mail-sending code should call the suppression gate
-  (`filterDeliverable()` / `isSuppressed()`) before dispatching, so suppressed
-  addresses are skipped automatically.
+- Nothing else needs setting up for the gate: from release 3.121.345 the shared
+  email service checks the list before each send. The suppression list is at
+  `/admin/email/suppressions`. To mail an address again, remove it there.
 
 ## Tips & FAQ
 
 - **Soft vs hard bounce?** A soft bounce (e.g. mailbox full) is transient and is
   only suppressed after repeated failures; a hard bounce (no such address) or a
   spam complaint suppresses on the first event.
-- **An address recovered — how do I re-enable it?** Remove its suppression from
+- **An address recovered - how do I re-enable it?** Remove its suppression from
   the admin list, or via the remove route.
 - **Webhook returns nothing useful?** Confirm the provider sends a JSON body and,
   if you configured a secret, that the `X-Webhook-Secret` header matches.
