@@ -18,7 +18,7 @@ author: "Dr Johan Pieterse"
 
 : Document control
 
-This guide goes with part 2 of the research portal training videos. Staff set up a reading room. A researcher books a visit and requests records. Staff then confirm the booking, fetch the material and check the researcher in and out, and register a walk-in visitor. Allow about 15 minutes.
+This guide goes with part 2 of the research portal training videos ([watch on YouTube](https://youtu.be/1jz8VmOrn-U)). Staff set up a reading room. A researcher books a visit and requests records. Staff then confirm the booking, fetch the material and check the researcher in and out, and register a walk-in visitor. Allow about 15 minutes.
 
 ## Before you start
 

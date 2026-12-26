@@ -18,7 +18,7 @@ author: "Dr Johan Pieterse"
 
 : Document control
 
-This guide goes with part 6 of the research portal training videos. A researcher who holds records of her own, family letters for instance, describes them and offers them to the archive. The archive reviews the submission in two workflow steps, then an administrator publishes it as archival descriptions with the files attached. Allow about 20 minutes.
+This guide goes with part 6 of the research portal training videos ([watch on YouTube](https://youtu.be/SI7XES1j3ew)). A researcher who holds records of her own, family letters for instance, describes them and offers them to the archive. The archive reviews the submission in two workflow steps, then an administrator publishes it as archival descriptions with the files attached. Allow about 20 minutes.
 
 ## Before you start
 
