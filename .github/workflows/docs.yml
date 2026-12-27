@@ -27,6 +27,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: ArchiveHeritageGroup/atom-ahg-plugins
+          # The 1.14 catalogue documents the 4.0.0 plugins, so it is checked
+          # against the plugins' major branch; main checks against main.
+          ref: ${{ github.ref_name == 'atom-catalogue-1.14' && 'atom-plugins-4' || 'main' }}
           path: atom-ahg-plugins
 
       - name: Set up Python
