@@ -187,7 +187,7 @@
         "dependencies": [
           "ahgCorePlugin"
         ],
-        "tables": 28
+        "tables": 31
       },
       {
         "name": "ahgAPIPlugin",
@@ -203,7 +203,7 @@
           "atom": ">=2.8",
           "php": ">=8.1"
         },
-        "tables": 7
+        "tables": 8
       },
       {
         "name": "ahgAccessRequestPlugin",
@@ -256,7 +256,7 @@
         "dependencies": [
           "ahgCorePlugin"
         ],
-        "tables": 15,
+        "tables": 17,
         "locked": true
       },
       {
@@ -1305,6 +1305,25 @@
         "tables": 19
       },
       {
+        "name": "ahgMandatePlugin",
+        "title": "Mandates",
+        "description": "Mandates (legislation, regulation, policy, delegation) as linked entities: they authorise agents and govern functions, with dates, and export as RiC-O rico:Mandate.",
+        "category": "authority",
+        "type": "source",
+        "status": "source",
+        "version": "1.0.0",
+        "license": "AGPL-3.0-or-later",
+        "requires": {
+          "atom_framework": ">=1.0.0",
+          "atom": ">=2.8",
+          "php": ">=8.1"
+        },
+        "dependencies": [
+          "ahgCorePlugin"
+        ],
+        "tables": 2
+      },
+      {
         "name": "ahgMarketplacePlugin",
         "title": "Marketplace",
         "description": "Online art/gallery marketplace with multi-GLAM sector support. Fixed pricing, make-an-offer negotiations, and timed auctions. Multi-currency, seller verification, commission tracking, and payout management.",
@@ -1547,6 +1566,25 @@
         "tables": 1
       },
       {
+        "name": "ahgPlacePlugin",
+        "title": "Places",
+        "description": "Places with a dated name history (official, former, local, colonial, Indigenous), a GeoNames or Wikidata link chosen by the archivist, coordinates or a shape, dated hierarchy, and RiC-O export. Builds on the base AtoM place term; no second place store.",
+        "category": "authority",
+        "type": "source",
+        "status": "source",
+        "version": "1.0.0",
+        "license": "AGPL-3.0-or-later",
+        "requires": {
+          "atom_framework": ">=2.8.0",
+          "atom": ">=2.8",
+          "php": ">=8.1"
+        },
+        "dependencies": [
+          "ahgCorePlugin"
+        ],
+        "tables": 3
+      },
+      {
         "name": "ahgPortableExportPlugin",
         "title": "Portable Export & Import",
         "description": "Full-system portable export and import for AtoM. Export complete instances with 15 entity types, SHA-256 checksummed manifests, and self-documenting packages. Import archives into fresh instances with ID remapping, merge/replace/dry-run modes. Also supports offline HTML viewer export for CD/USB/ZIP distribution.",
@@ -1682,7 +1720,7 @@
         "dependencies": [
           "ahgCorePlugin"
         ],
-        "tables": 2
+        "tables": 4
       },
       {
         "name": "ahgRedactionPlugin",
@@ -1874,6 +1912,25 @@
           "ahgCorePlugin"
         ],
         "tables": 7
+      },
+      {
+        "name": "ahgRicLensPlugin",
+        "title": "RiC Contextual Lens",
+        "description": "Contextual lenses after the OpenRiC CDKR framework: a lens names starting points, the RiC-O relations to follow, the direction, a depth of 0 to 3, the entity types it selects and its limits. Each run reads AtoM's own relations, events, access points and arrangement under the reader's own read rights, and is kept as a result with a manifest and checksum, shown as a graph and an accessible table. Nothing a lens does writes to a description.",
+        "category": "metadata",
+        "type": "source",
+        "status": "source",
+        "version": "1.0.0",
+        "license": "AGPL-3.0-or-later",
+        "requires": {
+          "atom_framework": ">=2.19.0",
+          "atom": ">=2.8",
+          "php": ">=8.1"
+        },
+        "dependencies": [
+          "ahgCorePlugin"
+        ],
+        "tables": 4
       },
       {
         "name": "ahgRicManagePlugin",
@@ -2374,5 +2431,5 @@
     "viewer": "Viewer",
     "workflow": "Workflow"
   },
-  "updated_at": "2026-12-22"
+  "updated_at": "2026-12-27"
 }
