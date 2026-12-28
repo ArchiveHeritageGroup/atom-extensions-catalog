@@ -182,11 +182,23 @@ Every plugin carries a maturity mark. The Plugin Manager shows it as a small bad
 
 To switch on a Preview plugin, open the Plugin Manager, find its card and click **Enable**, exactly as for any other plugin.
 
+### Installing a plugin that is not installed yet
+
+On a new site most Preview plugins have never been installed, and a plugin added to your site later starts the same way. The Plugin Manager lists these plugins too, with a dark **Not installed** badge next to their maturity badge, and the **Not installed** filter button above the cards shows only them.
+
+1. Sign in as an administrator and open **Admin** > **AHG Settings** > **Plugins**.
+2. Click **Not installed** in the Status filter, or find the plugin's card.
+3. Click **Install** on the card and confirm.
+
+Install creates the plugin's database tables, loads its starting data, registers it and switches it on, in one step. If the plugin needs another plugin that is not installed either, that one is installed first. When it has finished, a message at the top of the page says the plugin is installed and enabled, and the card shows **Enabled**. If the plugin has scheduled tasks, the message says so: the system administrator sets those up on the server.
+
+If anything goes wrong, the message names the problem and the plugin is left not installed, so you can try again once the problem is fixed. Only administrators see the Install button.
+
 A few points worth knowing:
 
 - Upgrading never switches a plugin off. If a Preview plugin is already on at your site, it stays on after the upgrade, with its records and settings.
 - A Deprecated plugin keeps working through every 4.x release. Its replacement is named in the release notes; for the FTP/SFTP upload plugin it is Data Ingest (upload, ZIP file or server folder).
-- On a new site, a Preview plugin that has never been installed is not yet listed in the Plugin Manager. Ask your system administrator to install it; it then appears here, switched on.
+- On a new site, a Preview plugin that has never been installed is listed as **Not installed**. Click **Install** on its card, as described above.
 - The Preview plugins in release 4.0.0 are SharePoint, multi-tenancy, federation, GraphQL, marketplace, the public chatbot, image augmented reality, OCFL storage, research data deposit, watched-folder scanning, observability metrics, image condition detection, the contextual lens, places and mandates.
 
 ---
