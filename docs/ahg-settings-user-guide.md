@@ -168,6 +168,27 @@ Navigate to **Admin** > **AHG Settings** > **Plugins**
 - Some plugins have dependencies that prevent disabling
 - After changes, you may need to refresh the page
 
+### Plugin maturity: Stable, Preview, Deprecated (from release 4.0.0)
+
+Every plugin carries a maturity mark. The Plugin Manager shows it as a small badge in the corner of the plugin's card, and a line under the filters explains the two badges. Hover over a badge to read what it means.
+
+| Mark | Badge | What it means for your site |
+|------|-------|-----------------------------|
+| Stable | none | Ready for normal use. Most plugins are Stable. |
+| Preview | yellow **Preview** | Working, but not yet proven on a production site. A new installation leaves it switched off; an administrator may switch it on. |
+| Deprecated | red **Deprecated** | Still working, but it will be removed in a later major version, no earlier than 5.0. Plan to move to its replacement. |
+
+: Plugin maturity marks
+
+To switch on a Preview plugin, open the Plugin Manager, find its card and click **Enable**, exactly as for any other plugin.
+
+A few points worth knowing:
+
+- Upgrading never switches a plugin off. If a Preview plugin is already on at your site, it stays on after the upgrade, with its records and settings.
+- A Deprecated plugin keeps working through every 4.x release. Its replacement is named in the release notes; for the FTP/SFTP upload plugin it is Data Ingest (upload, ZIP file or server folder).
+- On a new site, a Preview plugin that has never been installed is not yet listed in the Plugin Manager. Ask your system administrator to install it; it then appears here, switched on.
+- The Preview plugins in release 4.0.0 are SharePoint, multi-tenancy, federation, GraphQL, marketplace, the public chatbot, image augmented reality, OCFL storage, research data deposit, watched-folder scanning, observability metrics, image condition detection, the contextual lens, places and mandates.
+
 ---
 
 ## Dropdown Management
