@@ -14,7 +14,7 @@ This platform lets you author alt text for the images attached to your archival 
 
 ## Where to manage it
 
-Go to **Accessibility → Image alternative text** (`/accessibility/alt-text`). You'll see a **coverage dashboard**:
+Go to **Accessibility → Image alternative text** (`/accessibility/alt-text`). The page is for administrators and editors; other accounts are refused, because the list includes draft and restricted records. You'll see a **coverage dashboard**:
 
 - **Images** - total image masters in the catalogue.
 - **With alt text / Missing** - how many already have alt text and how many still need it.

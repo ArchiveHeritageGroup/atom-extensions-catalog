@@ -47,6 +47,8 @@ The Favorites module allows you to save archival records for quick access later.
 - Remove individual items
 - Clear all favorites
 
+If a saved record is later unpublished, embargoed or otherwise closed to you, it stays in your list as **Item no longer available**, with no title or link, and is marked **Removed**. It comes back as normal if the record opens to you again.
+
 ---
 
 ## Removing from Favorites
