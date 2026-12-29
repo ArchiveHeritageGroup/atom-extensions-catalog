@@ -58,6 +58,8 @@ Use the Cart when you need to:
 - Remove individual items: click the bin button, then **Confirm**. You return to the cart.
 - Clear entire cart
 
+A record that is unpublished, embargoed or otherwise closed to you after you add it no longer shows in the cart and is left out of any request or order. It reappears if the record opens to you again. Such a record cannot be added in the first place: the cart answers "Item not found."
+
 ---
 
 ## Submitting a Request
