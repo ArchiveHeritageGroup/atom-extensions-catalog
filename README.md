@@ -7,7 +7,7 @@
 [![AtoM Version](https://img.shields.io/badge/AtoM-2.8.x--2.10.x-blue.svg)](https://www.accesstomemory.org/)
 [![PHP Version](https://img.shields.io/badge/PHP-8.3-purple.svg)](https://php.net/)
 [![License](https://img.shields.io/badge/License-GPL--3.0--or--later-green.svg)](LICENSE) [![Docs licence](https://img.shields.io/badge/Docs-CC%20BY%204.0-lightgrey.svg)](LICENSE-docs)
-[![Extensions](https://img.shields.io/badge/Extensions-79-orange.svg)](#-available-extensions)
+[![Plugins](https://img.shields.io/badge/Plugins-120-orange.svg)](#-available-extensions)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952b3.svg)](https://getbootstrap.com/)
 [![Laravel](https://img.shields.io/badge/Laravel-Query%20Builder-red.svg)](https://laravel.com/)
 
@@ -203,15 +203,13 @@
 │  ├── Base Repository/Service Classes                            │
 │  └── Helper Utilities                                           │
 ├─────────────────────────────────────────────────────────────────┤
-│  LAYER 2: atom-ahg-plugins (79 plugins)                         │
+│  LAYER 2: atom-ahg-plugins (120 plugins + generated runtime)    │
 │  ├── ahgThemeB5Plugin (Required - Locked)                       │
 │  ├── ahgSecurityClearancePlugin (Required - Locked)             │
 │  └── [34 Optional Plugins...]                                   │
 ├─────────────────────────────────────────────────────────────────┤
-│  LAYER 3: SDKs & AI Services (Optional)                         │
-│  ├── atom-ahg-python - Python SDK for AtoM API                  │
-│  ├── atom-client-js - TypeScript SDK for AtoM API               │
-│  └── Provenance AI - Entity extraction service                  │
+│  Optional: the AHG AI gateway, used by ahgAIPlugin for NER,     │
+│  summaries, translation and OCR                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -220,13 +218,11 @@
 | Repository | Purpose | Type |
 |------------|---------|------|
 | [atom-framework](https://github.com/ArchiveHeritageGroup/atom-framework) | Core Laravel foundation, CLI, services | Required |
-| [atom-ahg-plugins](https://github.com/ArchiveHeritageGroup/atom-ahg-plugins) | All 79 AHG plugins | Plugin Collection |
-| [atom-ahg-python](https://github.com/ArchiveHeritageGroup/atom-ahg-python) | Python SDK for API integration | SDK |
-| [atom-client-js](https://github.com/ArchiveHeritageGroup/atom-client-js) | TypeScript/JavaScript SDK | SDK |
+| [atom-ahg-plugins](https://github.com/ArchiveHeritageGroup/atom-ahg-plugins) | All 120 AHG plugins | Plugin Collection |
 | [atom-extensions-catalog](https://github.com/ArchiveHeritageGroup/atom-extensions-catalog) | Documentation & plugin registry | Catalog |
 
 > **Note:** This catalog repository contains documentation and the plugin registry manifest (`catalog.json`).
-> All code lives in the respective repositories above.
+> All code lives in the respective repositories above. The former SDK repositories, atom-ahg-python and atom-client-js, are archived; the Python helpers now ship inside ahgAIPlugin.
 
 ---
 
@@ -238,8 +234,8 @@ There are three different things you can install, and they are not interchangeab
 
 | You have | You want | Route |
 |----------|----------|-------|
-| An existing AtoM 2.9 or 2.10 site | Some AHG plugins on it | **Plugins onto existing AtoM**: the [Git Clone](#git-clone) steps below, or a packaged plugin from the [downloads page](https://github.com/ArchiveHeritageGroup/atom-ahg-plugins/blob/main/docs/plugins/README.md). Never the `complete` package mode, which brings its own AtoM. |
-| A new, empty server | AtoM with the AHG plugins | The APT/DEB packages below, mode `complete`. |
+| An existing AtoM 2.9 or 2.10 site | Some AHG plugins on it | **Plugins onto existing AtoM**: the [Git Clone](#git-clone-manual-install) steps below, or a packaged plugin from the [downloads page](https://github.com/ArchiveHeritageGroup/atom-ahg-plugins/blob/main/docs/plugins/README.md). Never the `complete` package mode, which brings its own AtoM. |
+| A new, empty server | AtoM with the AHG plugins | Stock AtoM 2.10.2 installed per the [official instructions](https://www.accesstomemory.org/en/docs/2.10/admin-manual/installation/ubuntu/), then the [Git Clone](#git-clone-manual-install) steps below. |
 | Either | Heratio, the separate Laravel application | Not covered here: Heratio has its own documentation. |
 
 Rules that hold on every route:
@@ -247,133 +243,11 @@ Rules that hold on every route:
 - **Base AtoM is never changed.** The installer leaves AtoM's own files as upstream ships them. Never run `bin/install --with-base-patches` and never copy anything from `atom-framework/patches/` over AtoM; see [Installation](docs/install/INSTALLATION.md#base-atom-is-never-modified).
 - **Never pipe a script from the network into a root shell.** Download it, read it, then run it.
 - Install on a staging copy first, with a backup of the database and the uploads, and know how you would roll back before you start.
-- Check the APT signing key fingerprint against the one published with the release notes before trusting the repository, and install a named version rather than "latest" so you know exactly what you put on the server.
+- Install a named release tag rather than whatever is newest, so you know exactly what you put on the server.
 
-### Quick Install (APT Repository)
+### Packaged installs (not published at present)
 
-The easiest way to install on Ubuntu 22.04+ / Debian 12+:
-
-```bash
-# Add the APT repository (one-time setup)
-curl -fsSL https://archiveheritagegroup.github.io/atom-framework/gpg.key \
-  | sudo gpg --dearmor -o /usr/share/keyrings/atom-heratio.gpg
-
-echo "deb [signed-by=/usr/share/keyrings/atom-heratio.gpg] https://archiveheritagegroup.github.io/atom-framework stable main" \
-  | sudo tee /etc/apt/sources.list.d/atom-heratio.list
-
-sudo apt update
-
-# Install AtoM Heratio (recommended)
-sudo apt install atom-heratio
-
-# Or install vanilla AtoM 2.10.1 (no Heratio)
-sudo apt install atom
-```
-
-The installer launches an **interactive TUI wizard** that configures your database, web server, SSL, Elasticsearch, and admin account automatically.
-
-### Repository setup script
-
-A setup script, `install.sh`, is published beside the repository. It adds the same key and source list as the commands above. Do not pipe it into `sudo bash`: download it, read it, and run it only once you have checked what it does.
-
-```bash
-curl -fsSLO https://archiveheritagegroup.github.io/atom-framework/install.sh
-less install.sh                  # read it first
-sudo bash install.sh
-```
-
-### Direct Download (DEB Packages)
-
-Download from [GitHub Releases](https://github.com/ArchiveHeritageGroup/atom-framework/releases) or the [download page](https://archiveheritagegroup.github.io/atom-framework/):
-
-| Package | Description | Size |
-|---------|-------------|------|
-| **[atom-heratio.deb](https://github.com/ArchiveHeritageGroup/atom-framework/releases/latest)** | AtoM 2.10 + Heratio framework + 79 plugins | ~45 MB |
-| **[atom.deb](https://github.com/ArchiveHeritageGroup/atom-framework/releases/latest)** | Vanilla AtoM 2.10.1 with guided TUI wizard | ~25 MB |
-
-Both packages include bundled tarballs for **air-gapped / offline installations** (no internet required during install).
-
-```bash
-# Download and install directly
-wget https://github.com/ArchiveHeritageGroup/atom-framework/releases/latest/download/atom-heratio_2.10.20-1_all.deb
-sudo apt install ./atom-heratio_2.10.20-1_all.deb
-```
-
-### What Happens When You Install
-
-1. **TUI Wizard** launches in your terminal (via debconf) asking:
-   - Installation mode (complete / atom-only / heratio-only)
-   - Installation path, database credentials, site title
-   - SSL configuration (none / self-signed / Let's Encrypt)
-   - Elasticsearch install (optional)
-   - Web wizard enable (for browser-based plugin configuration)
-
-2. **Automated Setup** runs after answering:
-   - Extracts bundled AtoM 2.10 tarball
-   - Installs Heratio framework + 79 plugins
-   - Configures MySQL database, Nginx, PHP-FPM, systemd worker
-   - Sets file permissions, clears caches
-   - Runs initial database migration
-
-3. **Web Wizard** starts on port 9090 (if enabled) for advanced configuration:
-   - System status dashboard
-   - Plugin selection by category
-   - GLAM sector configuration
-   - AI & automation settings
-   - Compliance module setup
-   - Digital preservation settings
-
-#### AtoM Heratio - Installation Modes
-
-| Mode | Description |
-|------|-------------|
-| **complete** | Fresh AtoM 2.10 + Heratio framework + all plugins. For an empty server only: it installs its own AtoM, so never choose it on a server that already runs AtoM |
-| **atom-only** | Vanilla AtoM 2.10 only (no Heratio) |
-| **heratio-only** | Overlay the framework and plugins onto an existing AtoM >= 2.8, leaving AtoM's own files unchanged |
-
-#### AtoM Heratio - CLI Management Tool
-
-After install, use the `atom-heratio` command:
-
-```bash
-atom-heratio status              # Show status + service health
-atom-heratio plugins             # List available plugins
-atom-heratio enable <plugin>     # Enable a plugin
-atom-heratio disable <plugin>    # Disable a plugin
-atom-heratio wizard start        # Launch web configuration wizard
-atom-heratio wizard stop         # Stop web wizard
-atom-heratio reconfigure         # Re-run TUI wizard
-atom-heratio version             # Show version info
-atom-heratio upgrade             # Pull latest updates
-```
-
-#### Reconfigure / Upgrade
-
-```bash
-# Re-run the TUI wizard to change settings
-sudo dpkg-reconfigure atom-heratio
-
-# Upgrade to latest version (if using APT repository)
-sudo apt update && sudo apt upgrade atom-heratio
-```
-
-#### Building Packages from Source
-
-```bash
-cd atom-framework/packaging
-
-# Build AtoM Heratio package
-bash build.sh                    # With bundled AtoM tarball (~45 MB)
-bash build.sh --no-tarball       # Without tarball (~21 MB)
-
-# Build vanilla AtoM package
-cd atom-vanilla
-bash build.sh                    # => dist/atom_2.10.1-1_all.deb (~25 MB)
-
-# Publish to all channels (GitHub Releases + APT repo + download page)
-cd ..
-bash publish-all.sh
-```
+Earlier versions of this page described an APT repository, a setup script and `.deb` downloads. None of them is published at present: the repository address returns 404 and current framework releases carry no packages. Use the Git Clone route below. The packaging sources remain in [`atom-framework/packaging`](https://github.com/ArchiveHeritageGroup/atom-framework/tree/main/packaging) for anyone who builds their own.
 
 ---
 
@@ -389,10 +263,10 @@ For development or custom deployments:
 
 | Component | Minimum | Recommended | Purpose |
 |-----------|---------|-------------|---------|
-| **AtoM** | 2.8.0 | 2.10.x | Base archival software |
+| **AtoM** | 2.9 | 2.10.2 | Base archival software (2.8 is not supported: it runs on PHP 7.4) |
 | **PHP** | 8.1 | 8.3 | Runtime (with extensions: mysql, xml, mbstring, curl, gd, zip, intl, xsl, opcache, apcu) |
 | **MySQL** | 8.0 | 8.0+ | Database |
-| **Elasticsearch** | 5.x | 6.x / 8.x | Search engine (or OpenSearch) |
+| **Elasticsearch** | 6.8 | 7.10 | Search engine (ES 8.x is not supported by AtoM 2.10) |
 | **Nginx** | 1.18+ | latest | Web server |
 | **Gearman** | 1.1+ | latest | Job server for background tasks |
 | **Composer** | 2.x | latest | PHP dependency manager |
@@ -591,29 +465,10 @@ php bin/atom extension:discover          # List available
 php bin/atom extension:enable <name>     # Enable
 php bin/atom extension:disable <name>    # Disable
 
-# Framework Management
+# Framework
 php bin/atom framework:version           # Version
-php bin/atom update                      # Update
-php bin/atom migrate run                 # Migrations
-
-# Maintenance
-php bin/atom backup:create               # Backup
-php bin/atom cc                          # Clear cache
-php bin/atom help                        # Help
+php bin/atom list                        # Every command
 ```
-
----
-
-## 🤖 Provenance AI
-
-AI-powered entity extraction for archivists:
-
-- **People** - Names, roles, relationships
-- **Places** - Locations, coordinates
-- **Organizations** - Companies, institutions
-- **Dates** - Events, periods
-
-[Learn more →](https://theahg.co.za/provenance-ai)
 
 ---
 
@@ -666,4 +521,4 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 Add a wish to the public wish list: open a new issue in this repository and choose **Feature wish**. The form asks who needs it, the problem, what would solve it, the sector and how much it matters. Wishes carry the `wishlist` label, and the open ones make up the list: https://github.com/ArchiveHeritageGroup/atom-extensions-catalog/issues?q=is%3Aopen+label%3Awishlist
 
-Wishes are reviewed each month. One taken into the roadmap is built for the next major release, not the current stable line. For something that is broken, open a normal issue instead. Do not post security weaknesses here.
+Wishes are reviewed each month. One taken into the [roadmap](docs/reference/ROADMAP.md) is built for the next major release, not the current stable line. For something that is broken, open a normal issue instead. Do not post security weaknesses here.

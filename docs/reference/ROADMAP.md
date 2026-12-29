@@ -2,7 +2,7 @@
 
 **The Archive and Heritage Group (Pty) Ltd**
 **Owner:** Dr Johan Pieterse
-**atom-framework:** v2.19.10 (14 October 2026) | **atom-ahg-plugins:** v3.121.12 (15 October 2026) | **Plugins:** 121, plus the generated runtime | **Updated:** 15 October 2026
+**atom-framework:** v2.19.88 (28 December 2026) | **atom-ahg-plugins:** v3.121.360 (28 December 2026) | **Plugins:** 120, plus the generated runtime | **Updated:** 29 December 2026
 
 The AHG extensions add preservation, provenance, Records in Contexts, AI-assisted description and discovery, museum, library and DAM workflows, rights, privacy and governance to [Access to Memory (AtoM)](https://www.accesstomemory.org/) 2.10. There are two parts. `atom-framework` supplies the shared services, the `bin/atom` command line and the generated `ahgRuntimePlugin`; `atom-ahg-plugins` holds the plugins themselves. Base AtoM is not modified. Every capability is a plugin an institution can install or leave out.
 
@@ -12,17 +12,38 @@ This roadmap covers those two repositories only. Heratio, the Laravel platform t
 
 | Item | Value |
 |------|-------|
-| atom-framework | v2.19.8, released 12 October 2026 |
-| atom-ahg-plugins | v3.121.1, released 13 October 2026 |
-| Plugins in the repository | 121 (`ahg*Plugin` directories with an `extension.json`) |
-| Runtime | `ahgRuntimePlugin`, generated from atom-framework since v2.14.0 (4 August 2026) |
+| atom-framework | v2.19.88, released 28 December 2026 (stable line 2.19.x) |
+| atom-ahg-plugins | v3.121.360, released 28 December 2026 (stable line 3.121.x) |
+| Catalogue | v1.13.139, released 27 December 2026 |
+| Plugins in the repository | 120 (`ahg*Plugin` directories with an `extension.json`), plus the generated `ahgRuntimePlugin`; ahgTiffPdfMergePlugin was retired in v3.121.264 |
 | Reference instance | PSIS (psis.theahg.co.za): 114 AHG plugins enabled; `ahgMultiTenantPlugin` installed but switched off |
-| Supported AtoM | 2.8 to 2.10, PHP 8.1 or later |
-| Licence | AGPL-3.0 |
+| Supported AtoM | 2.9 and 2.10 (tested on stock 2.10.2), PHP 8.1 or later |
+| Licence | AGPL-3.0-or-later |
 
-Plugin maturity is uneven, and the catalogue says so. A handful ship as packaged bundles with screenshots and install notes; IIIF, Seadragon, Mirador, Preservation, Provenance, Backup, Favourites and Feedback are among them. Several newer plugins still carry a 0.x version number: GIS, SharePoint, RDM, Records management, Archaeology, AI compliance, Authority resolution, Version control, C2PA, NARSSA and Time-limited share links. Treat those as early releases.
+## The live plan: stable line and the March 2027 release
 
-## Shipped since February 2026
+Since 23 December 2026 each repository has two lines. `main` is the stable line (plugins 3.121.x, framework 2.19.x, catalogue 1.13.x): it takes defect, security, hardening and conformance fixes only, and existing sites keep pulling it. New work is built on `atom-plugins-4`, `atom-framework-3` and `atom-catalogue-1.14`, released together as **plugins 4.0.0, framework 3.0.0 and catalogue 1.14.0 at the end of March 2027**. Every fix made on `main` is merged forward into those branches. No shipped feature is taken out of the stable line: features are marked Stable, Preview (off by default for new installs) or Deprecated (removed no earlier than 5.0).
+
+The plan of record, with progress, is [roadmap-next.md](https://github.com/ArchiveHeritageGroup/atom-ahg-plugins/blob/atom-plugins-4/docs/roadmap-next.md) in the plugins repository. Every issue planned for 4.0.0 carries the `4.0.0` label in [atom-ahg-plugins](https://github.com/ArchiveHeritageGroup/atom-ahg-plugins/issues?q=label%3A4.0.0) and [atom-extensions-catalog](https://github.com/ArchiveHeritageGroup/atom-extensions-catalog/issues?q=label%3A4.0.0). The rest of this page is the history up to then.
+
+## Shipped since October 2026
+
+| Capability | Issue | Release | Closed |
+|-----------|-------|---------|--------|
+| Inter-institution loans and the federation join workflow | plugins #151 | plugins v3.121.145 | 5 Nov 2026 |
+| Compliance autopilot: DPIA, records of processing, retention drafts | plugins #153 | plugins v3.121.146 | 5 Nov 2026 |
+| Knowledge graph joins, C2PA and inference provenance, storytelling | plugins #150, #152, #155 | plugins v3.121.238 | 24 Nov 2026 |
+| AI marked on public pages, AI opt-out per record or collection, batch AI through review | catalogue #333, #334, #336 | plugins v3.121.304 to v3.121.305 | 18 Dec 2026 |
+| PDF and PDF/A text layer rebuilt from a corrected transcript | plugins #195 | plugins v3.121.311 | 18 Dec 2026 |
+| Deleted digital objects go to a trash area with restore and a 30-day purge | plugins #233 | plugins v3.121.311 | 18 Dec 2026 |
+| CSV import and export of physical storage locations | plugins #237 | plugins v3.121.318 | 21 Dec 2026 |
+| RiC Explorer living graph | plugins #238 | plugins v3.121.319 | 21 Dec 2026 |
+| Versioned, DOI-registered access copy of a collection | catalogue #322 | plugins v3.121.324 | 22 Dec 2026 |
+| One switch and one code path for metadata extraction on upload | catalogue #324 | plugins v3.121.324 | 22 Dec 2026 |
+| AI calls only through the AHG gateway, energy estimate per call, citable result links | catalogue #242, #335, #321 | plugins v3.121.325 | 22 Dec 2026 |
+| WCAG 2.1 AA audit findings F-02 to F-30 | plugins #213 | several releases, October to December 2026 | 24 Dec 2026 |
+
+## Shipped from February to October 2026
 
 The previous roadmap was written against plugins v3.9.30 (27 February 2026). Since then the plugins repository has moved through roughly 1,300 commits to v3.121.1, and the framework from v2.10.24 to v2.19.8. The larger pieces, roughly in the order they landed:
 
@@ -87,9 +108,9 @@ None of the February "In Progress" or "Planned" rows carried a date that held, a
 | Platform evolution: Symfony 1.4 to Laravel | Moved to Heratio | AtoM 2.10 keeps Symfony 1.4 and its nested sets. The migration became Heratio, a separate product |
 | Collaboration tools | Partly shipped | W3C annotations (ahgAnnotationsPlugin, v3.60.0); real-time collaboration in the research portal (v3.33.0). Discussion threads on records have not been built |
 
-## Open work
+## Open work (as at 15 October 2026)
 
-What follows is open, with no committed dates. Items move into a release when they are built and tested on PSIS, not before.
+This section is kept as it was written. Where an item has moved since, the [live plan](#the-live-plan-stable-line-and-the-march-2027-release) says so: SAML and OIDC (#200) are built and wait for a live test against a real identity provider; the WCAG audit findings (#201, #213) are closed and a screen-reader pass by a person (#249) is open; the mobile app is in the March 2027 release as an offline web app (catalogue #307) and a native app on the same API (catalogue #308).
 
 **Finishing current work.** SAML sign-on needs its PHP library added to atom-framework before it can be switched on (#200). The WCAG 2.1 AA audit has fixed its first blocker, on the physical storage pages, and the remaining findings are still to be worked through (#201). Multi-tenancy needs its isolation check on a test instance before any production tenant is enabled.
 
@@ -99,18 +120,18 @@ What follows is open, with no committed dates. Items move into a release when th
 
 **Platform hardening.** Issue #198 (public portal, multi-tenancy and hardening) is closed, and much of it shipped: upload validation, unserialize and path hardening, batch edit with preview and audit, tenant branding and tenant isolation for descriptions. What it asked for and has not been built: isolation of uploads, search indices and caches per tenant; an explainable ranking panel; rollback of bulk edits; an outbound-HTTP (SSRF) policy; and automated tests for cross-tenant leakage.
 
-**Deferred ports from Heratio.** These were deferred on 8 October 2026 and stay on the list:
+**Ports from Heratio.** Deferred on 8 October 2026; where each stands on 29 December 2026:
 
-| Issue | Work |
-|-------|------|
-| #194 | Vision-model OCR as an optional engine, with Tesseract kept as a cross-check |
-| #195 | Rebuilding a PDF or PDF/A text layer from a corrected transcript |
-| #196 | Collection cross-referencing: same-story links, name grounding, duplicate checks |
-| #150 | Knowledge graph: CIDOC-CRM and knowledge-base joins |
-| #151 | Federation: loans between institutions |
-| #152 | C2PA: content credentials are now signed on upload (v3.120.0); what remains is open on the issue |
-| #153 | Compliance drafting: DPIA, records of processing, retention |
-| #155 | Storytelling: trails, posts, school packs |
+| Issue | Work | Status |
+|-------|------|--------|
+| #194 | Vision-model OCR as an optional engine, with Tesseract kept as a cross-check | Built for 4.0.0; gateway test passed 29 Dec 2026 |
+| #195 | Rebuilding a PDF or PDF/A text layer from a corrected transcript | Released in v3.121.311 |
+| #196 | Collection cross-referencing: same-story links, name grounding, duplicate checks | Steps 1 to 3 released in v3.121.144; the rest built for 4.0.0 |
+| #150 | Knowledge graph: CIDOC-CRM and knowledge-base joins | Released in v3.121.238 |
+| #151 | Federation: loans between institutions | Released in v3.121.145 |
+| #152 | C2PA and inference provenance | Released in v3.121.238 |
+| #153 | Compliance drafting: DPIA, records of processing, retention | Released in v3.121.146 |
+| #155 | Storytelling: trails, posts, school packs | Released in v3.121.238 |
 
 ## Parked
 
@@ -128,4 +149,4 @@ Two long-standing community requests can only be met by changing AtoM itself: re
 Feedback and feature requests are welcome. Open an issue on [atom-ahg-plugins](https://github.com/ArchiveHeritageGroup/atom-ahg-plugins/issues) or [atom-extensions-catalog](https://github.com/ArchiveHeritageGroup/atom-extensions-catalog/issues).
 
 **Contact:** Dr Johan Pieterse, [The Archive and Heritage Group](https://theahg.co.za)
-**Licence:** AGPL-3.0
+**Licence:** AGPL-3.0-or-later
