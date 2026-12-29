@@ -41,6 +41,8 @@ Each fetch records how many rows were read and any parse/validation problems.
 
 Every fetch writes an entry you can review here: when it ran, how many rows the feed contained, and any errors (unreachable URL, malformed TSV, missing required columns). Use it to confirm a harvest succeeded and to diagnose a feed a vendor has changed or broken.
 
+Each entry also counts the titles **added** and **removed** since the previous fetch from that vendor. Titles are matched on title, print identifier and online identifier, ignoring case. The first fetch after installing or updating counts every title as added. A fetch that returns no titles at all is reported as removing them, but the comparison list is kept, so one broken feed does not make every title look new the next time.
+
 ## Scheduling
 
 Harvesting is currently **manual** — open a vendor and click **Fetch now** to pull the latest feed. The **Active** flag marks vendors you want kept up to date; automatic, scheduled harvesting of all active vendors is not yet enabled, so re-fetch feeds by hand (or after a vendor notifies you of a holdings change) until scheduled harvesting ships.
