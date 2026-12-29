@@ -300,10 +300,10 @@ Grounded names are found for one collection at a time, in two ways:
 
 ```bash
 # Find names in every record under a collection (id or slug), skipping records already read this way
-php symfony ai:grounded-entities --ancestor=<slug> --skip-done
+php bin/atom ai:grounded-entities --ancestor=<slug> --skip-done
 
 # Try a few records first: show the names and write nothing
-php symfony ai:grounded-entities --ancestor=<slug> --limit=20 --dry-run
+php bin/atom ai:grounded-entities --ancestor=<slug> --limit=20 --dry-run
 ```
 
 The command runs by day only, like the button. If it is still running at 18:00 it stops; run it again the next day with `--skip-done`. Records excluded from AI processing are left alone either way.
@@ -342,8 +342,10 @@ From release 4.0.0, when the Places plugin is on, a loaded gazetteer also offers
 The person who runs the server can also load files from the command line:
 
 ```bash
-php symfony ai:gazetteer-load <file> [<file> ...]
+php bin/atom ai:gazetteer-load <file> [<file> ...]
 ```
+
+The same commands also run as `php symfony ai:...` on sites whose `php symfony` lists plugin tasks; `php bin/atom` works on every site, including those on stock AtoM.
 
 
 ## Troubleshooting

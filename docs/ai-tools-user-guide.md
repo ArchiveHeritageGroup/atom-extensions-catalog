@@ -478,12 +478,14 @@ For the person who runs the server:
 
 ```bash
 # Read one or more records with the configured engine
-php symfony ai:ocr --slug=<slug>[,<slug>...]
-php symfony ai:ocr --id=<id>[,<id>...]
+php bin/atom ai:ocr --slug=<slug>[,<slug>...]
+php bin/atom ai:ocr --id=<id>[,<id>...]
 
 # Print the text without storing or logging anything
-php symfony ai:ocr --slug=<slug> --dry-run
+php bin/atom ai:ocr --slug=<slug> --dry-run
 ```
+
+The same commands also run as `php symfony ai:...` on sites whose `php symfony` lists plugin tasks; `php bin/atom` works on every site, including those on stock AtoM.
 
 ---
 
