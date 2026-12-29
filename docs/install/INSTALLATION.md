@@ -2,7 +2,7 @@
 
 <div align="center">
 
-**Framework v2.18.x** | **Last Updated: 2026-09-02** | **AtoM 2.8.x - 2.10.2**
+**Framework v2.19.x** | **Last Updated: 2026-12-29** | **AtoM 2.9 - 2.10.2**
 
 </div>
 
@@ -14,7 +14,7 @@
 
 | Component | Minimum | Recommended | Purpose |
 |-----------|---------|-------------|---------|
-| **AtoM** | 2.8.0 | 2.10.x | Base archival software |
+| **AtoM** | 2.9 | 2.10.2 | Base archival software (2.8 is not supported: it runs on PHP 7.4) |
 | **PHP** | 8.1 | 8.3 | Runtime (with extensions: mysql, xml, mbstring, curl, gd, zip, intl, xsl, opcache, apcu) |
 | **MySQL** | 8.0 | 8.0+ | Database |
 | **Elasticsearch** | 5.x | 6.x / 8.x | Search engine (or OpenSearch) |
