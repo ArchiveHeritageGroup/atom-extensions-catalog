@@ -1283,7 +1283,7 @@
         "dependencies": [
           "ahgCorePlugin"
         ],
-        "tables": 40
+        "tables": 41
       },
       {
         "name": "ahgLoanPlugin",
@@ -2431,5 +2431,5 @@
     "viewer": "Viewer",
     "workflow": "Workflow"
   },
-  "updated_at": "2026-12-27"
+  "updated_at": "2026-12-29"
 }
