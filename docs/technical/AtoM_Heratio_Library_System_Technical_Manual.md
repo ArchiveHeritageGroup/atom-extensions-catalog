@@ -718,9 +718,7 @@ All routes are registered in `ahgLibraryPluginConfiguration::addRoutes()` using 
 | Route Name | URL Pattern | Module/Action |
 |---|---|---|
 | `isbn_lookup` | `/isbn/lookup` | isbn/lookup |
-| `isbn_test` | `/isbn/test` | isbn/test |
 | `isbn_api_test` | `/isbn/apiTest` | isbn/apiTest |
-| `isbn_stats` | `/admin/isbn/stats` | isbn/stats |
 
 ### OPAC Routes
 

@@ -455,9 +455,7 @@ class LibraryRepository
 | Route Name | URL Pattern | Controller/Action | Description |
 |------------|-------------|-------------------|-------------|
 | isbn_lookup | /isbn/lookup | isbn/lookup | ISBN lookup page |
-| isbn_test | /isbn/test | isbn/test | Test ISBN lookup |
 | isbn_api_test | /isbn/apiTest | isbn/apiTest | API test endpoint |
-| isbn_stats | /admin/isbn/stats | isbn/stats | Lookup statistics |
 
 ### Library Reports Routes
 

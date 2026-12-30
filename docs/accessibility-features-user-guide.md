@@ -58,9 +58,9 @@ Every field on the description, accession and physical storage forms has a label
 
 ### The accessibility statement
 
-The public statement is a static page with the slug `accessibility`; the footer links to it from every page.
+The public statement is a static page with the slug `accessibility-statement` (or `accessibility` on older sites); the footer links to it from every page once it exists.
 
-1. Go to **Admin > Static pages** and open **Accessibility** (create it with that title and slug if it does not exist).
+1. Go to **Admin > Static pages** and open the statement. If there is none, add a page titled **Accessibility statement**, which gives it the slug `accessibility-statement`. A page titled only "Accessibility" gets the slug `accessibility-2` on sites with the accessibility tools on, because `accessibility` is the address of those tools, and the footer will not find it.
 2. Start the content with second-level headings. The page title already supplies the main heading, so a heading at the top of the content gives the page two.
 3. Say what was checked and when, what is not yet right, and how to report a problem, with a reply time you can keep.
 4. Review it after each check, and at least once a year.
