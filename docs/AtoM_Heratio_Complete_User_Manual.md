@@ -588,8 +588,8 @@ Centralized settings management with 21 sections and 200+ configurable options.
 | Link Color | Color | #1a5f2a | Hyperlink color |
 | Sidebar Background | Color | #f8f9fa | Sidebar background |
 | Sidebar Text | Color | #333333 | Sidebar text color |
-| Footer Text | Text | (empty) | Custom footer text |
-| Show Branding | Toggle | On | Display AHG branding |
+| Footer Text | Text | (empty) | Text shown in the site footer on every page |
+| Show Branding | Toggle | On | When off, the footer text is not shown |
 | Custom CSS | Textarea | (empty) | Custom CSS styles |
 
 #### Collections Procedures — Collections Management

@@ -53,8 +53,8 @@ Controls the visual appearance of the site.
 | Link Color | Color picker | #1a5f2a | Color for all hyperlinks. |
 | Sidebar Background | Color picker | #f8f9fa | Background color for the left sidebar on two-column pages. |
 | Sidebar Text | Color picker | #333333 | Text color in the sidebar. |
-| Footer Text | Text | (empty) | Custom text displayed in the site footer. Leave blank to hide footer. |
-| Show Branding | Toggle | On | Display "Powered by AHG Extensions for AtoM" branding in footer. |
+| Footer Text | Text | (empty) | Text shown in the site footer on every page, above the Accessibility link (the link appears once an accessibility statement page exists). Leave blank for no text. |
+| Show Branding | Toggle | On | When off, the footer text is not shown. |
 | Custom CSS | Textarea | (empty) | Additional CSS rules injected after the theme stylesheet. Use for institution-specific styling without modifying theme files. |
 
 **Tips:**
