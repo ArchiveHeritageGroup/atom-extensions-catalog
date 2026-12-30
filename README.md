@@ -425,6 +425,14 @@ php bin/atom extension:discover
 | **ahgReportBuilderPlugin** | Custom report generation |
 | **ahgLoanPlugin** | Object loan management |
 
+### Community Plugins
+
+Plugins by other AtoM community members, tested next to the AHG Extensions. They stay their authors' work and install from the authors' repositories. Results and install notes: [docs/community-plugins.md](docs/community-plugins.md).
+
+| Plugin | Description |
+|--------|-------------|
+| **[metaIsadSyncPlugin](https://github.com/tatycs/atom-plugins)** (Tatiana Canelhas) | Fills in ISAD(G) fields from an Archivematica AIP after a DIP upload |
+
 ---
 
 ## 🌍 Compliance Support
@@ -479,6 +487,7 @@ php bin/atom list                        # Every command
 | **[INSTALLATION.md](INSTALLATION.md)** | Complete installation guide (7 methods) |
 | **[catalog.json](catalog.json)** | Plugin registry manifest (machine-readable) |
 | [docs/](docs/) | User guides for each plugin |
+| [docs/community-plugins.md](docs/community-plugins.md) | Community plugins tested next to the AHG Extensions |
 | [docs/technical/](docs/technical/) | Technical documentation |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
 
