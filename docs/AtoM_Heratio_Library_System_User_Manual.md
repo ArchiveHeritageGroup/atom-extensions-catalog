@@ -267,7 +267,7 @@ Click any result to view the full item detail page (`/opac/view/:id`), which sho
 
 ### 5.4 Patron Account
 
-Authenticated patrons can view their account at `/opac/account`, which displays:
+Signed-in patrons can view their account at `/opac/account`. The page shows the patron record linked to the user's site account (the **User account** field on the patron form, see 7.2); a user with no linked patron record sees a note to contact library staff. The account page displays:
 
 - Current checkouts with due dates
 - Hold requests and their queue position
@@ -387,6 +387,7 @@ Navigate to `/patron` to see the patron list. The list displays patron name, car
 | Card number | Auto | Unique barcode/card number (auto-generated if blank) |
 | Patron type | Yes | See patron types below |
 | Email | No | Contact email |
+| User account | No | Username or email of the site account the patron signs in with. Linking it lets the patron see their own loans, holds and fines under My library account. One account can be linked to one patron only. |
 | Phone | No | Contact phone number |
 | Address | No | Physical address |
 | Institution | No | Affiliated institution |
