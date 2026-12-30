@@ -346,6 +346,30 @@ INSERT IGNORE INTO ahg_settings
 
 ---
 
+## Translations
+
+The theme ships interface translations for Afrikaans and eight more South African languages in `i18n/<culture>/messages.xml`:
+
+| Culture | Language | Translated strings |
+|---------|----------|--------------------|
+| af | Afrikaans | 1,147 |
+| zu | isiZulu | 56 |
+| xh | isiXhosa | 45 |
+| st | Sesotho | 34 |
+| nso | Sepedi | 29 |
+| nr | isiNdebele | 0 (catalogue in place) |
+| ss | siSwati | 0 (catalogue in place) |
+| ts | Xitsonga | 0 (catalogue in place) |
+| ve | Tshivenda | 0 (catalogue in place) |
+
+: Translations shipped by the theme
+
+Each catalogue holds only strings that have a translation. They were moved out of base AtoM's `apps/qubit/i18n`, so a site keeps them on an unchanged AtoM base.
+
+Symfony normally reads the application's catalogues before any plugin's, and the first catalogue that lists a string wins even when its translation is empty. Stock AtoM's Afrikaans file lists every string with an empty translation, so a plugin catalogue would never show. The theme therefore puts its own `i18n` folder first. `ahgThemeB5PluginConfiguration` connects to `context.load_factories` and, from there, to `controller.change_action`, so it runs after sfI18N rebuilds its message source for each action. The reordered source has its own cache folder (`ahg-i18n` under the template cache), because the merged catalogue is cached under a key that ignores folder order.
+
+To add or correct a translation, edit the theme's catalogue for that culture and clear the cache.
+
 ## Third-Party Libraries
 
 | Library | Version | Purpose |
