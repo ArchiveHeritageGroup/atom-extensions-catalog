@@ -81,7 +81,7 @@ This document defines the trust boundaries, authentication model, secret managem
 ## 7. Outbound HTTP / SSRF Protection
 
 - **HttpClientService** (atom-framework): safe HTTP client with SSRF protection
-- Private IP blocking: `FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE`
+- Outbound policy (framework 3.0.0, #294): one allow list of outside hosts (monitor or enforce mode), internal addresses (RFC 1918, loopback, link-local, CGNAT, multicast, IPv6 ULA and link-local) refused by default, every call logged to `outbound_http_log`; `php bin/atom outbound:policy`
 - Cloud metadata blocking: `169.254.169.254`, `metadata.google.internal`
 - DNS pre-resolution: prevents DNS rebinding attacks
 - Redirect IP re-validation: SSRF checks re-applied on every redirect
