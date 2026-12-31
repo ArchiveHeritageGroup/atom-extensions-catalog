@@ -177,7 +177,7 @@
         "category": "ai",
         "type": "source",
         "status": "source",
-        "version": "2.3.0",
+        "version": "2.4.0",
         "license": "AGPL-3.0-or-later",
         "requires": {
           "atom_framework": ">=1.0.0",
@@ -519,7 +519,7 @@
         "category": "ai",
         "type": "source",
         "status": "source",
-        "version": "1.3.0",
+        "version": "1.4.0",
         "license": "AGPL-3.0-or-later",
         "requires": {
           "atom_framework": ">=2.18.47",
@@ -705,6 +705,25 @@
           "ahgCorePlugin"
         ],
         "tables": 4
+      },
+      {
+        "name": "ahgDiscussionPlugin",
+        "title": "Discussion Threads",
+        "description": "Discussion threads on archival descriptions for signed-in staff and, where switched on, researchers: @mentions, in-app and email notifications, and recorded moderation.",
+        "category": "user-engagement",
+        "type": "source",
+        "status": "source",
+        "version": "1.0.0",
+        "license": "AGPL-3.0-or-later",
+        "requires": {
+          "atom_framework": ">=1.0.0",
+          "atom": ">=2.8",
+          "php": ">=8.1"
+        },
+        "dependencies": [
+          "ahgCorePlugin"
+        ],
+        "tables": 3
       },
       {
         "name": "ahgDoiPlugin",
@@ -1167,7 +1186,7 @@
         "dependencies": [
           "ahgCorePlugin"
         ],
-        "tables": 0
+        "tables": 1
       },
       {
         "name": "ahgIngestPlugin",
@@ -1442,7 +1461,7 @@
         "category": "security",
         "type": "source",
         "status": "source",
-        "version": "1.3.0",
+        "version": "1.4.0",
         "license": "AGPL-3.0-or-later",
         "requires": {
           "atom": ">=2.6.0"
@@ -1479,7 +1498,7 @@
         "category": "compliance",
         "type": "source",
         "status": "source",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "license": "AGPL-3.0-or-later",
         "requires": {
           "atom_framework": ">=1.0.0",
@@ -1729,7 +1748,7 @@
         "category": "compliance",
         "type": "source",
         "status": "source",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "license": "AGPL-3.0-or-later",
         "requires": {
           "atom_framework": ">=2.14.0",
@@ -1756,6 +1775,22 @@
           "ahgCorePlugin"
         ],
         "tables": 36
+      },
+      {
+        "name": "ahgReparativeDescriptionPlugin",
+        "title": "Reparative Description Review",
+        "description": "Harmful-language review of archival descriptions: a configurable term list with a sourced starter list, a scan run from the command line, a review queue where reviewers add a context note or a revision with the original kept, and a log of every decision. Optional AI suggestions through the AHG AI gateway, off by default. No description is changed automatically.",
+        "category": "compliance",
+        "type": "source",
+        "status": "source",
+        "version": "0.1.0",
+        "license": "AGPL-3.0-or-later",
+        "requires": {
+          "atom_framework": ">=2.19.75",
+          "atom": ">=2.8",
+          "php": ">=8.1"
+        },
+        "tables": 5
       },
       {
         "name": "ahgReportBuilderPlugin",
@@ -2431,5 +2466,5 @@
     "viewer": "Viewer",
     "workflow": "Workflow"
   },
-  "updated_at": "2026-12-29"
+  "updated_at": "2026-12-31"
 }
