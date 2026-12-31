@@ -19,6 +19,17 @@ The Multi-Tenant System allows a single AtoM installation to serve multiple orga
 
 ---
 
+## What's New in v1.4.0
+
+The plugin is a Preview: it stays off until an administrator enables it.
+
+- **Files stay with their tenant.** A user who belongs to one tenant cannot open the files (images, PDFs, other uploads) of another tenant's records. They get the same "not authorised" page as for the record itself. Thumbnails of published records stay visible, as they are to visitors.
+- **Search shows only your tenant.** Search, browse and autocomplete leave out other tenants' records for tenant users. This was already the case for records and now has an automated test.
+- **Cached page parts are not shared.** Menus and the "popular this week" list are no longer served from a cache built for someone else when you belong to a tenant.
+- **Upload folders.** New files go to your tenant's own folder, as before. A server administrator can list files that were left in another folder (for example after a record moved between repositories) and move them. See the technical manual.
+
+Before any tenant is used for real records, the administrator runs the leak test on a separate test site.
+
 ## What's New in v1.2.0
 
 - **Domain Routing (Issue #85)**: Automatic tenant resolution from subdomain/custom domain

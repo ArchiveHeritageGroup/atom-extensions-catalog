@@ -156,6 +156,19 @@ This release ships the CLI + service layer. A small admin UI (list of transfers,
 
 ---
 
+## Shared storage, deletion list and certificate (0.3.0, #287)
+
+| Item | Detail |
+| --- | --- |
+| Setting `narssa_shared_storage_paths` | `ahg_settings`, group `narssa`, one absolute folder per line, empty by default. Resolved with `realpath`, so a symlinked `uploads/r` matches its target. PSIS would list `/mnt/nas/heratio/archive`. |
+| Refusal | `DisposalService::disposeItem` checks every file of the record (and of an existing stub) before anything is touched. A hit throws, the item becomes `failed` with the file names, and `narssa_disposal_refused_shared_storage` is written to `ahg_audit_log`. |
+| Site-level block | With `uploads/r` outside the AtoM folder, disposal is blocked unless a shared path is listed or `narssa_shared_storage_confirmed` is set. |
+| Withhold | `do=withhold` on a replied manifest: approved item to `disposal_status = withheld` with a reason (`narssa_disposal_withheld`); the manifest closes when nothing approved is left. |
+| Deletion list | `/admin/narssa/manifest/:id/export/files`: CSV of every file per item with real path, checksum, size, on shared storage yes/no. The hand-off list for the owner of the storage. |
+| Certificate | `/admin/narssa/manifest/:id/export/certificate`: PDF (Dompdf) from completed stubs: authority, method, witness, list and letter SHA-256, each record with disposer and stub SHA-256. |
+
+The refusal is the safe default. A hand-off flow is a later decision. Checks: `php testing/shared-storage-check.php` (no database) and `testing/role-matrix.md`.
+
 ## Audit Integration
 
 Every state change writes one row to `ahg_audit_log` with:

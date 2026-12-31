@@ -103,7 +103,18 @@ Set the usual choice under **Settings** on the Manifests screen. **Disposed reco
 
 ## Shared storage
 
-If the files are kept outside this AtoM, disposal is blocked until an administrator confirms under **Settings** that no other system uses them. Do not confirm this if another application reads the same folder.
+Some sites keep their files in a folder that another application also uses. Disposal must not delete files that system still needs, so it refuses them.
+
+Under **Settings** on the Manifests screen, list each shared folder in **Shared storage paths**, one per line (for example the folder that your `uploads/r` points to). The list is empty until you fill it in.
+
+- When you dispose of a manifest, any item with a file in one of those folders is refused. Nothing is deleted for it, the item shows the reason with the names of the files, and the refusal is written to the audit trail. The other items carry on.
+- Before you start, the **Dispose of approved items** section lists the items that will be refused.
+- **Files disposal would delete (CSV)** lists every file on the manifest, with its real location, checksum, size and whether it is on shared storage. Give it to whoever looks after the other application so they can deal with their side.
+- To keep a refused record and close the manifest, enter a reason and choose **Withhold this item**. The record stays as it is.
+
+If your files are outside this AtoM and the list is empty, disposal stays blocked until you either list the shared folders or confirm that no other system uses the files. Do not confirm this if another application reads the same folder.
+
+A hand-off step, where the other system's owner confirms and disposal then continues, may follow in a later release.
 
 ## Transfer packages
 
@@ -117,7 +128,9 @@ The package stops with an error if a file is missing. Earlier versions left the 
 
 ## Destruction certificates
 
-The Integrity screen issues a destruction certificate only for a record that has been disposed of.
+Once at least one item on a manifest has been disposed of, the manifest shows **Disposal certificate (PDF)**. It names the disposal authority number and date, the method, the witness, the fingerprints (SHA-256) of the submitted list and of NARSSA's letter, and each record destroyed or transferred with who disposed of it and when. Withheld and refused items are not on it. Print it, sign it with the witness, and file it with NARSSA's letter.
+
+The Integrity screen also issues a destruction certificate for a single record that has been disposed of.
 
 ## If something goes wrong
 

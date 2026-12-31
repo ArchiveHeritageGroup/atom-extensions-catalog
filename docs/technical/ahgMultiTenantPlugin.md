@@ -13,6 +13,31 @@ Multi-tenancy plugin for AtoM providing dedicated tenant management with domain 
 
 ---
 
+## Isolation of uploads, search and caches (v1.4.0, #284)
+
+| Part | How | Where |
+| --- | --- | --- |
+| Uploads | Base files new masters under `/uploads/r/<repository slug>/`, the tenant's folder (a tenant is bound to one repository). The plugin does not change where base writes. | `lib/Services/TenantUploads.php`, `php symfony tenant:uploads [--apply]` |
+| Files | `controller.change_action` on `digitalobject/view`: refused (`accessFilter/denied`) when every description holding the file is hidden from the user. Fails closed. | `ahgMultiTenantPluginConfiguration::enforceFileAccess`, `TenantScope::fileHidden` |
+| Search | Restriction source on `SearchAccessFilterService` (other tenants' description ids), applied by every search, browse, API and GraphQL path. Chosen over per-tenant index aliases, which would need base `QubitSearch` changes. | `registerIsolation`, `TenantScope::hiddenObjectIds` |
+| Caches | Symfony view cache (`sf_cache`) switched off per request for tenant-scoped users; plugin caches are per request and keyed by user; APCu caches elsewhere serve signed-out visitors only. | `bypassViewCacheForScopedUser` |
+
+`tenant:uploads` reports only. With `--apply` it moves each folder and repoints the `digital_object` rows that use it (the master and its derivatives). It skips folders shared with a record outside the tenant and existing targets. Paths copied into other tables (IIIF and media caches) are not rewritten: rebuild those caches. Back up the database and files first.
+
+nginx must send masters under `/uploads/r/` through AtoM (the `upload` route to `digitalobject/view`). Files nginx serves statically never reach the check.
+
+### Leak test (test instances only)
+
+```bash
+php symfony tenant:leak-test --setup --password='<12+ characters>'   # two tenants, repositories, draft records with a file, editors
+php symfony tenant:leak-test --check                                 # in-process: records, search filter, files, cache bypass
+MT_BASE=http://<test site> MT_PW='<same>' MT_FIXTURES=/tmp/tenant-leak-fixtures.json \
+  MT_ADMIN=<admin email> MT_ADMIN_PW='<admin password>' node testing/tenant-leak-check.js
+php symfony tenant:leak-test --teardown
+```
+
+The HTTP check signs in as each tenant's user and expects the other tenant's record, edit page and file to be refused, and its token to be absent from search, GLAM browse, autocomplete and the home page after an administrator has warmed the caches. Run it on a separate test site before any production tenant is enabled.
+
 ## What's New in v1.2.0
 
 - **Domain Routing (Issue #85)**: Automatic tenant resolution from HTTP host
