@@ -1,6 +1,6 @@
-# ahgNARSSAPlugin — Technical Documentation
+# ahgNARSSAPlugin - Technical Documentation
 
-**Version:** 0.1.0
+**Version:** 0.4.0
 **Category:** Compliance
 **Dependencies:** `atom-framework`, `ahgCorePlugin`, `ahgExtendedRightsPlugin`
 **Optional:** `ahgAuditTrailPlugin`, `ahgSecurityClearancePlugin`
@@ -167,7 +167,26 @@ This release ships the CLI + service layer. A small admin UI (list of transfers,
 | Deletion list | `/admin/narssa/manifest/:id/export/files`: CSV of every file per item with real path, checksum, size, on shared storage yes/no. The hand-off list for the owner of the storage. |
 | Certificate | `/admin/narssa/manifest/:id/export/certificate`: PDF (Dompdf) from completed stubs: authority, method, witness, list and letter SHA-256, each record with disposer and stub SHA-256. |
 
-The refusal is the safe default. A hand-off flow is a later decision. Checks: `php testing/shared-storage-check.php` (no database) and `testing/role-matrix.md`.
+The refusal is the safe default; hand-off (0.4.0, below) is the alternative. Checks: `php testing/shared-storage-check.php` (no database) and `testing/role-matrix.md`.
+
+## Shared-storage hand-off (0.4.0, #287)
+
+| Item | Detail |
+| --- | --- |
+| Setting `narssa_shared_storage_mode` | `ahg_settings`, group `narssa`: `refuse` (default) or `handoff`. `DisposalService::mode()` reads anything but the exact value `handoff` as `refuse`. |
+| Setting `narssa_shared_storage_owner` | `user.id` of the one user who may confirm or decline. Required to save `handoff`; must be an active user. |
+| Table `narssa_disposal_handoff` | One row per manifest item (`UNIQUE manifest_item_id`), reset on each new request. `status` VARCHAR(20): awaiting, confirmed, declined, changed, withdrawn. `confirmed_files` holds JSON of real path, SHA-256 and size per file. `decided_by` / `decided_at` record who confirmed, declined or withdrew. Created by `database/install.sql` (`CREATE TABLE IF NOT EXISTS`), so re-running the schema installer upgrades an existing site. |
+| Request | In hand-off mode `disposeItem` throws `HandoffRequested` instead of refusing. `dispose()` sets `disposal_status = awaiting_owner` (not counted as failed) and logs `narssa_disposal_handoff_requested`. No owner chosen: the item fails with nothing deleted. |
+| Owner page | `/narssa/handoff` (route `narssa_handoff`, action `handoff`). `security.yml` lets any signed-in user reach it; the action forwards to unauthorised unless `DisposalService::mayConfirm(user, owner)`, so administrators who are not the owner are refused. Lists each waiting item with `handoffFiles()`: every file with real path, SHA-256 read from disk, size and shared flag. |
+| Confirm | `do=confirm` with the page's digest (SHA-256 over the file list shown). Re-hashed on POST; a different digest refuses the confirmation. Stores `confirmed_files`, sets the item back to `none`, logs `narssa_disposal_handoff_confirmed` with the checksums. |
+| Re-check | Before the stub is written and before any delete, `disposeItem` re-hashes every file and compares with `confirmed_files` (`filesChanged()`). Changed, added or missing: handoff `changed`, item `failed` with "files changed after confirmation", `narssa_disposal_refused_files_changed` logged, nothing deleted. A resumed run with an unfinished stub tolerates files already removed. |
+| Decline | `do=decline` with a reason: handoff `declined`, `narssa_disposal_handoff_declined`, then the normal withhold path (`narssa_disposal_withheld`, manifest closes when nothing approved is left). |
+| Withhold while waiting | Administrators may withhold an `awaiting_owner` item; the request becomes `withdrawn`. |
+| Certificate | New column "Shared storage confirmed by": owner username and confirmation time for hand-off items. |
+| Notification | None: the plugin has no notification channel, so the administrator passes the page address on. |
+| CSRF | Every POST on the module, the owner page included, is checked in `narssaActions::start()`. |
+
+Check: `php testing/handoff-check.php` runs the flow on in-memory SQLite (needs atom-framework's vendor folder and pdo_sqlite, no site database): default mode, owner-only confirm, stale page, checksum mismatch, added and missing files, decline to withheld.
 
 ## Audit Integration
 

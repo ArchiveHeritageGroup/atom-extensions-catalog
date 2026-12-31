@@ -114,7 +114,26 @@ Under **Settings** on the Manifests screen, list each shared folder in **Shared 
 
 If your files are outside this AtoM and the list is empty, disposal stays blocked until you either list the shared folders or confirm that no other system uses the files. Do not confirm this if another application reads the same folder.
 
-A hand-off step, where the other system's owner confirms and disposal then continues, may follow in a later release.
+### Handing off to the owner of the shared storage
+
+Refusing is the default. If the person who looks after the shared storage is happy to check files and say yes or no, an administrator can switch to hand-off instead. Under **Settings** on the Manifests screen:
+
+1. Set **Files on shared storage** to **Hand off to the shared-storage owner to confirm**.
+2. Choose that person in **Shared-storage owner**. They need a user account on this site, but they do not have to be an administrator. Hand-off cannot be saved without an owner.
+3. Choose **Save**.
+
+When you dispose of a manifest, items with files on shared storage are no longer refused. Each one shows **awaiting_owner**, nothing is deleted for it, and the manifest stays open. The other items carry on as usual.
+
+The site does not send the owner a message, so give them the address of their page: it is shown under the **Shared-storage owner** setting and on the manifest, and ends in `/narssa/handoff`. When the owner signs in and opens it, they see each waiting item with every file disposal would delete: its real location, its SHA-256 checksum read from the disk at that moment, and its size. For each item they choose one of two things.
+
+- **Confirm: these files may be deleted.** The site keeps who confirmed, when, and the checksums they saw. If a file changed while the page was open, the confirmation is refused and the owner should look again.
+- **Decline: keep the record**, with a reason. The item is withheld with that reason and the record stays as it is, exactly as if an administrator had withheld it.
+
+Only the person named as owner can confirm or decline. Other administrators cannot do it for them.
+
+After a confirmation, an administrator runs **Dispose of approved items** again (the usual rule still applies: not the person who submitted the manifest or recorded the reply). Just before anything is deleted, the site reads every file again. If a checksum differs, or a file has been added or has gone missing, the item is refused with "files changed after confirmation" and nothing is deleted for it. Running disposal again sends a fresh request to the owner.
+
+You can still withhold an item that is waiting for the owner; the request is then closed. Every request, confirmation, decline and changed-files refusal is written to the audit trail, and the disposal certificate shows, for each handed-off record, who confirmed it and when.
 
 ## Transfer packages
 
@@ -137,6 +156,9 @@ The Integrity screen also issues a destruction certificate for a single record t
 | Message | What to do |
 | --- | --- |
 | A different administrator must dispose of the items | Ask another administrator to do step 7 |
+| Files on shared storage, and no shared-storage owner is chosen | Choose the owner under Settings, then run step 7 again |
+| Files changed after confirmation | Check with the owner why the files changed, then run step 7 again so they can confirm the current files |
+| The files have changed since this page was opened (owner page) | Reload the page, check the files again, then confirm |
 | The record is under a legal hold | Release the hold if that is right, then run step 7 again |
 | Lower-level records have not been disposed of | Put them on a manifest first |
 | A file could not be removed | Ask the server administrator to check the file's permissions, then run step 7 again |
