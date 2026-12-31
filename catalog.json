@@ -1498,7 +1498,7 @@
         "category": "compliance",
         "type": "source",
         "status": "source",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "license": "AGPL-3.0-or-later",
         "requires": {
           "atom_framework": ">=1.0.0",
@@ -1509,7 +1509,7 @@
           "ahgCorePlugin",
           "ahgExtendedRightsPlugin"
         ],
-        "tables": 5
+        "tables": 6
       },
       {
         "name": "ahgNAZPlugin",
