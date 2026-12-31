@@ -497,3 +497,38 @@ View cron job examples:
 ## Previewing an export
 
 In the **Quick Export** panel, choose a format and enter the record's slug as usual. **Preview** shows the output on screen, so you can check it before choosing **Export** to download it.
+
+## Linked data (JSON-LD) in bulk
+
+Descriptions, authority records and archival institutions can be downloaded as one JSON-LD file, in either schema.org (for web publishing and search engines) or Records in Contexts (RiC-O).
+
+1. Go to **Manage > Metadata export** and choose **Bulk JSON-LD export**.
+2. Choose what to export: archival descriptions, authority records or archival institutions.
+3. Choose the vocabulary: schema.org or RiC-O.
+4. For descriptions, pick one repository or leave **All repositories**.
+5. Editors and administrators can tick **Include draft descriptions**. Leave it off for a file you will publish.
+6. Select **Download JSON-LD**.
+
+The file holds every matching record as a node of one graph. Each description links to its parent, its creators and its institution, so the hierarchy survives without nesting. A parent is only linked when you could export it yourself.
+
+Which descriptions are included follows the same rule as a single-record export. Editors and administrators may export any description. Everyone else gets only published descriptions that no security classification, donor restriction, embargo, ICIP or ODRL rule hides from them. Authority records and institutions are public in AtoM and are all included; donors, rights holders and user accounts are never exported.
+
+A web download holds up to 5000 records. If more match, the page says so instead of giving you a partial file: choose one repository, or ask an administrator to run the command-line export, which has no limit:
+
+```bash
+php symfony metadata:export-jsonld --type=descriptions --vocabulary=rico --output=/exports/catalogue.jsonld
+php symfony metadata:export-jsonld --type=authorities --vocabulary=schema-org --output=/exports/authorities.jsonld
+php symfony metadata:export-jsonld --type=descriptions --repository=5 --staff --include-drafts --output=/exports/repo5.jsonld
+```
+
+By default the command answers as a signed-out visitor would, which suits a public linked data dump. `--staff` gives the editor view, and `--include-drafts` adds drafts to it.
+
+### One record on demand
+
+Every published description, authority record and institution also has its own JSON-LD address, in schema.org unless you ask for RiC-O:
+
+- `/index.php/linkedData/record?slug=SLUG` (add `&vocabulary=rico` for RiC-O)
+- `/index.php/linkedData/actor?slug=SLUG`
+- `/index.php/linkedData/repository?slug=SLUG`
+
+These addresses answer as a signed-out visitor: drafts and hidden records return "not found".
