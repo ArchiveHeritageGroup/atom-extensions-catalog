@@ -249,6 +249,10 @@ When an event occurs, your URL receives a POST request:
 
 Each notification includes a signature header (`X-Webhook-Signature`) to verify it came from AtoM. Always verify this in your receiving application to prevent fake notifications.
 
+### Where Webhooks Can Point
+
+The webhook URL must use HTTPS and must reach a public address. A URL that resolves to an address inside your own network (for example `localhost`, `127.0.0.1`, `10.x.x.x` or `192.168.x.x`) is refused when you save it, and again at every delivery. Redirects are not followed. Every delivery is recorded in the outbound call log (see the technical guide `OUTBOUND_HTTP_POLICY.md`, section 4).
+
 ### Managing Webhooks via API
 
 | Action | Endpoint |
