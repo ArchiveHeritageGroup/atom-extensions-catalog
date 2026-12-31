@@ -115,6 +115,48 @@ If the background job system (Gearman) is unavailable, uploaded documents are qu
 
 This cron job is available in the **Admin > AHG Settings > Cron Jobs** page.
 
+### NER in Afrikaans, isiZulu and Sesotho
+
+Entity extraction can send text in Afrikaans, isiZulu and Sesotho to a model made for that language, instead of the English one. Each field sent for extraction (title, scope and content, archival history, document text) is checked for its language. Fields in a language that is switched on go to that language's route on the AHG AI gateway; English text, text whose language is unclear, and languages that are still switched off go to the English model exactly as before.
+
+The entities found come into the same **NER Review Dashboard** as English ones, and are reviewed the same way. Each one not found in English carries a small label with its language.
+
+**Every language is switched off at first.** Switch one on only after measuring how accurate it is on your own records.
+
+#### Measure accuracy first
+
+1. Choose a sample of fields in the language, from your own records: 100 to 200 is a useful size.
+2. For each, write down the people, organisations, places and dates a careful reader finds. Save the sample as a JSON Lines file, one line per field, for example:
+
+   `{"id": "rec-1", "language": "zu", "text": "Isithombe senkosi uCetshwayo eYulundi ngo-1879.", "entities": [{"type": "PERSON", "value": "Cetshwayo"}, {"type": "GPE", "value": "Ulundi"}, {"type": "DATE", "value": "1879"}]}`
+
+3. Ask the system administrator to run the measurement during the day (06:00-18:00), with the route and model the language will use:
+
+   `php atom-ahg-plugins/ahgAIPlugin/testing/ner-accuracy.php sample.jsonl --gateway --route=/ner/extract --model=<model> --save=answers.jsonl`
+
+4. The result shows, for each type and overall, the precision (how many proposals were right), the recall (how many of the real names were found) and F1, and how often the language was recognised. Scoring the saved answers again needs no gateway: `--answers=answers.jsonl`.
+
+A language whose proposals are mostly wrong fills the review queue with work. Decide what precision and recall your staff can accept before switching it on.
+
+#### Switch a language on
+
+Administrators open the **NER Review Dashboard** and choose **Languages** (`/ai/ner/languages`). For each language:
+
+| Field | Meaning |
+|---|---|
+| Send ... fields to the route below | The switch. Off by default. |
+| Gateway route | A path on the AHG AI gateway, such as `/ner/extract`. A web address is refused. The language code is always sent with the text. |
+| Model | The model name the route should use. Empty means the route's default. |
+| Accuracy measured | A note of the measurement: date, sample size, precision and recall. |
+
+: NER language settings
+
+Notes:
+
+- Extraction straight from a PDF file (the PDF button) is not split by language.
+- If the call for a switched-on language fails, that extraction fails as a whole and can be run again, as with a failed English call.
+- The language of each field is guessed from its common words and word shapes. Short fields, such as a title of two or three words, are taken with the field after them.
+
 ---
 
 ## Translation
