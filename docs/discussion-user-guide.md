@@ -6,14 +6,14 @@
 
 Each archival description can carry a discussion: a thread of short posts kept with the record, where colleagues ask questions, flag problems and agree on changes. It is provided by the Discussion Threads plugin (`ahgDiscussionPlugin`).
 
-Discussions are never public. Guests do not see them, and neither do researchers unless an administrator has switched that on.
+Discussions are never public. Guests do not see them. Researchers take part unless an administrator has switched that off.
 
 ## Who can take part
 
 | Who | Can read and post |
 | --- | --- |
 | Administrators, editors, contributors and translators | Yes |
-| Researchers (other signed-in users) | Only when switched on in the discussion settings (off by default) |
+| Researchers (other signed-in users) | Yes, unless switched off in the discussion settings (on by default) |
 | Guests | Never |
 
 : Who can take part in discussions
@@ -54,5 +54,5 @@ Every moderation step is recorded with who did it, when, and the reason given.
 
 Go to **Admin > Discussion settings**.
 
-- **Researchers may take part in discussions** - off by default.
+- **Researchers may take part in discussions** - on by default.
 - **Email people when they are mentioned or a discussion they took part in has a new post** - on by default. Email goes through the site's normal email settings, so nothing is sent if email is not configured.
