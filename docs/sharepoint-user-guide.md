@@ -35,6 +35,8 @@ Both modes share:
 | Phase 2.B — Manual push | SPFx command set, AAD JWT validation, OBO file fetch, user mapping admin | **Scaffold complete; SPFx package needs `gulp bundle`; user provisioning needs platform-specific wiring** |
 | Phase 3 — Discovery surfaces | Federated search tab, M365 Microsoft Search connector | Planned |
 
+**Not yet tested against a real Microsoft 365 tenant.** The admin screens (dashboard counts, mapping editor columns, subscriptions list, tenant save) are checked offline only. The step-by-step live test is in the plugin at `testing/live-tenant-test-checklist.md`.
+
 ---
 
 ## Setup
@@ -102,6 +104,8 @@ Then go to **SharePoint admin** (`/sharepoint/tenants`) and create a tenant row:
 - Client ID (from step 1.2)
 - Client secret (from step 1.3) — encrypted on save; the field shows blank on next view.
 
+Name, tenant ID and client ID are required, and the two IDs must be GUIDs; a new tenant also needs its secret. The secret is never shown again or written to a log: to change it, type a new one; leave the field blank to keep the stored one. The webhook client state (the random value Graph echoes back so the webhook can trust a notification) is created for you when the tenant is first saved.
+
 Verify it works:
 
 ```bash
@@ -123,7 +127,7 @@ At `/sharepoint/drives`:
 4. Optionally set the **auto-ingest label allowlist**: a JSON array of compliance tag names, e.g. `["Archive-Permanent", "Records-Manage"]`. When empty/null, Mode B is OFF for this drive (Mode A — manual push — still works). Items whose `_ComplianceTag` is NOT in the list are silently skipped, even if they otherwise qualify.
 5. Toggle **ingest_enabled**.
 
-Edit the per-drive **column mapping** at `/sharepoint/drives/<id>/mapping`. Map source SharePoint columns (e.g. `Title`, `Author`, `fields._ComplianceTag`) to AtoM target fields (e.g. `title`, `creators`, `_compliance_tag`). Supported transforms: `date_iso`, `html_strip`, `lowercase`, `uppercase`. The `fields.` prefix tells the mapper to read from the listItem fields object rather than the driveItem itself.
+Edit the per-drive **column mapping** at `/sharepoint/drives/<id>/mapping` (this opens **Mapping templates** on that drive). Press **Discover SP fields** to read the library's columns from SharePoint: the panel **SharePoint columns in this library** lists each one with its internal name and type, shows which AtoM field a row already maps it to, and has an **Add mapping row** button for the columns not mapped yet. The current mapping rows are in the table below it. Map source SharePoint columns (e.g. `Title`, `Author`, `fields._ComplianceTag`) to AtoM target fields (e.g. `title`, `creators`, `_compliance_tag`). Supported transforms: `date_iso`, `html_strip`, `lowercase`, `uppercase`. The `fields.` prefix tells the mapper to read from the listItem fields object rather than the driveItem itself.
 
 ### 5. Mode A — install the SPFx package
 
@@ -200,6 +204,10 @@ php artisan sharepoint:status   # Heratio
 
 Prints tenants, drives, sync state, subscription expiries, event counts (last 24h).
 
+The same figures are on the dashboard at `/sharepoint`: tiles for tenants (active and disabled), drives (and how many are enabled for ingest), drives with sync errors (and how many have never synced) and active webhook subscriptions (and how many expire within 24 hours), then a table of drives and sync state per tenant.
+
+`/sharepoint/subscriptions` lists the subscriptions grouped by drive, the drive whose subscription expires soonest first. Each row shows the time to expiry: green when it has longer than 12 hours, amber "due for renewal" inside the 12-hour window the renew task uses, red "expired ... ago" when it has lapsed. A drive whose subscriptions have expired gets no webhook changes until they are renewed or recreated with `sharepoint:subscribe`.
+
 ### Manual delta sync (recovery / backfill)
 
 If webhooks miss events (transient delivery failure, expired subscription) the hourly `sharepoint:sync` cron picks them up via Graph delta query. Force a full refresh with:
@@ -214,11 +222,11 @@ php symfony sharepoint:sync --drive=1 --full
 
 | Path | Purpose |
 |------|---------|
-| `/sharepoint` | Dashboard: tenants, drives, recent events |
+| `/sharepoint` | Dashboard: tenant, drive, sync-state and subscription counts, per-tenant table |
 | `/sharepoint/tenants` | List / edit Azure AD tenant config + secret |
 | `/sharepoint/drives` | List / edit registered SharePoint sites + drives |
-| `/sharepoint/drives/{id}/mapping` | Per-drive column mapping editor |
-| `/sharepoint/subscriptions` | Active webhook subscriptions, expiry countdown |
+| `/sharepoint/drives/{id}/mapping` | Opens the mapping templates editor on that drive (current rows + SharePoint columns read through Graph) |
+| `/sharepoint/subscriptions` | Webhook subscriptions grouped by drive, with time to expiry |
 | `/sharepoint/events` | Inbound event log (filterable by status) |
 | `/sharepoint/events/{id}` | Single event detail + raw payload + retry button |
 | `/sharepoint/user-mappings` | AAD user → archive user mappings (Mode A) |
