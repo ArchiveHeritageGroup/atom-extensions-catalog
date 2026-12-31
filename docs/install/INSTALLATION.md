@@ -212,17 +212,35 @@ mysql -u <user> -p <db> -N --raw -e \
 
 **`1` or more - AHG.** `atom_plugin` is the source of truth.
 
+On stock AtoM, bring the `plugins` setting in step with `atom_plugin` with the
+framework's own command, never by copying the table across by hand:
+
+```bash
+cd <atom-root>/atom-framework
+php bin/atom plugins:check   # lists what differs, changes nothing
+php bin/atom plugins:sync    # writes the list; clear the cache afterwards
+```
+
+**Never put base AtoM's built-in plugins in that list.** `qbAclPlugin`,
+`qtAccessionPlugin`, `sfDrupalPlugin`, `sfHistoryPlugin`, `arElasticSearchPlugin`,
+`sfPropelPlugin`, `sfThumbnailPlugin`, `sfTranslatePlugin`, `sfWebBrowserPlugin` and
+`sfPluginAdminPlugin` are enabled by base's own `ProjectConfiguration`, and
+`atom_plugin` has rows for several of them. With `sfPluginAdminPlugin` in the
+`plugins` setting, every request on a stock base hangs and ends in a 500. From
+framework v2.19.91, `plugins:sync` leaves them out and removes any already there;
+older versions copied them in.
+
 Verify against whichever list governs, never against the admin screen. One
 instance showed 36 plugins enabled while loading 34, with the image viewer among
 the two that were not loading, and nobody had connected the missing viewer to a
 cause.
 
-### 4. Clear the cache and reload
+### 4. Clear the cache and restart PHP
 
 ```bash
 cd <atom-root>
 php symfony cc
-sudo systemctl reload php8.3-fpm
+sudo systemctl restart php8.3-fpm   # restart, not reload: a reload can leave the socket owned by root
 ```
 
 ### If ahgRuntimePlugin is present
