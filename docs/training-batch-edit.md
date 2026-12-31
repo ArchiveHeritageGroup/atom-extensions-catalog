@@ -9,9 +9,9 @@ author: "Dr Johan Pieterse"
 | Document title | Training: Batch Edit |
 | Author | Dr Johan Pieterse |
 | Owner | The Archive and Heritage Group (Pty) Ltd |
-| Version | 1.0 |
+| Version | 1.1 |
 | Status | Released |
-| Date | 9 October 2026 |
+| Date | 31 December 2026 (4.0.0: grid editing and rollback added) |
 | Prepared for | AtoM users of the AHG extensions |
 | Classification | Public |
 | Reference | AHG-TRN-DESC-01 |
@@ -100,6 +100,33 @@ Open one of the letters. It has its full title, the level Item, the place Cape T
 
 : Batch edit fields
 
+## Edit in a grid (4.0.0)
+
+Batch edit gives every description the same value. When each description needs its own value, use the grid instead: a table with one row per clipboard description and one column per field.
+
+1. Open the batch edit form from the clipboard and click **Edit in a grid**.
+2. Under **Columns**, tick what to show - Title, Identifier, Level of description, Dates (date, start and end of the first creation date), Subject, Place and Genre access points - and click **Show columns**.
+3. Click a cell, or move to it with the arrow keys. **Home** and **End** go to the start and end of the row; **Ctrl+Home** and **Ctrl+End** to the first and last cell.
+4. Press **Enter** or **F2** to edit the cell. **Enter** keeps the edit and **Escape** cancels it. **Tab** keeps the edit and leaves the table. A double click also opens a cell.
+5. Edited cells are shaded. A title cannot be left empty, and start and end dates take YYYY, YYYY-MM or YYYY-MM-DD; a cell that breaks a rule shows why and stays open.
+6. Access point cells hold names separated by semicolons, exactly as in the taxonomy. Removing a name removes that access point; nothing new is created.
+7. With more than 25 descriptions the grid has pages. Your edits are kept when you change page or columns.
+8. Click **Preview**. Every cell is checked again on the server; a cell in error sends you back to its page with the reason. The preview lists before and after for every change, as for batch edit, then **Apply** saves.
+
+Rows marked **Read only** are descriptions you may not edit; they are shown but cannot be changed. Each record is saved through the same path as batch edit, so the audit trail, search index and rollback behave the same.
+
+## Roll back a batch or grid save (4.0.0)
+
+A batch edit, batch rename or grid save can be undone as one step.
+
+1. After applying, click **Roll back this save** on the result page, or open **Batch history and rollback** from the batch edit form and click **Review rollback** next to the save.
+2. The rollback page shows, for every description, what it holds now and what it will get back. Nothing is changed yet.
+3. Click **Roll back**. The descriptions get their earlier values back, added access points, dates and creators are removed, and removed access points are put back. The rollback is recorded in the audit trail and the search index is updated.
+
+A rollback restores every description or none. If any description has been edited since the save, or you may not edit it, the whole rollback is refused and the page lists those descriptions and the reason. Fix or accept them by hand; the rest stay as the save left them.
+
+Only the user who ran the save, or an administrator, can roll it back. Administrators see everyone's saves in the batch history; others see their own. Saves made before 4.0.0 did not record enough to be rolled back and are not listed.
+
 ## Recap
 
 1. Put the descriptions on the clipboard, and check it.
@@ -107,6 +134,7 @@ Open one of the letters. It has its full title, the level Item, the place Cape T
 3. Access points and creators: exact names from the taxonomy or authority records.
 4. Preview, and fix what it reports.
 5. Apply, then check a record.
+6. To give each description its own value, use the grid; to undo a save, roll it back from the batch history.
 
 ## Cleaning up
 
