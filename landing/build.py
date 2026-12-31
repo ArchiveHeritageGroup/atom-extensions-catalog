@@ -379,8 +379,13 @@ def readme_summary(machine):
         t = line.strip()
         if t and not t.startswith(('|', '**Current version', '>', '!', '<')):
             intro.append(t)
-    paras = ' '.join(intro).split('  ')
-    html_out = ''.join(f'<p>{inline_md(x.strip())}</p>' for x in paras if x.strip())[:1500]
+    # Shorten the text, not the HTML: cutting the HTML could end inside a tag and break
+    # the rest of the page (the Installation anchor vanished for ahgDiscussionPlugin).
+    text = ' '.join(intro)
+    if len(text) > 1200:
+        text = text[:1200].rsplit(' ', 1)[0].rstrip(' -,;:') + ' ...'
+    paras = text.split('  ')
+    html_out = ''.join(f'<p>{inline_md(x.strip())}</p>' for x in paras if x.strip())
     feats, on = [], False
     for line in lines:
         if re.match(r'^##\s+(Key\s+)?Features\b', line, re.I):
