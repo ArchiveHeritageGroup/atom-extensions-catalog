@@ -48,6 +48,8 @@ Type a question in plain words and choose **Ask**. In the video: *Which farm dia
 
 The chatbot reads titles, scope and content, creators and dates, and the text extracted from PDFs and scanned pages. If nothing in the catalogue answers the question, it says so rather than guessing.
 
+It looks for records two ways at once. Meaning search finds records about the same thing even when the words differ. Keyword search, in the site's own search index, finds exact names, reference codes and years: ask for *ZA ABC 12/3* or *letters from 1923* and the record with that code, or with dates covering that year, comes near the top. The two lists are merged, and a record both find rises. Keyword search applies the same rules as the site's search: drafts, embargoed records and records above the visitor's security clearance are never used, and every record is checked again before it is quoted.
+
 ## 3. Ask about a record
 
 On a description page, a question such as *Who made this?* is taken to mean that record. In the video the answer, on volume 3 of the Harts River farm diaries, gives the creator, Pretorius, A. J.
@@ -96,6 +98,7 @@ Open **Admin > Ask the Archive** (`/chatbot/admin`). The page covers the last 30
 | chatbot_daily_cap | Questions per day for the whole site (default 1000). |
 | chatbot_retention_days | Days a conversation is kept (default 30). |
 | chatbot_model | The chat model on the gateway. |
+| chatbot_keyword_backend | Where keyword search runs: `auto` (default; the search index, or the database if the index is down), `elasticsearch` (the index only) or `mysql` (the database only). |
 | chatbot_button_label | The launcher text. |
 | chatbot_info_pages | Static pages used for contact and visiting questions. |
 
