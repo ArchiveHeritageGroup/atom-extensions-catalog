@@ -68,8 +68,16 @@ a covered word. On a server, `pdftotext redacted.pdf -` should not show it.
 
 ## For administrators
 
-PDF redaction needs Python 3 with PyMuPDF on the server; image redaction needs
-the PHP GD extension. The plugin ships an offline check:
+PDF redaction needs Python 3 with PyMuPDF 1.23 or later on the server (tested
+on 1.23.7, the Ubuntu 24.04 `python3-fitz` package, and on 1.27.2). An older
+PyMuPDF is refused with "PyMuPDF 1.23.0 or later is required" before anything
+is generated. PyMuPDF 1.23.x cannot remove vector drawing (outlined text, a
+drawn signature): on those servers a document with vector drawing under a
+region is refused as a whole and no copy is written. Newer releases such as
+1.27.2 remove it. Image redaction needs the PHP GD extension.
+
+Whenever a region cannot be applied or the library is not supported, no
+redacted copy is kept and nothing is offered for download. The plugin ships an offline check:
 
 ```
 php ahgRedactionPlugin/tests/redaction-check.php
