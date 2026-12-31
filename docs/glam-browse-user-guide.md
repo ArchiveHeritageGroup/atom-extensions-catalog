@@ -240,6 +240,40 @@ When enabled, semantic search expands your query with synonyms from the thesauru
 - * Start Date (earliest event)
 - * End Date (latest event)
 
+## Why Is This Result Here?
+
+After a search, each result has a small question-mark button, "Why is this result here?". Press it and a panel explains, in plain words, why that record sits where it does in the list:
+
+- **Placed at the top** - a record whose identifier or object number is exactly what you typed comes first, and a record whose title holds every word of your search comes ahead of other matches.
+- **How the list is ordered** - whether the list is in relevance order or in the sort order you picked (title, date added, reference code, start or end date). When you sort by something other than relevance, the search only decides which records are listed; the sort decides where.
+- **Relevance** - for a relevance-ordered search, the record's score out of 100 against the best result, and how it was found: the keyword search, a name, place or subject match, meaning search, or because it sits beside or below a strong match. A record found in more than one way scores higher.
+- **Fields that matched** - which fields held your words (Title, Scope and content, Identifier, Creator, Subject access point and so on), the weight each field carries in the search, and the points each gave. Words spelt slightly differently count as matches.
+
+The panel is worked out only when you open it, for that one record, so it does not slow the search down. It applies the same checks as the result list: you are only ever told about records you are allowed to see.
+
+By default only editors and administrators see the button. An administrator can show it to everyone under **GLAM browse settings > Ranking explanation**: tick "Show it to everyone, including visitors who are not signed in" and save.
+
+The field weights in the panel are those of the search engine keyword query. The relevance search keeps its own field weights (Discovery settings), so its keyword part can weigh fields differently; the panel says so when that applies.
+
+## Moving a Unit to a New Parent in the Archival Tree
+
+In the archival tree beside a record (the Holdings tab), staff who may edit a unit can move it under a different parent by dragging:
+
+1. Hover over a unit in the tree. A grip (six dots) shows to the left of its title.
+2. Drag the grip onto the unit that should become its new parent. The target is highlighted while you hover.
+3. A confirmation dialog asks "Move ... so that it sits under ...?". Choose **Move** to go ahead or **Cancel** to leave everything as it was.
+4. The move runs as a background job, the same job the Move form starts. When the dialog says the move has started you can follow the job from the link, and the page reloads when you close the dialog.
+
+In the full-width tree, drag the unit itself and drop it onto another unit (not between two units); the same confirmation follows. Dragging between units still only reorders siblings, as before.
+
+The move is refused, with a message saying why, when:
+
+- you would move a unit into itself or into one of its own lower levels;
+- the unit is already under that parent;
+- you may not edit the unit, the unit it is under now, or the unit you dropped it on (for a top-level unit, you need the right to create top-level descriptions).
+
+To make a unit top-level, or to move without dragging, use the **Move** button on the unit's own page. It does the same thing and works with a keyboard alone.
+
 ---
 
 ## Display Preferences
