@@ -75,7 +75,6 @@ You can delete an empty space (no placements). A space with placements is blocke
 
 - **No floor-plan map** - placements are listed in a table, not pinned to a visual floor plan. (That's a future enhancement.)
 - **No best-fit allocator** - the system tells you when a placement won't fit, but doesn't suggest alternatives.
-- **No lighting/temp/humidity monitoring** - the `lighting_lux_target` field is captured but not actively monitored. Pair with your environmental monitoring system out-of-band.
 - **No automatic placement from an exhibition** - if you have a curated exhibition with an object list, the placements still need to be entered here individually. Future work.
 
 ## Quick links
@@ -87,6 +86,23 @@ You can delete an empty space (no placements). A space with placements is blocke
 ## Floor plan, analytics and conservation forecast
 
 The page of an exhibition space has three more buttons after Walkthrough. **Floor plan** opens the floor plan builder, for editors and administrators. Objects you move on the floor plan are saved as you go. Switch to **Wall** view to arrange the objects hung on one wall: drag them into place, and searching for an object there hangs it on the wall shown. Their positions are saved too and used in the 3D walkthrough. **Analytics** and **Conservation forecast** open the space's visitor figures and its conservation outlook; each of those pages also links to the other.
+
+## Live conditions in the builder
+
+The builder (Floor plan) has a **Live conditions** panel. For each room of the building it shows the latest light, temperature, humidity and visitor readings, whether they are within conservation targets (light against the room's lux target, temperature 16-24C, humidity 40-60%), and the objects placed in that room. When a room is outside its targets, its objects are listed in red as at risk.
+
+Readings come from your sensors through the sensor link on the Analytics page. Before sensors are connected, **Simulate live data** adds one set of demonstration readings for every room, so you can see this panel and the Live overlay in the walkthrough. The demonstration readings are stored with the real ones and appear in Analytics and the conservation forecast, so use it on a practice space, not one whose figures you report.
+
+## Guided tours with recorded narration
+
+In the builder, **Guided tour (audio)** authors the tours that the walkthrough's tour button plays. A building can have several named tours: pick one, or press **New tour** and name it.
+
+1. Add stops in visiting order: choose a placed object under **Add stop** and press **Add**, or press **Pick on plan** and click objects on the floor plan (the route is drawn on the plan). Use the arrows to reorder and the cross to remove a stop.
+2. For each stop, type the **Narration / transcript** and the seconds to stay. Without a clip the browser voice reads the narration.
+3. To use a recording instead, choose a **Narration clip** for the stop: MP3, M4A, OGG, WAV or AAC, up to 25 MB (your server's upload limit may be lower). You can play it back in the builder. A stop with a clip must have its transcript: the walkthrough shows it in the tour banner (the captions button shows or hides it) and announces it to screen readers.
+4. Press **Save tours**. Only objects placed in the building can be stops.
+
+Only editors and administrators can change tours or upload clips. Clips are stored with the exhibition plan images as plain web files: like those images, anyone who has a clip's address can play it, so do not record anything confidential.
 
 ## In the 3D walkthrough
 
